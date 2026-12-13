@@ -58,18 +58,37 @@
     return questions;
   }
 
-  function duration() {
+  const timeChoice = $('durationSelect');
+  const customMinutes = $('customMinutes');
+  function defaultSeconds() {
     return internet ? count * 60 : Math.max(1, Math.round((bank.durationMinutes ?? 15) * 60));
   }
+  function showTimeInput() {
+    const manual = timeChoice.value === 'custom';
+    $('customTime').hidden = !manual;
+    customMinutes.disabled = !manual;
+    customMinutes.setCustomValidity('');
+  }
+  timeChoice.onchange = () => {
+    showTimeInput();
+    if (!customMinutes.disabled) {
+      if (!customMinutes.value) customMinutes.value = Math.ceil(defaultSeconds() / 60);
+      customMinutes.focus();
+      customMinutes.select();
+    }
+  };
+  customMinutes.oninput = () => customMinutes.setCustomValidity('');
+  customMinutes.oninvalid = () => customMinutes.setCustomValidity('Nhập số phút nguyên từ 1 đến 180.');
   function chooseSize(size) {
     count = size;
     sizeButtons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.value) === count)));
     if (!bank) return;
-    const seconds = duration();
-    $('timeValue').textContent = seconds % 60 ? format(seconds) : (seconds / 60) + ' phút';
+    const seconds = defaultSeconds();
+    $('timeValue').textContent = 'Mặc định · ' + (seconds % 60 ? format(seconds) : (seconds / 60) + ' phút');
   }
   for (const n of sizes) {
     const b = element('button', n);
+    b.type = 'button';
     b.value = String(n);
     b.setAttribute('aria-label', n + ' câu');
     b.onclick = () => chooseSize(n);
@@ -94,6 +113,10 @@
     $('bankInfo').textContent = internet ? data.questions.length + ' câu hỏi  ·  ' +
       new Set(data.questions.map(q => q.chapter)).size + ' chương' : data.questions.length + ' câu hỏi';
     $('sizes').hidden = !internet;
+    timeChoice.disabled = false;
+    timeChoice.value = 'auto';
+    customMinutes.value = '';
+    showTimeInput();
     $('rules').textContent = (internet ? 'Đề được rút ngẫu nhiên, không lặp câu. ' : 'Chọn một đáp án cho mỗi câu. ') +
       'Bài tự nộp khi hết giờ. Câu bỏ trống không được điểm.';
     $('btnRestartExam').textContent = internet ? 'Tạo đề mới' : 'Làm lại';
@@ -150,30 +173,42 @@
   function persist() {
     if (!internet) return;
     try {
-      const {questions, answers, flags, index, deadline} = attempt;
-      sessionStorage.setItem(storageKey, JSON.stringify({ids: questions.map(q => q.sourceId), answers, flags, index, deadline}));
+      const {questions, answers, flags, index, deadline, minutes} = attempt;
+      sessionStorage.setItem(storageKey, JSON.stringify({ids: questions.map(q => q.sourceId), answers, flags, index, deadline, minutes}));
     } catch { /* Practice also works with browser storage disabled. */ }
   }
   function restore() {
     let saved;
     try { saved = JSON.parse(sessionStorage.getItem(storageKey)); } catch { return; }
     if (!saved) return;
-    const {ids, answers, flags, deadline, index} = saved;
+    // Older attempts used one minute per question and saved only the deadline.
+    const {ids, answers, flags, deadline, index, minutes = null} = saved;
     if (!Array.isArray(ids) || !sizes.includes(ids.length) ||
         !Number.isInteger(index) || index < 0 || index >= ids.length ||
         !Array.isArray(answers) || answers.length !== ids.length || answers.some(a => a !== null && ![...letters].includes(a)) ||
         !Array.isArray(flags) || flags.length !== ids.length || flags.some(v => typeof v !== 'boolean') ||
-        !Number.isFinite(deadline) || deadline > Date.now() + ids.length * 60000) return;
+        (minutes !== null && (!Number.isInteger(minutes) || minutes < 1 || minutes > 180)) ||
+        !Number.isFinite(deadline) || deadline > Date.now() + (minutes ?? ids.length) * 60000) return;
     const questions = ids.map(id => bank.questions.find(q => q.sourceId === id && !q.excluded));
     if (!questions.every(Boolean) || new Set(questions.map(promptKey)).size !== questions.length) return;
     chooseSize(ids.length);
+    if (minutes !== null) {
+      timeChoice.value = String(minutes);
+      if (!timeChoice.value) {
+        timeChoice.value = 'custom';
+        customMinutes.value = minutes;
+        showTimeInput();
+      }
+    }
     start({questions, answers, flags, deadline, index});
   }
   function start(saved) {
     const questions = saved?.questions || draw();
-    const seconds = duration();
+    const minutes = timeChoice.value === 'auto' ? null :
+      timeChoice.value === 'custom' ? customMinutes.valueAsNumber : Number(timeChoice.value);
+    const seconds = minutes === null ? defaultSeconds() : minutes * 60;
     attempt = {
-      questions, seconds, deadline: Date.now() + seconds * 1000, index: 0,
+      questions, minutes, seconds, deadline: Date.now() + seconds * 1000, index: 0,
       answers: Array(questions.length).fill(null), flags: Array(questions.length).fill(false), ...saved
     };
     $('subject').textContent = $('examCodeDisplay').textContent;
@@ -307,7 +342,11 @@
     e.target.value = '';
   };
   $('retry').onclick = () => load('internet', true);
-  $('btnStart').onclick = $('btnRestartExam').onclick = () => start();
+  $('examSettings').onsubmit = e => {
+    e.preventDefault();
+    if (!$('btnStart').disabled) start();
+  };
+  $('btnRestartExam').onclick = () => start();
   $('btnSetup').onclick = () => show('setup', 'setupTitle');
   $('btnPrevQ').onclick = () => go(attempt.index - 1);
   $('btnNextQ').onclick = () => attempt.index + 1 === attempt.questions.length ? confirmSubmit() : go(attempt.index + 1);

@@ -60,7 +60,7 @@ for (const size of [10,20,30,40,50]) {
     const choices = [...el('sizeChoices').children];
     assert.deepEqual(choices.map(b=>Number(b.value)),[10,20,30,40,50]);
     choices.find(b=>Number(b.value)===size).click();
-    assert.equal(el('timeValue').textContent,size+' phút');
+    assert.equal(el('timeValue').textContent,'Mặc định · '+size+' phút');
     el('btnStart').click();
     assert.equal(el('timerDigits').textContent,size+':00');
     assert.equal(el('paletteGrid').children.length,size);
@@ -86,6 +86,93 @@ for (const size of [10,20,30,40,50]) {
     assert.equal(el('paletteGrid').querySelector('.flagged'),null);
   });
 }
+
+function chooseTime({el,w}, value) {
+  el('durationSelect').value = value;
+  el('durationSelect').dispatchEvent(new w.Event('change'));
+}
+
+test('a fixed limit survives question count changes and retries, automatic time follows count', async t => {
+  const ui = await open(t);
+  const {el, snapshot} = ui;
+  chooseTime(ui, '45');
+  el('sizeChoices').children[1].click();
+  assert.equal(el('durationSelect').value, '45');
+  assert.equal(el('exam').hidden, true);
+  el('btnStart').click();
+  assert.equal(el('timerDigits').textContent,'45:00');
+  assert.equal(el('paletteGrid').children.length,20);
+  const b = await open(t, {saved:snapshot()});
+  assert.equal(b.el('durationSelect').value,'45');
+  assert.equal(b.el('exam').hidden,false);
+  b.el('btnOpenSubmitModal').click();
+  b.el('btnConfirmFinalSubmit').click();
+  b.el('btnRestartExam').click();
+  assert.equal(b.el('timerDigits').textContent,'45:00');
+  b.el('btnOpenSubmitModal').click();
+  b.el('btnConfirmFinalSubmit').click();
+  b.el('btnSetup').click();
+  chooseTime(b, 'auto');
+  b.el('btnStart').click();
+  assert.equal(b.el('timerDigits').textContent,'20:00');
+});
+
+test('custom time accepts whole minutes 1–180 and blocks empty or invalid values', async t => {
+  const ui=await open(t);
+  const {el,w}=ui;
+  chooseTime(ui, 'custom');
+  assert.equal(el('customTime').hidden,false);
+  const field=el('customMinutes');
+  for (const value of ['', '0', '-1', '1.5', '181']) {
+    field.value=value;
+    field.dispatchEvent(new w.Event('input'));
+    el('btnStart').click();
+    assert.equal(el('exam').hidden,true);
+    assert.equal(w.sessionStorage.length,0);
+  }
+  for (const value of ['1','180']) {
+    field.value=value;
+    field.dispatchEvent(new w.Event('input'));
+    el('btnStart').click();
+    assert.equal(el('timerDigits').textContent,value.padStart(2,'0')+':00');
+    el('btnOpenSubmitModal').click();
+    el('btnConfirmFinalSubmit').click();
+    el('btnSetup').click();
+  }
+});
+
+test('a custom duration survives reload, uses its original deadline and records the elapsed time', async t => {
+  const ui=await open(t);
+  chooseTime(ui, 'custom');
+  ui.el('customMinutes').value='27';
+  ui.el('btnStart').click();
+  const saved=ui.snapshot();
+  const {deadline, minutes}=JSON.parse(saved.data);
+  assert.equal(minutes,27);
+  const b=await open(t,{saved});
+  assert.equal(b.el('customMinutes').value,'27');
+  assert.equal(b.snapshot().data,saved.data);
+  b.w.Date.now=()=>deadline-15000;
+  b.d.dispatchEvent(new b.w.Event('visibilitychange'));
+  assert.equal(b.el('timerDigits').textContent,'00:15');
+  b.w.Date.now=()=>deadline;
+  b.d.dispatchEvent(new b.w.Event('visibilitychange'));
+  assert.match(b.el('resultFeedbackText').textContent,/Hết giờ/);
+  assert.equal(b.el('resTimeVal').textContent,'27:00');
+});
+
+test('legacy attempts resume with the size-based duration and corrupted minutes are rejected',async t=>{
+  const a=await open(t);
+  a.el('btnStart').click();
+  const saved=a.snapshot();
+  const old=JSON.parse(saved.data);
+  delete old.minutes;
+  const b=await open(t,{saved:{...saved,data:JSON.stringify(old)}});
+  assert.equal(b.el('exam').hidden,false);
+  assert.equal(b.el('durationSelect').value,'auto');
+  const c=await open(t,{saved:{...saved,data:JSON.stringify({...old,minutes:181})}});
+  assert.equal(c.el('exam').hidden,true);
+});
 
 test('keyboard, flags, review, score, misses, chapter and PDF references', async t => {
   const {w,d,el,key,snapshot}=await open(t);

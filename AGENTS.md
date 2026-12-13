@@ -9,7 +9,7 @@ These instructions apply to this LexicalSpace project.
 - For a release that changes the side menu and adds features, increment X and reset Y and z to 0.
 - Bug-fix-only releases increment z and show the word hotfix alongside the version in the footer/release notes. Keep package.json/package-lock.json versions numeric X.Y.z.
 - Keep the footer version, build/file reference, package version and lockfile root version consistent. Refresh service-worker cache VERSION/CORE when app-shell assets change.
-- Current release: 44.68.0, dated 2026-12-13. See docs/architecture-delta-44.68.0.md for the Internet and e-commerce exam.
+- Current release: 44.69.0, dated 2026-12-14. See docs/architecture-delta-44.69.0.md for the exam timer.
 - Never clear user storage, unregister the service worker, or purge all origin caches as an update step.
 - Commit/push only when the user requests it.
 

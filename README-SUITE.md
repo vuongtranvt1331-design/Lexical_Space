@@ -1,4 +1,4 @@
-# LexicalSpace / SpaceSuite 44.68.0
+# LexicalSpace / SpaceSuite 44.69.0
 
 Bản tích hợp ngày 17/11/2026. Mở LexicalSpace làm app chính; GrammarSpace và ArcadeSpace chạy bên trong cùng phạm vi cài đặt. ArcadeSpace mở QuickDrawn/cờ vua, Sky Dominators và Poker. Các phần vẫn có mã nguồn, giao diện và tài nguyên riêng.
 
@@ -105,3 +105,7 @@ Teachers can use `apps/vocabulary-test/assets/vocabulary_test_bank.json` as the 
 Vào **Arcade Hub → Test** để thi thử Internet & Thương mại điện tử. Chọn 10, 20, 30, 40 hoặc 50 câu và bấm **Bắt đầu làm bài**. Mỗi câu tương ứng một phút trong tổng thời gian. Có thể quay lại câu trước và đánh dấu câu cần xem lại. Sau khi nộp, mở từng câu để xem đáp án và trang PDF. Nút **Tạo đề mới** rút lại cùng số câu. Mục **Bộ đề** giữ năm đề từ vựng.
 
 Xem [ghi chú về nguồn câu hỏi và cách tính điểm](docs/architecture-delta-44.68.0.md).
+
+## 44.69.0 · 14/12/2026
+
+Trong **Arcade Hub → Test**, mở **Thời gian làm bài** để chọn một mốc có sẵn hoặc chọn **Tự nhập…** và điền từ 1 đến 180 phút cho cả bài. **Mặc định** dùng một phút mỗi câu cho đề Internet và thời lượng gốc cho đề từ vựng hoặc JSON. Khi tự chọn thời lượng, bạn có thể thay đổi số câu mà vẫn giữ số phút đã chọn.

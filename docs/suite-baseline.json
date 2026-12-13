@@ -1,8 +1,8 @@
 {
   "release": {
     "name": "SpaceSuite",
-    "lexicalVersion": "44.68.0",
-    "date": "2026-12-13",
+    "lexicalVersion": "44.69.0",
+    "date": "2026-12-14",
     "root": "LexicalSpace-project",
     "modules": [
       "lexical",
@@ -15,7 +15,7 @@
       "vocabulary-test",
       "quick-ears"
     ],
-    "cacheVersion": "cfe760c0b9630c"
+    "cacheVersion": "c39936382b432c"
   },
   "primaryRoot": "LexicalSpace-v29/LexicalSpace-project",
   "modules": {
@@ -1091,8 +1091,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 7105,
-      "sha256": "fde6f929c7833ccb93d65e8c4c7c630291be4cbe7c630caf6712346725da2d57"
+      "bytes": 7087,
+      "sha256": "25542508da6a4cc018337193ad65e9b009bd4963b41ade07ac032c94bbea7e37"
     },
     {
       "path": "apps/arcade/.nojekyll",
@@ -1212,7 +1212,7 @@
     {
       "path": "apps/arcade/index.html",
       "bytes": 12769,
-      "sha256": "5acd9dec2e69f093db1c2d9d64b6e0772895e3b9f4088ae22085c875b6580782"
+      "sha256": "10e7e0d68bb59449f97035ed6c6cf47c064752293c1f7752658cfb5e4804eddc"
     },
     {
       "path": "apps/arcade/js/action-frames.js",
@@ -1242,7 +1242,7 @@
     {
       "path": "apps/grammar/index.html",
       "bytes": 5921,
-      "sha256": "3080b0043577c26bb1174c9460de6e959521580eb628b4284f19feba0a0faf48"
+      "sha256": "8cafc15ab65a5807bb1531bb3b96185b86c2466dc9fafeaf80830c263cafd3a1"
     },
     {
       "path": "apps/grammar/js/app.js",
@@ -1622,7 +1622,7 @@
     {
       "path": "apps/poker/index.html",
       "bytes": 14584,
-      "sha256": "632d0b6492ed23f3a4f9f3851e343d00ad3af1f7c510428942266de24f320375"
+      "sha256": "73d4d9f1c0e39e7c5013cc060c5ab418b88e03742f9686b0bc64d5b1b9f59cf4"
     },
     {
       "path": "apps/poker/js/poker-1.js",
@@ -1852,7 +1852,7 @@
     {
       "path": "apps/quick-drawn/index.html",
       "bytes": 21712,
-      "sha256": "682a4a2bf72580504257766f3951beea8a029a615412d6f0e21404b1221edc70"
+      "sha256": "3926c837aeececd833c51d12cc4e2dff54ad1ad608f83ca448752ff873ec5a6c"
     },
     {
       "path": "apps/quick-drawn/js/audio.js",
@@ -1942,7 +1942,7 @@
     {
       "path": "apps/quick-ears/index.html",
       "bytes": 4132,
-      "sha256": "17baa4b4ab6a8a9b5679d8c07c36f9d0738ee3d15b4a1ff4d0c41004998974c5"
+      "sha256": "10df4604554f2eff4dee17bead4cb7c8a66ceb503915a8b0458b9ae59f8d453f"
     },
     {
       "path": "apps/quick-ears/lessons.json",
@@ -7317,7 +7317,7 @@
     {
       "path": "apps/sky-dominators/index.html",
       "bytes": 33364,
-      "sha256": "6c478ba54cb4ec2f6c056978f4d62025f620005f80796cc2d3437eb8a654a693"
+      "sha256": "1d3847a0a5bdf847217d719d72002194a7ccc5f5a0d9e891979319dbb7e8eef7"
     },
     {
       "path": "apps/sky-dominators/js/app.js",
@@ -7877,7 +7877,7 @@
     {
       "path": "apps/space-dominators/boss-practice.html",
       "bytes": 5024,
-      "sha256": "cd199bf130bcc37eaca814d5b4aea1aa0cd2086a5d93be3b5191707d8a90485f"
+      "sha256": "36f87b77224859ded3ff015fc316ad6cf0d6a648c1754c83b24cf10a0ab29afa"
     },
     {
       "path": "apps/space-dominators/boss-practice.js",
@@ -7952,7 +7952,7 @@
     {
       "path": "apps/space-dominators/index.html",
       "bytes": 13125,
-      "sha256": "54a0a31ae2f5ba3bb01fbac87f38f2f076b9958648a96367947704fc51740a91"
+      "sha256": "cd741265fe9bafeca22f9f720a688ad98d21400b88f01f50174a2cde4f911df4"
     },
     {
       "path": "apps/space-dominators/inspecting-dock.js",
@@ -7991,18 +7991,18 @@
     },
     {
       "path": "apps/vocabulary-test/css/exam.css",
-      "bytes": 11247,
-      "sha256": "6f0172f9952b8d227949eb5de04c584c8909427da71f002d233652919561c6db"
+      "bytes": 11853,
+      "sha256": "6372ed1833c921b71851e030047289ffcb4b0d7f1a16c68d7d25c41d8a369066"
     },
     {
       "path": "apps/vocabulary-test/index.html",
-      "bytes": 9067,
-      "sha256": "6735abea9f9e4021f07b94596dbfb7b905622c70481890b4745863658b8c21d5"
+      "bytes": 10125,
+      "sha256": "29fe4a3e787f896d7a0432a4b857621cdbb553353d63f3b191acd2dfe71c7683"
     },
     {
       "path": "apps/vocabulary-test/js/exam.js",
-      "bytes": 15548,
-      "sha256": "e7d66f58308779a3d07c5291b8d8fae5a0fe47aef3df3d438a24345f1992cc0d"
+      "bytes": 17199,
+      "sha256": "49eccdfefe8bdb1b222c297b9e5af96cfc2324518ca03a9d7eefe149c96f3a35"
     },
     {
       "path": "assets/icons/icon-192.png",
@@ -8100,6 +8100,11 @@
       "sha256": "f972bb92c745634187c8f30d956d296548814a22c7c945c5fc4f9e7fdba0d34b"
     },
     {
+      "path": "docs/architecture-delta-44.69.0.md",
+      "bytes": 1035,
+      "sha256": "725f4e8c79a01f68fb035e170847572082d08b79da19d7da836554a286ab0e1f"
+    },
+    {
       "path": "firestore/firestore.rules",
       "bytes": 1962,
       "sha256": "fee2aa72ffc952d0aba626ff993f98cf297e21e745d09475edc55b5e47bca5f3"
@@ -8117,7 +8122,7 @@
     {
       "path": "index.html",
       "bytes": 58303,
-      "sha256": "580fc910956bec7e4cc4e38ce021e2aa9e64931eeb74e74f9287687bb9fe0090"
+      "sha256": "dbc92261b91e22988a405e3f104992bd168a835485e9b2046f8985d7cb5fc241"
     },
     {
       "path": "js/core/ai-vocabulary.js",
@@ -8302,27 +8307,27 @@
     {
       "path": "offline.html",
       "bytes": 678,
-      "sha256": "ea5ea64c6622fb6a99ec69f2411ce6893b6819a41a58c648389e7d4cdc78c82e"
+      "sha256": "932754217c249b289d66fa0b5c484f0771050be51a206e2ace4a024ee1174e67"
     },
     {
       "path": "package-lock.json",
       "bytes": 13732,
-      "sha256": "2202bec278dd2e5f4b693fa9f8313260623805a0298b6ad12dc1926247bba56e"
+      "sha256": "684f85249aa9251f705a35148e50c0a9f0e19bcf08901e7ba799f5454d96228f"
     },
     {
       "path": "package.json",
       "bytes": 248,
-      "sha256": "75d630cfd8b1a2af14aa3f032d4560bc21cbd7eb9f91b43ad4b524103860d4a0"
+      "sha256": "2e47ade7792314838b4aa67ee28e5841e4b5fd2dd90b8427eb1dd05cff225e0f"
     },
     {
       "path": "PROJECT-CONTEXT.json",
-      "bytes": 7698,
-      "sha256": "61f082d30ef6423deb73feaa23cad09b67439360b1c0b47f419e78faf6dbbde0"
+      "bytes": 7876,
+      "sha256": "3916bff319921c656a847f79db2afbd81fb12bf4e1cc8451a86e7091ba9fbbbc"
     },
     {
       "path": "README-SUITE.md",
-      "bytes": 10699,
-      "sha256": "64f0ad1ff875b7140c35485a847f7042775463f1d7a2879e625dd13921523b7e"
+      "bytes": 11149,
+      "sha256": "6f33cea72995ad6acd87f8fd1844549a26c3ece2c20c467774d2dc0a303734d0"
     },
     {
       "path": "run-local.bat",
@@ -8342,7 +8347,7 @@
     {
       "path": "service-worker.js",
       "bytes": 20076,
-      "sha256": "3653f39f44b305ecf01809bba46f665a20339c19ddb30dfb152bf75cdb0a1d42"
+      "sha256": "a6cddb79210eb8f8555ed9168aa88248f81977574da3937774aa33c2ca72569c"
     },
     {
       "path": "start-localhost.bat",
@@ -8407,12 +8412,12 @@
     {
       "path": "suite/release.json",
       "bytes": 350,
-      "sha256": "52ae33abd64e62bb4b5201bcf5e5983fd9240c17ecb1cea48bee3fc6161e77a3"
+      "sha256": "2d4cd80f14c21f4a1d58d73284b4e283911d4b9fc88f1349c00341bff8c6453d"
     },
     {
       "path": "teacher/index.html",
       "bytes": 24406,
-      "sha256": "43d9a01ce224fda351ac19c090c320dc63bc85fc1048d043b827aa59aab33394"
+      "sha256": "083b400f7004547c36d1d3b9cd6ee1b8fa47e63fbbdf191a622bc68a3eabc11b"
     },
     {
       "path": "tests/ai-entry.test.js",
@@ -8556,8 +8561,8 @@
     },
     {
       "path": "tests/vocabulary-test.test.js",
-      "bytes": 9114,
-      "sha256": "92399ad789fa34e5dccbf4b45f7ec8c8331845b14e4b61adfd391b0182115be2"
+      "bytes": 12551,
+      "sha256": "121cd9d6d2a09bcb895b24fb64710d73b361367884cc0a4b6c15ca8c01f1d5b2"
     },
     {
       "path": "tests/vocabulary-update.test.js",
@@ -8590,7 +8595,7 @@
       "sha256": "c58c3911bec3d861c3a42921c35716c6a051a4ea57bec5f6f072b6662451c0e4"
     }
   ],
-  "currentArchitectureDelta": "docs/architecture-delta-44.68.0.md",
+  "currentArchitectureDelta": "docs/architecture-delta-44.69.0.md",
   "pruning": {
     "deletedFiles": 68,
     "deletedBytes": 13173297,
@@ -12395,5 +12400,13 @@
     ],
     "eligiblePrompts": 412,
     "verification": "10/10 kiểm thử Test đạt. Đã thử tạo đề 10 và 50 câu, tải lại, nộp bài và xem kết quả trên trình duyệt. 233/234 kiểm thử dự án đạt. deck-links.test.js cũng hết thời gian ở bản gốc e91c08e."
+  },
+  "exam44_69": {
+    "durationMinutes": [
+      1,
+      180
+    ],
+    "defaultMode": "auto",
+    "verification": "14/14 kiểm thử Test đạt. Trình duyệt máy tính và màn hình 375 px đã xác nhận chọn thời gian, kiểm tra giới hạn và tải lại khi đang làm bài. 237/238 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc ae6315d."
   }
 }

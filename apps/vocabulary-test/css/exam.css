@@ -69,7 +69,17 @@ legend {padding:0; font-weight:600; margin-bottom:12px}
 #sizeChoices button {font-size:1.18rem; padding:11px 0; font-variant-numeric:tabular-nums}
 .specs {padding:14px 0; border-block:1px solid var(--line); font-size:.97rem}
 .specs p+p {margin-top:11px}
-.specs span {color:var(--muted)}
+.specs span,.specs label {color:var(--muted)}
+.time-row {flex-wrap:wrap}
+.time-row label {display:flex; align-items:center; gap:10px}
+#durationSelect,#customMinutes {
+  padding:8px 10px; min-height:44px; border:1px solid var(--line); border-radius:10px;
+  font-size:1rem; font-weight:600; background:var(--paper); color:var(--primary);
+}
+#durationSelect {max-width:100%; border-color:var(--primary)}
+#customMinutes {width:96px; cursor:text; text-align:center}
+#customMinutes:focus-visible {outline:2px solid var(--primary); outline-offset:2px}
+#customMinutes:user-invalid {border-color:var(--bad)}
 .specs .icon {width:18px; color:var(--primary)}
 .note,.shortcuts,#qTopicTag,#resultSubject,#resultFeedbackText,dt {font-size:.93rem; color:var(--muted)}
 .large {width:100%; font-size:1.04rem; min-height:56px; gap:16px}
@@ -181,6 +191,7 @@ details .note {border-top:1px solid var(--line); padding-top:12px}
   #qPromptText {margin:17px 0}
 }
 @media(max-width:570px) {
+  #durationSelect {flex:auto}
   #paletteGrid {grid-template-columns:repeat(5,1fr)}
   #paletteGrid button {min-height:43px}
 }

@@ -19,7 +19,7 @@
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
     "build": "tools/build-suite.py",
-    "recent_suite_update": "docs/architecture-delta-44.68.0.md"
+    "recent_suite_update": "docs/architecture-delta-44.69.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
@@ -114,13 +114,19 @@
     "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu."
   ],
   "checkpoint": {
-    "version": "44.68.0",
-    "release_date": "2026-12-13",
-    "cache": "cfe760c0b9630c",
-    "validation": "10/10 kiểm thử Test đạt. Đã thử tạo đề 10 và 50 câu, tải lại, nộp bài và xem kết quả trên trình duyệt. 233/234 kiểm thử dự án đạt. deck-links.test.js cũng hết thời gian ở bản gốc e91c08e.",
+    "version": "44.69.0",
+    "release_date": "2026-12-14",
+    "cache": "c39936382b432c",
+    "validation": "14/14 kiểm thử Test đạt. Trình duyệt máy tính và màn hình 375 px đã xác nhận chọn thời gian, kiểm tra giới hạn và tải lại khi đang làm bài. 237/238 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc ae6315d.",
     "deployment": "Phát hành qua GitHub Pages từ nhánh main. Bản này giữ nền mã GitHub trước thay đổi Test."
   },
   "recent_changes": [
+    {
+      "version": "44.69.0",
+      "scope": "Arcade Hub · Test",
+      "note": "Chọn mốc thời gian hoặc tự nhập 1–180 phút. Thời gian đã chọn được giữ khi đổi số câu, làm lại và tải lại bài thi Internet.",
+      "source": "docs/architecture-delta-44.69.0.md"
+    },
     {
       "version": "44.68.0",
       "scope": "Arcade Hub · Test",
@@ -142,11 +148,6 @@
       "scope": "LexicalSpace",
       "note": "Đồng bộ thư viện Pháp và Trung theo hồ sơ. Đưa dữ liệu Pháp cũ vào hàng chờ một lần. Thêm học tiếng Trung có pinyin và giao diện giản thể độc lập.",
       "source": "docs/architecture-delta-44.43.0.md"
-    },
-    {
-      "version": "44.59.1",
-      "scope": "Space Dominators",
-      "note": "Ẩn Radio Log ngay từ HTML và đặt bảng xếp hạng sát lề trái."
     }
   ]
 }
