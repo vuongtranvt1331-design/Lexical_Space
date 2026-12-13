@@ -1,4 +1,4 @@
-# LexicalSpace / SpaceSuite 43.19.0
+# LexicalSpace / SpaceSuite 44.68.0
 
 Bản tích hợp ngày 17/11/2026. Mở LexicalSpace làm app chính; GrammarSpace và ArcadeSpace chạy bên trong cùng phạm vi cài đặt. ArcadeSpace mở QuickDrawn/cờ vua, Sky Dominators và Poker. Các phần vẫn có mã nguồn, giao diện và tài nguyên riêng.
 
@@ -99,3 +99,9 @@ Sky Dominators uses a full mobile field, floating left stick, manual fire up to 
 Grammar Space is available from the Arcade Hub. Vocabulary Test uses the LexicalSpace Ivory, Mist, and Plum themes, with a timed assessment, question navigation, review, and teacher JSON import. The installed app identity and existing data ownership remain unchanged.
 
 Teachers can use `apps/vocabulary-test/assets/vocabulary_test_bank.json` as the custom-test format. Each question needs a prompt, four options keyed A?D, and a matching `correctAnswer`; `topic`, `context`, `explanation`, and `cefr` are optional. `durationMinutes` defaults to 15.
+
+## 44.68.0 · 13/12/2026
+
+Vào **Arcade Hub → Test** để thi thử Internet & Thương mại điện tử. Chọn 10, 20, 30, 40 hoặc 50 câu và bấm **Bắt đầu làm bài**. Mỗi câu tương ứng một phút trong tổng thời gian. Có thể quay lại câu trước và đánh dấu câu cần xem lại. Sau khi nộp, mở từng câu để xem đáp án và trang PDF. Nút **Tạo đề mới** rút lại cùng số câu. Mục **Bộ đề** giữ năm đề từ vựng.
+
+Xem [ghi chú về nguồn câu hỏi và cách tính điểm](docs/architecture-delta-44.68.0.md).

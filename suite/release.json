@@ -1,7 +1,7 @@
 {
   "name": "SpaceSuite",
-  "lexicalVersion": "44.60.2",
-  "date": "2026-11-24",
+  "lexicalVersion": "44.68.0",
+  "date": "2026-12-13",
   "root": "LexicalSpace-project",
   "modules": [
     "lexical",
@@ -14,5 +14,5 @@
     "vocabulary-test",
     "quick-ears"
   ],
-  "cacheVersion": "1bd6ec2ee5813a"
+  "cacheVersion": "cfe760c0b9630c"
 }

@@ -1,75 +1,340 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
-  const state = { data:null, index:0, answers:[], flags:[], deadline:0, duration:0, timer:null, submitted:false };
-  const setButtons = [...document.querySelectorAll('[data-question-set]')];
-  let builtInSets = [], loadRevision = 0, activeSet = -1;
-  function markSet(index) {
-    activeSet = index;
-    setButtons.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    if (state.data) updateExamCode();
+  const sizes = [10, 20, 30, 40, 50];
+  const letters = 'ABCD';
+  const storageKey = 'spacesuite:internet-exam:v1:' + (window.SpaceSuite?.profile() || '');
+  const sizeButtons = [];
+  let bank, groups, attempt, clock, revision = 0, count = 10;
+  let internet = true;
+
+  function element(tag, text, className) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    if (className) node.className = className;
+    return node;
   }
-  function updateExamCode() {
-    const q = state.data.questions[state.index];
-    const level = typeof q.cefr === 'string' ? q.cefr : (typeof q.level === 'string' ? q.level : 'B2/C1');
-    $('examCodeDisplay').textContent = activeSet >= 0 ? `Bộ ${activeSet + 1} · ${level}` : (typeof state.data.testCode === 'string' && state.data.testCode.trim() ? state.data.testCode : 'Custom · ' + level);
-  }
+
   function validate(data) {
-    if (!data || !Array.isArray(data.questions) || !data.questions.length) throw Error('Provide a non-empty questions array.');
-    if (data.durationMinutes !== undefined && (!Number.isFinite(data.durationMinutes) || data.durationMinutes <= 0 || data.durationMinutes > 180)) throw Error('durationMinutes must be between 0 and 180.');
-    data.questions.forEach((q, i) => {
-      if (!q || typeof q.question !== 'string' || !q.question.trim() || !Array.isArray(q.options) || q.options.length !== 4) throw Error(`Question ${i + 1} needs a question and four options.`);
-      const keys = q.options.map(o => o && o.key);
-      if (!['A','B','C','D'].every(k => keys.filter(x => x === k).length === 1) || q.options.some(o => typeof o.text !== 'string' || !o.text.trim()) || !keys.includes(q.correctAnswer)) throw Error(`Question ${i + 1} needs unique A–D options and a matching correctAnswer.`);
-    });
+    if (!Array.isArray(data?.questions) || !data.questions.length) throw Error('Cần có danh sách questions chứa ít nhất một câu.');
+    const minutes = data.durationMinutes;
+    if (minutes !== undefined && (!Number.isFinite(minutes) || minutes <= 0 || minutes > 180)) {
+      throw Error('Thời lượng phải lớn hơn 0 và không vượt quá 180 phút.');
+    }
+    for (const [i, q] of data.questions.entries()) {
+      if (!q || typeof q.question !== 'string' || !q.question.trim() ||
+          !Array.isArray(q.options) || q.options.length !== 4 ||
+          ![...letters].every(k => q.options.some(o => o?.key === k && typeof o.text === 'string' && o.text.trim())) ||
+          ![...letters].includes(q.correctAnswer)) {
+        throw Error('Câu ' + (i + 1) + ' cần có nội dung, 4 lựa chọn A–D và một đáp án hợp lệ.');
+      }
+    }
     return data;
   }
-  function init(data) {
-    validate(data); clearInterval(state.timer);
-    Object.assign(state,{data,index:0,answers:Array(data.questions.length).fill(null),flags:Array(data.questions.length).fill(false),submitted:false});
-    state.duration = Math.round((data.durationMinutes || 15) * 60); state.deadline = Date.now() + state.duration * 1000;
-    render(); tick(); state.timer = setInterval(tick, 1000);
+
+  // Draw one variant per prompt. Preserve A–D order for options that refer to other letters.
+  const promptKey = q => q.question.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+  function prepareGroups(data) {
+    const byPrompt = new Map();
+    for (const q of data.questions) {
+      if (q.excluded) continue;
+      const key = promptKey(q);
+      if (!byPrompt.has(key)) byPrompt.set(key, []);
+      byPrompt.get(key).push(q);
+    }
+    if (byPrompt.size < sizes.at(-1)) throw Error('Ngân hàng chưa đủ 50 câu khác nhau.');
+    return [...byPrompt.values()];
   }
-  function remaining() { return Math.max(0, Math.ceil((state.deadline - Date.now()) / 1000)); }
-  function format(seconds) { return `${String(Math.floor(seconds/60)).padStart(2,'0')}:${String(seconds%60).padStart(2,'0')}`; }
-  function tick() { const left = remaining(); $('timerDigits').textContent = format(left); $('timerBox').classList.toggle('warning', left <= 120); if (!left) { clearInterval(state.timer); if ($('submitModal').open) $('submitModal').close(); submit(); } }
+
+  function draw() {
+    if (!internet) return bank.questions;
+    const pool = groups.slice(), questions = [];
+    for (let i = 0; i < count; i++) {
+      const j = i + Math.floor(Math.random() * (pool.length - i));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+      const variants = pool[i];
+      questions.push(variants[Math.floor(Math.random() * variants.length)]);
+    }
+    return questions;
+  }
+
+  function duration() {
+    return internet ? count * 60 : Math.max(1, Math.round((bank.durationMinutes ?? 15) * 60));
+  }
+  function chooseSize(size) {
+    count = size;
+    sizeButtons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.value) === count)));
+    if (!bank) return;
+    const seconds = duration();
+    $('timeValue').textContent = seconds % 60 ? format(seconds) : (seconds / 60) + ' phút';
+  }
+  for (const n of sizes) {
+    const b = element('button', n);
+    b.value = String(n);
+    b.setAttribute('aria-label', n + ' câu');
+    b.onclick = () => chooseSize(n);
+    $('sizeChoices').append(b);
+    sizeButtons.push(b);
+  }
+  chooseSize(count);
+
+  let currentSource = 'internet', custom;
+  function configure(data, source) {
+    validate(data);
+    const variants = source === 'internet' ? prepareGroups(data) : null;
+    currentSource = source;
+    internet = source === 'internet';
+    bank = data;
+    groups = variants;
+    $('bankSelect').value = source;
+    $('examCodeDisplay').textContent = data.testTitle || data.testCode || 'Đề tự chọn';
+    if (internet) {
+      $('examCodeDisplay').replaceChildren('Internet & ', element('span', 'Thương mại'), ' ', element('span', 'điện tử'));
+    }
+    $('bankInfo').textContent = internet ? data.questions.length + ' câu hỏi  ·  ' +
+      new Set(data.questions.map(q => q.chapter)).size + ' chương' : data.questions.length + ' câu hỏi';
+    $('sizes').hidden = !internet;
+    $('rules').textContent = (internet ? 'Đề được rút ngẫu nhiên, không lặp câu. ' : 'Chọn một đáp án cho mỗi câu. ') +
+      'Bài tự nộp khi hết giờ. Câu bỏ trống không được điểm.';
+    $('btnRestartExam').textContent = internet ? 'Tạo đề mới' : 'Làm lại';
+    $('btnStart').disabled = false;
+    $('status').textContent = '';
+    $('retry').hidden = true;
+    chooseSize(count);
+  }
+  async function load(source, resume = false, file = null) {
+    const id = ++revision;
+    $('btnStart').disabled = true;
+    $('retry').hidden = true;
+    $('status').textContent = 'Đang tải đề…';
+    try {
+      let data;
+      if (file) {
+        data = validate(JSON.parse(await file.text()));
+        if (id !== revision) return;
+        custom = data;
+        if (!$('customOption')) {
+          const option = element('option', 'Đề đã nạp');
+          option.id = 'customOption';
+          option.value = 'custom';
+          $('bankSelect').append(option);
+        }
+        $('customOption').textContent = file.name;
+      } else if (source === 'custom') {
+        data = custom;
+      } else {
+        const response = await fetch(source === 'internet' ? './assets/internet-tmdt.json' : './assets/vocabulary_test_bank.json');
+        if (!response.ok) throw Error('Không tải được ngân hàng câu hỏi.');
+        const json = await response.json();
+        data = source === 'internet' ? json : json.sets[Number(source)];
+      }
+      if (id !== revision) return;
+      configure(data, source);
+      if (resume) restore();
+    } catch (err) {
+      if (id !== revision) return;
+      $('status').textContent = err instanceof SyntaxError ? 'Tệp JSON không hợp lệ.' : 'Không mở được đề. ' + err.message;
+      $('bankSelect').value = currentSource;
+      $('btnStart').disabled = !bank;
+      $('retry').hidden = Boolean(bank);
+      if (!bank) $('bankInfo').textContent = 'Chưa tải được ngân hàng câu hỏi';
+    }
+  }
+
+  function show(id, focus) {
+    for (const section of ['setup', 'exam', 'results']) $(section).hidden = section !== id;
+    $('examActions').hidden = id !== 'exam';
+    $(focus).focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+  function persist() {
+    if (!internet) return;
+    try {
+      const {questions, answers, flags, index, deadline} = attempt;
+      sessionStorage.setItem(storageKey, JSON.stringify({ids: questions.map(q => q.sourceId), answers, flags, index, deadline}));
+    } catch { /* Practice also works with browser storage disabled. */ }
+  }
+  function restore() {
+    let saved;
+    try { saved = JSON.parse(sessionStorage.getItem(storageKey)); } catch { return; }
+    if (!saved) return;
+    const {ids, answers, flags, deadline, index} = saved;
+    if (!Array.isArray(ids) || !sizes.includes(ids.length) ||
+        !Number.isInteger(index) || index < 0 || index >= ids.length ||
+        !Array.isArray(answers) || answers.length !== ids.length || answers.some(a => a !== null && ![...letters].includes(a)) ||
+        !Array.isArray(flags) || flags.length !== ids.length || flags.some(v => typeof v !== 'boolean') ||
+        !Number.isFinite(deadline) || deadline > Date.now() + ids.length * 60000) return;
+    const questions = ids.map(id => bank.questions.find(q => q.sourceId === id && !q.excluded));
+    if (!questions.every(Boolean) || new Set(questions.map(promptKey)).size !== questions.length) return;
+    chooseSize(ids.length);
+    start({questions, answers, flags, deadline, index});
+  }
+  function start(saved) {
+    const questions = saved?.questions || draw();
+    const seconds = duration();
+    attempt = {
+      questions, seconds, deadline: Date.now() + seconds * 1000, index: 0,
+      answers: Array(questions.length).fill(null), flags: Array(questions.length).fill(false), ...saved
+    };
+    $('subject').textContent = $('examCodeDisplay').textContent;
+    $('reviewListContainer').replaceChildren();
+    render();
+    show('exam', 'qPromptText');
+    clearInterval(clock);
+    clock = setInterval(tick, 500);
+    tick();
+  }
+  const remaining = () => Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000));
+  const format = s => [Math.floor(s / 60), s % 60].map(v => String(v).padStart(2, '0')).join(':');
+  function tick() {
+    if (!attempt) return;
+    const left = remaining();
+    $('timerDigits').textContent = format(left);
+    $('timerBox').classList.toggle('warning', left <= 60);
+    if (!left) submit();
+    return left;
+  }
+
   function render() {
-    const q = state.data.questions[state.index], total = state.data.questions.length;
-    $('qNumberTag').textContent = `Câu ${state.index+1}/${total}`;
-    $('qLevelTag').textContent = typeof q.cefr === 'string' ? q.cefr : (typeof q.level === 'string' ? q.level : 'B2/C1');
-    $('qTopicTag').textContent = typeof q.topic === 'string' ? q.topic : 'Vocabulary'; $('qPromptText').textContent = q.question; updateExamCode();
-    $('qContextBox').hidden = !q.context; $('qContextBox').textContent = q.context || '';
-    $('btnFlagQuestion').setAttribute('aria-pressed', String(state.flags[state.index])); $('flagBtnText').textContent = state.flags[state.index] ? 'Flagged for review' : 'Flag for review';
-    const options = $('optionsGrid'); options.replaceChildren();
-    ['A','B','C','D'].forEach(key => { const opt=q.options.find(o=>o.key===key), button=document.createElement('button'), label=document.createElement('span'), text=document.createElement('span'); button.type='button'; button.className='option'; button.setAttribute('aria-pressed',String(state.answers[state.index]===key)); label.className='option-key'; label.textContent=key; text.textContent=opt.text; button.append(label,text); button.addEventListener('click',()=>select(key)); options.append(button); });
-    $('btnPrevQ').disabled=state.index===0; $('btnNextQ').disabled=state.index===total-1;
-    const grid=$('paletteGrid'); grid.replaceChildren();
-    state.data.questions.forEach((_,i)=>{const b=document.createElement('button');b.type='button';b.textContent=i+1;b.classList.toggle('current',i===state.index);b.classList.toggle('answered',!!state.answers[i]);b.classList.toggle('flagged',state.flags[i]);b.setAttribute('aria-label',`Question ${i+1}${state.answers[i]?', answered':', unanswered'}${state.flags[i]?', flagged':''}${i===state.index?', current':''}`);if(i===state.index)b.setAttribute('aria-current','step');b.addEventListener('click',()=>go(i));grid.append(b);});
-    $('answeredRatioText').textContent=`${state.answers.filter(Boolean).length}/${total}`;
+    const {index, questions} = attempt;
+    const q = questions[index];
+    $('qNumberTag').textContent = 'Câu ' + (index + 1) + '/' + questions.length;
+    $('qTopicTag').textContent = internet ? 'Chương ' + q.chapter : [q.cefr, q.topic].filter(Boolean).join(' · ');
+    $('qPromptText').textContent = q.question;
+    $('qContextBox').hidden = !q.context;
+    $('qContextBox').textContent = q.context || '';
+    $('optionsGrid').replaceChildren(...[...letters].map(key => {
+      const b = element('button', '', 'option');
+      b.value = key;
+      b.append(element('span', key, 'key'), element('span', q.options.find(o => o.key === key).text));
+      b.onclick = () => select(key);
+      return b;
+    }));
+    $('btnPrevQ').disabled = index === 0;
+    $('nextText').textContent = index + 1 === questions.length ? 'Nộp bài' : 'Câu tiếp';
+    updateSheet();
   }
-  function go(index) { if(index>=0 && index<state.data.questions.length){state.index=index;render();} }
-  function select(key) { if(state.submitted || !state.data)return;state.answers[state.index]=key;render(); }
-  $('btnPrevQ').addEventListener('click',()=>go(state.index-1)); $('btnNextQ').addEventListener('click',()=>go(state.index+1));
-  $('btnFlagQuestion').addEventListener('click',()=>{state.flags[state.index]=!state.flags[state.index];render();});
-  $('btnOpenSubmitModal').addEventListener('click',()=>{if(!state.data)return;const left=state.answers.filter(a=>!a).length; $('submitWarningMsg').textContent=left?`You have ${left} unanswered question${left===1?'':'s'}. Unanswered questions count as incorrect.`:'You have answered every question. Ready to see your results?';$('submitModal').showModal();});
-  $('btnCancelSubmit').addEventListener('click',()=>$('submitModal').close()); $('btnConfirmFinalSubmit').addEventListener('click',()=>{$('submitModal').close();submit();});
-  function line(parent,label,value,cls) {const p=document.createElement('p');if(cls)p.className=cls;const strong=document.createElement('strong');strong.textContent=label;p.append(strong,document.createTextNode(value));parent.append(p);}
+
+  function updateSheet() {
+    const {questions, answers, index, flags} = attempt;
+    const done = answers.filter(Boolean).length;
+    $('answeredRatioText').textContent = done + '/' + questions.length;
+    $('progress').max = questions.length;
+    $('progress').value = done;
+    $('btnFlagQuestion').setAttribute('aria-pressed', String(flags[index]));
+    for (const b of $('optionsGrid').children) b.setAttribute('aria-pressed', String(answers[index] === b.value));
+    $('paletteGrid').replaceChildren(...questions.map((q, i) => {
+      const b = element('button', i + 1);
+      b.setAttribute('aria-label', 'Câu ' + (i + 1) + (answers[i] ? ', chọn ' + answers[i] : ', chưa chọn') + (flags[i] ? ', đã đánh dấu' : ''));
+      if (i === index) b.setAttribute('aria-current', 'step');
+      b.classList.toggle('answered', Boolean(answers[i]));
+      b.classList.toggle('flagged', flags[i]);
+      b.onclick = () => go(i);
+      return b;
+    }));
+    persist();
+  }
+  function select(key) {
+    if (!tick()) return;
+    attempt.answers[attempt.index] = key;
+    updateSheet();
+  }
+  function go(i) {
+    if (!tick() || i < 0 || i >= attempt.questions.length) return;
+    attempt.index = i;
+    render();
+    $('qPromptText').focus({preventScroll:true});
+    window.scrollTo(0, 0);
+  }
+  function confirmSubmit() {
+    if (!tick()) return;
+    const left = attempt.answers.filter(a => !a).length;
+    const flagged = attempt.flags.filter(Boolean).length;
+    $('submitWarningMsg').textContent = (left ? 'Bạn còn ' + left + ' câu chưa trả lời. Mỗi câu bỏ trống được 0 điểm.' : 'Bạn đã trả lời tất cả các câu.') +
+      (flagged ? ' Có ' + flagged + ' câu được đánh dấu.' : '');
+    $('submitModal').showModal();
+  }
+
+  function review(q, i, choice) {
+    const right = choice === q.correctAnswer;
+    const row = element('details', '', right ? 'right' : 'missed');
+    const summary = element('summary', '');
+    summary.append(element('span', right ? 'Đúng' : choice ? 'Sai' : 'Bỏ trống'), document.createTextNode(' ' + (i + 1) + '. ' + q.question));
+    row.append(summary);
+    if (q.context) row.append(element('p', q.context));
+    for (const {key, text} of q.options) {
+      const correct = key === q.correctAnswer, picked = key === choice;
+      const info = [correct && 'Đáp án đúng', picked && 'Bạn chọn'].filter(Boolean).join(' · ');
+      const line = element('p', key + '. ' + text, correct ? 'correct' : picked ? 'wrong' : '');
+      if (info) line.append(element('strong', info));
+      row.append(line);
+    }
+    if (q.explanation) row.append(element('p', q.explanation, 'note'));
+    if (internet) row.append(element('p', 'Câu gốc ' + q.sourceId + ' · Trang ' + q.page + ' · Chương ' + q.chapter, 'note'));
+    return row;
+  }
+
   function submit() {
-    if(state.submitted || !state.data)return;state.submitted=true;clearInterval(state.timer);
-    let correct=0;const list=$('reviewListContainer');list.replaceChildren();
-    state.data.questions.forEach((q,i)=>{const choice=state.answers[i], right=choice===q.correctAnswer;if(right)correct++;const card=document.createElement('article');card.className='review-item';const title=document.createElement('h4');title.textContent=`${i+1}. ${q.question}`;card.append(title);line(card,'Result: ',right?'Correct':choice?'Incorrect':'Unanswered','outcome');line(card,'Your answer: ',choice?`${choice}. ${q.options.find(o=>o.key===choice).text}`:'Unanswered');const answer=q.options.find(o=>o.key===q.correctAnswer);line(card,'Correct answer: ',`${answer.key}. ${answer.text}`);line(card,'Explanation: ',typeof q.explanation==='string' && q.explanation.trim()?q.explanation:'No explanation provided.','explanation');list.append(card);});
-    const total=state.data.questions.length, percent=Math.round(correct/total*100);$('resScoreVal').textContent=`${correct}/${total}`;$('resPercentVal').textContent=`${percent}%`;$('resTimeVal').textContent=format(Math.max(0,state.duration-remaining()));$('resUnansweredVal').textContent=state.answers.filter(a=>!a).length;$('resultFeedbackText').textContent=`${correct} correct out of ${total} questions.`;$('resultModal').showModal();
+    if (!attempt) return;
+    clearInterval(clock);
+    if ($('submitModal').open) $('submitModal').close();
+    if (internet) {
+      try { sessionStorage.removeItem(storageKey); } catch {}
+    }
+    const {questions, answers, seconds} = attempt;
+    const left = remaining();
+    const total = questions.length;
+    const skipped = answers.filter(a => !a).length;
+    const correct = questions.filter((q, i) => q.correctAnswer === answers[i]).length;
+    $('grade').textContent = (10 * correct / total).toLocaleString('vi-VN', {maximumFractionDigits:2});
+    $('resultSubject').textContent = $('subject').textContent;
+    $('resultFeedbackText').textContent = (left ? '' : 'Hết giờ. Bài đã tự nộp. ') + 'Bạn trả lời đúng ' + correct + '/' + total + ' câu.';
+    $('resScoreVal').textContent = correct;
+    $('resWrongVal').textContent = total - correct - skipped;
+    $('resUnansweredVal').textContent = skipped;
+    $('resTimeVal').textContent = format(seconds - left);
+    $('missedOnly').checked = false;
+    $('allCorrect').hidden = true;
+    $('reviewListContainer').replaceChildren(...questions.map((q, i) => review(q, i, answers[i])));
+    attempt = null;
+    show('results', 'resultTitle');
   }
-  $('btnRestartExam').addEventListener('click',()=>{$('resultModal').close();init(state.data);});
-  setButtons.forEach((button, index) => button.addEventListener('click', () => {
-    if (!builtInSets[index]) return;
-    loadRevision++; init(builtInSets[index]); markSet(index); $('status').textContent = '';
-  }));
-  $('jsonFileInput').addEventListener('change',async e=>{const file=e.target.files[0];if(!file)return;const revision=++loadRevision;try {const data=validate(JSON.parse(await file.text()));if(revision!==loadRevision)return;init(data);markSet(-1);$('status').textContent=`Loaded ${file.name}: ${data.questions.length} questions.`;}catch(err){if(revision===loadRevision)$('status').textContent=`Could not load test: ${err.message}`;}finally{e.target.value='';}});
-  window.addEventListener('keydown',e=>{if(!state.data || state.submitted || $('submitModal').open || $('resultModal').open || e.ctrlKey || e.altKey || e.metaKey || /^(INPUT|SELECT|TEXTAREA)$/.test(e.target.tagName) || e.target.isContentEditable)return;const key=e.key.toUpperCase();if(['A','B','C','D'].includes(key))select(key);else if(['1','2','3','4'].includes(key))select('ABCD'[Number(key)-1]);else if(e.key==='ArrowLeft')go(state.index-1);else if(e.key==='ArrowRight')go(state.index+1);else return;e.preventDefault();});
-  fetch('./assets/vocabulary_test_bank.json').then(r=>{if(!r.ok)throw Error('Could not load the question bank.');return r.json();}).then(bank=>{
-    if (!Array.isArray(bank.sets) || bank.sets.length !== setButtons.length) throw Error('The question bank must contain five sets.');
-    builtInSets = bank.sets.map(validate); setButtons.forEach(button => button.disabled = false);
-    if (!state.data) { init(builtInSets[0]); markSet(0); }
-  }).catch(err=>{if(!state.data)$('qPromptText').textContent='Unable to load the test.';$('status').textContent=err.message;});
+
+  $('bankSelect').onchange = e => load(e.target.value);
+  $('jsonFileInput').onchange = e => {
+    const file = e.target.files[0];
+    if (file) load('custom', false, file);
+    e.target.value = '';
+  };
+  $('retry').onclick = () => load('internet', true);
+  $('btnStart').onclick = $('btnRestartExam').onclick = () => start();
+  $('btnSetup').onclick = () => show('setup', 'setupTitle');
+  $('btnPrevQ').onclick = () => go(attempt.index - 1);
+  $('btnNextQ').onclick = () => attempt.index + 1 === attempt.questions.length ? confirmSubmit() : go(attempt.index + 1);
+  $('btnFlagQuestion').onclick = () => {
+    if (!tick()) return;
+    attempt.flags[attempt.index] = !attempt.flags[attempt.index];
+    updateSheet();
+  };
+  $('btnOpenSubmitModal').onclick = confirmSubmit;
+  $('btnCancelSubmit').onclick = () => $('submitModal').close();
+  $('btnConfirmFinalSubmit').onclick = submit;
+  $('missedOnly').onchange = e => {
+    const list = $('reviewListContainer');
+    for (const row of list.querySelectorAll('.right')) row.hidden = e.target.checked;
+    $('allCorrect').hidden = !e.target.checked || Boolean(list.querySelector('.missed'));
+  };
+  window.addEventListener('keydown', e => {
+    if (!attempt || $('submitModal').open || e.ctrlKey || e.metaKey || e.altKey || e.isComposing) return;
+    const key = e.key.toUpperCase();
+    if (/^[ABCD]$/.test(key)) select(key);
+    else if (/^[1-4]$/.test(key)) select(letters[Number(key)-1]);
+    else if (e.key === 'ArrowLeft') go(attempt.index - 1);
+    else if (e.key === 'ArrowRight') go(attempt.index + 1);
+    else return;
+    e.preventDefault();
+  });
+  document.addEventListener('visibilitychange', tick);
+  window.addEventListener('pageshow', tick);
+  load('internet', true).finally(() => window.SpaceSuite?.ready());
 })();

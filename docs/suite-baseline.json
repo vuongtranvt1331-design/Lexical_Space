@@ -1,8 +1,8 @@
 {
   "release": {
     "name": "SpaceSuite",
-    "lexicalVersion": "44.60.2",
-    "date": "2026-11-24",
+    "lexicalVersion": "44.68.0",
+    "date": "2026-12-13",
     "root": "LexicalSpace-project",
     "modules": [
       "lexical",
@@ -15,7 +15,7 @@
       "vocabulary-test",
       "quick-ears"
     ],
-    "cacheVersion": "1bd6ec2ee5813a"
+    "cacheVersion": "cfe760c0b9630c"
   },
   "primaryRoot": "LexicalSpace-v29/LexicalSpace-project",
   "modules": {
@@ -1091,18 +1091,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 6967,
-      "sha256": "9504c950c732e820956d9686fd8113fcef56fcf48446be4bf9d3b0931649623c"
-    },
-    {
-      "path": "PROJECT-CONTEXT.json",
-      "bytes": 7110,
-      "sha256": "eac63894d95deee7d99fa5121faee0bad9b021a367330a7106923ca08a4f1c36"
-    },
-    {
-      "path": "README-SUITE.md",
-      "bytes": 9513,
-      "sha256": "9d0e279e28c68b58f98293f06d5922d6efa7bc7334294a87b42a6b40e4c9a199"
+      "bytes": 7105,
+      "sha256": "fde6f929c7833ccb93d65e8c4c7c630291be4cbe7c630caf6712346725da2d57"
     },
     {
       "path": "apps/arcade/.nojekyll",
@@ -1221,8 +1211,8 @@
     },
     {
       "path": "apps/arcade/index.html",
-      "bytes": 12737,
-      "sha256": "b9278ebbed866fc53e5b3f34a95c4cb73a25a052f966570a9f956d2d7d90f529"
+      "bytes": 12769,
+      "sha256": "5acd9dec2e69f093db1c2d9d64b6e0772895e3b9f4088ae22085c875b6580782"
     },
     {
       "path": "apps/arcade/js/action-frames.js",
@@ -1252,7 +1242,7 @@
     {
       "path": "apps/grammar/index.html",
       "bytes": 5921,
-      "sha256": "34433b8c32d7c765182ca788e1c8d8ffd0be4a71171793a8a00e3cb812864d06"
+      "sha256": "3080b0043577c26bb1174c9460de6e959521580eb628b4284f19feba0a0faf48"
     },
     {
       "path": "apps/grammar/js/app.js",
@@ -1605,11 +1595,6 @@
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
     },
     {
-      "path": "apps/poker/README.md",
-      "bytes": 1302,
-      "sha256": "9debf84d992f9bf6ae3d0ed00d06726be62f35ff971f6205b211926ab7dc7d0a"
-    },
-    {
       "path": "apps/poker/assets/action-buttons.png",
       "bytes": 5120,
       "sha256": "e4bb12ce01dbbee5093e53799773af90cf084560aca3df383fe9468d81c14065"
@@ -1637,12 +1622,17 @@
     {
       "path": "apps/poker/index.html",
       "bytes": 14584,
-      "sha256": "11cdbd14f9c833336b7cb510c376cbde10c4ad05b74a4381292ed565425e5ef9"
+      "sha256": "632d0b6492ed23f3a4f9f3851e343d00ad3af1f7c510428942266de24f320375"
     },
     {
       "path": "apps/poker/js/poker-1.js",
       "bytes": 73495,
       "sha256": "cbe878546b5bdf63a21c3340fcdfa48781942c4b647f42c56ea4276f0bf28e41"
+    },
+    {
+      "path": "apps/poker/README.md",
+      "bytes": 1302,
+      "sha256": "9debf84d992f9bf6ae3d0ed00d06726be62f35ff971f6205b211926ab7dc7d0a"
     },
     {
       "path": "apps/quick-drawn/.gitignore",
@@ -1653,11 +1643,6 @@
       "path": "apps/quick-drawn/.nojekyll",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "apps/quick-drawn/README.md",
-      "bytes": 4564,
-      "sha256": "ea58a66de867183684ae014130b1896e6824faa48ea263bbcb319989ede9d7a0"
     },
     {
       "path": "apps/quick-drawn/assets/action-buttons.png",
@@ -1715,14 +1700,14 @@
       "sha256": "17effa7807114f71a08ae4faaeae5541dc639e8687a0332235be547bfd7e579e"
     },
     {
-      "path": "apps/quick-drawn/assets/images/events/Sunday-the-king-plays-poster.png",
-      "bytes": 2883645,
-      "sha256": "94c96eacdec2762241bfe33f93fe5feb054708653aafc6dab383ca83fd2aa737"
-    },
-    {
       "path": "apps/quick-drawn/assets/images/events/dang-ki-ngay-transparent.png",
       "bytes": 732156,
       "sha256": "ba68579c0f5e606b68afb753eecff87b447c964909cd613a136e1c434364ba56"
+    },
+    {
+      "path": "apps/quick-drawn/assets/images/events/Sunday-the-king-plays-poster.png",
+      "bytes": 2883645,
+      "sha256": "94c96eacdec2762241bfe33f93fe5feb054708653aafc6dab383ca83fd2aa737"
     },
     {
       "path": "apps/quick-drawn/assets/images/heroes/an.png",
@@ -1867,7 +1852,7 @@
     {
       "path": "apps/quick-drawn/index.html",
       "bytes": 21712,
-      "sha256": "40840c24fe6740e009b9434e1e391557d5209932cd6a405d4b2ade16e94ca2a5"
+      "sha256": "682a4a2bf72580504257766f3951beea8a029a615412d6f0e21404b1221edc70"
     },
     {
       "path": "apps/quick-drawn/js/audio.js",
@@ -1935,6 +1920,11 @@
       "sha256": "b4a696201ad368ac75e1a7cc04e35196491def561bc7e17ea4b17e5e9523592f"
     },
     {
+      "path": "apps/quick-drawn/README.md",
+      "bytes": 4564,
+      "sha256": "ea58a66de867183684ae014130b1896e6824faa48ea263bbcb319989ede9d7a0"
+    },
+    {
       "path": "apps/quick-ears/button-art.js",
       "bytes": 837,
       "sha256": "da155ff0de669bd9496e59994411b0ed5fb14eb1471adf62c36b77c6baef101f"
@@ -1952,7 +1942,7 @@
     {
       "path": "apps/quick-ears/index.html",
       "bytes": 4132,
-      "sha256": "4c8d9832173eda387d68b356f58e8da3c4d50e91270b797e5aa7b4eeddc984ae"
+      "sha256": "17baa4b4ab6a8a9b5679d8c07c36f9d0738ee3d15b4a1ff4d0c41004998974c5"
     },
     {
       "path": "apps/quick-ears/lessons.json",
@@ -1988,11 +1978,6 @@
       "path": "apps/sky-dominators/.nojekyll",
       "bytes": 0,
       "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
-    },
-    {
-      "path": "apps/sky-dominators/README.md",
-      "bytes": 1191,
-      "sha256": "1df44b1dfc0690727deaa86b16c8d392c4ea7e1325bb16654bea7ff6fefc91d5"
     },
     {
       "path": "apps/sky-dominators/assets/action-buttons.png",
@@ -6100,11 +6085,6 @@
       "sha256": "2eda654ccefaf4f49075838d6a295a627c75c55988b447bfab6804e8c0ccee35"
     },
     {
-      "path": "apps/sky-dominators/assets/skins/hazard/README.md",
-      "bytes": 3197,
-      "sha256": "df3f44d129cc616de1c56638bf195e8a7fdc51327cc25512332cef20403200bc"
-    },
-    {
       "path": "apps/sky-dominators/assets/skins/hazard/explosion/frame_01.png",
       "bytes": 7189,
       "sha256": "2096f561368d94db4943adcfa823f15c096e36316420062376b08a5daa0a1dad"
@@ -6193,6 +6173,11 @@
       "path": "apps/sky-dominators/assets/skins/hazard/projectile/frame_04.png",
       "bytes": 1386,
       "sha256": "75f698173d346c664f745c479aeaf81c5eb89ebec75ea7cf6420358a1370719e"
+    },
+    {
+      "path": "apps/sky-dominators/assets/skins/hazard/README.md",
+      "bytes": 3197,
+      "sha256": "df3f44d129cc616de1c56638bf195e8a7fdc51327cc25512332cef20403200bc"
     },
     {
       "path": "apps/sky-dominators/assets/skins/hazard/rotor/frame_01.png",
@@ -6515,11 +6500,6 @@
       "sha256": "aab621b7541ff3571e18d87550f54f8f67d379ec55382e7076b90d8402d30417"
     },
     {
-      "path": "apps/sky-dominators/assets/skins/prism_core/README.md",
-      "bytes": 4516,
-      "sha256": "9bc841d98845bf2b226e0c0d3aa40e0cf418ae428395408009f2342c67850b26"
-    },
-    {
       "path": "apps/sky-dominators/assets/skins/prism_core/flight-40.png",
       "bytes": 1342978,
       "sha256": "88debff2e98d369bca76a387810497da75791d31ba5fe6603a8f49776bec4501"
@@ -6733,6 +6713,11 @@
       "path": "apps/sky-dominators/assets/skins/prism_core/preview.png",
       "bytes": 52261,
       "sha256": "4b6fbca9a5276dd1f03e4dc4a4fa38c80e3f5a4a6b2849a170909cbd78a4de57"
+    },
+    {
+      "path": "apps/sky-dominators/assets/skins/prism_core/README.md",
+      "bytes": 4516,
+      "sha256": "9bc841d98845bf2b226e0c0d3aa40e0cf418ae428395408009f2342c67850b26"
     },
     {
       "path": "apps/sky-dominators/assets/skins/red_wraith/ability_activation/ability_activation_frame_01.png",
@@ -7332,7 +7317,7 @@
     {
       "path": "apps/sky-dominators/index.html",
       "bytes": 33364,
-      "sha256": "1aa912d198e89e423f114e264bff4a31e28953ba5861a7edfd58bd35ee65d576"
+      "sha256": "6c478ba54cb4ec2f6c056978f4d62025f620005f80796cc2d3437eb8a654a693"
     },
     {
       "path": "apps/sky-dominators/js/app.js",
@@ -7635,6 +7620,11 @@
       "sha256": "70c4f93a0ec9974d9251d860fa9ac553292142cb300ef3a53eb61f8e306cb472"
     },
     {
+      "path": "apps/sky-dominators/README.md",
+      "bytes": 1191,
+      "sha256": "1df44b1dfc0690727deaa86b16c8d392c4ea7e1325bb16654bea7ff6fefc91d5"
+    },
+    {
       "path": "apps/space-dominators/art.js",
       "bytes": 5019,
       "sha256": "e95cbb36e30f5393c9499ac87ede0b190c540ed35c3db7ca7228b502c86f97cf"
@@ -7887,7 +7877,7 @@
     {
       "path": "apps/space-dominators/boss-practice.html",
       "bytes": 5024,
-      "sha256": "ae39a931edf9f5ba9e90a6f763bfbcd6d8a19f79cbf124f60c2fda03f6c41ec4"
+      "sha256": "cd199bf130bcc37eaca814d5b4aea1aa0cd2086a5d93be3b5191707d8a90485f"
     },
     {
       "path": "apps/space-dominators/boss-practice.js",
@@ -7962,7 +7952,7 @@
     {
       "path": "apps/space-dominators/index.html",
       "bytes": 13125,
-      "sha256": "8ea0a5857d598a21954ef949cc277ebfc0ce8cfd5ec736feae42f0ee79a77c0e"
+      "sha256": "54a0a31ae2f5ba3bb01fbac87f38f2f076b9958648a96367947704fc51740a91"
     },
     {
       "path": "apps/space-dominators/inspecting-dock.js",
@@ -7990,9 +7980,29 @@
       "sha256": "31a806dae579824d2892f7bd584796056ac370c7416077be45fc11e7aa8c9f7c"
     },
     {
+      "path": "apps/vocabulary-test/assets/internet-tmdt.json",
+      "bytes": 361478,
+      "sha256": "a04c93689acfcefc4ac418899780993fc2a57e5a229db004c540ad16a2b8179d"
+    },
+    {
+      "path": "apps/vocabulary-test/assets/vocabulary_test_bank.json",
+      "bytes": 53800,
+      "sha256": "149dec0808f31c886df342dc09763e34eac32ed0b1d66acc04acc0b4f640c93e"
+    },
+    {
+      "path": "apps/vocabulary-test/css/exam.css",
+      "bytes": 11247,
+      "sha256": "6f0172f9952b8d227949eb5de04c584c8909427da71f002d233652919561c6db"
+    },
+    {
       "path": "apps/vocabulary-test/index.html",
-      "bytes": 4316,
-      "sha256": "dbbc788aa9435e3948196a4199719709fe443975bf499a1ec1c4e7e442980f13"
+      "bytes": 9067,
+      "sha256": "6735abea9f9e4021f07b94596dbfb7b905622c70481890b4745863658b8c21d5"
+    },
+    {
+      "path": "apps/vocabulary-test/js/exam.js",
+      "bytes": 15548,
+      "sha256": "e7d66f58308779a3d07c5291b8d8fae5a0fe47aef3df3d438a24345f1992cc0d"
     },
     {
       "path": "assets/icons/icon-192.png",
@@ -8085,14 +8095,19 @@
       "sha256": "9f09c331c143de0d6e467bf71219456eb5fcd2e233a417ed90156c33110a6f74"
     },
     {
-      "path": "firestore/README.md",
-      "bytes": 1233,
-      "sha256": "6cc15e15d1da5c6eca95bff35a85efc895214fefe50bfe689d7ca372998db84f"
+      "path": "docs/architecture-delta-44.68.0.md",
+      "bytes": 1892,
+      "sha256": "f972bb92c745634187c8f30d956d296548814a22c7c945c5fc4f9e7fdba0d34b"
     },
     {
       "path": "firestore/firestore.rules",
       "bytes": 1962,
       "sha256": "fee2aa72ffc952d0aba626ff993f98cf297e21e745d09475edc55b5e47bca5f3"
+    },
+    {
+      "path": "firestore/README.md",
+      "bytes": 1233,
+      "sha256": "6cc15e15d1da5c6eca95bff35a85efc895214fefe50bfe689d7ca372998db84f"
     },
     {
       "path": "firestore/shared-decks.match.rules",
@@ -8101,8 +8116,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 58310,
-      "sha256": "c41ce02f0026444d7403db1a48567ba04df12cb68be0de02df18b79c3057f154"
+      "bytes": 58303,
+      "sha256": "580fc910956bec7e4cc4e38ce021e2aa9e64931eeb74e74f9287687bb9fe0090"
     },
     {
       "path": "js/core/ai-vocabulary.js",
@@ -8287,17 +8302,27 @@
     {
       "path": "offline.html",
       "bytes": 678,
-      "sha256": "7cd72eeed36da92b51495d15fa04d66ebae02a90326bb7622b93bd58265703e1"
+      "sha256": "ea5ea64c6622fb6a99ec69f2411ce6893b6819a41a58c648389e7d4cdc78c82e"
     },
     {
       "path": "package-lock.json",
       "bytes": 13732,
-      "sha256": "474eda96506580df31ced4d8714e5e78c86395c26a1f62d07fddff93db5f3674"
+      "sha256": "2202bec278dd2e5f4b693fa9f8313260623805a0298b6ad12dc1926247bba56e"
     },
     {
       "path": "package.json",
       "bytes": 248,
-      "sha256": "b723bc341a0b7140bf42bb38ca319a88913bf3e5c818a996e9737298edb35452"
+      "sha256": "75d630cfd8b1a2af14aa3f032d4560bc21cbd7eb9f91b43ad4b524103860d4a0"
+    },
+    {
+      "path": "PROJECT-CONTEXT.json",
+      "bytes": 7698,
+      "sha256": "61f082d30ef6423deb73feaa23cad09b67439360b1c0b47f419e78faf6dbbde0"
+    },
+    {
+      "path": "README-SUITE.md",
+      "bytes": 10699,
+      "sha256": "64f0ad1ff875b7140c35485a847f7042775463f1d7a2879e625dd13921523b7e"
     },
     {
       "path": "run-local.bat",
@@ -8316,8 +8341,8 @@
     },
     {
       "path": "service-worker.js",
-      "bytes": 19990,
-      "sha256": "fcd7d9ed081d40c3cdf27e09ca7ee97d0dae4016cf289938fa36d3a8c588f6b8"
+      "bytes": 20076,
+      "sha256": "3653f39f44b305ecf01809bba46f665a20339c19ddb30dfb152bf75cdb0a1d42"
     },
     {
       "path": "start-localhost.bat",
@@ -8382,12 +8407,12 @@
     {
       "path": "suite/release.json",
       "bytes": 350,
-      "sha256": "37e101a5a473ff5b10c1b91de24b2dfdfa8ddcc9e3e327e54e2b424395081880"
+      "sha256": "52ae33abd64e62bb4b5201bcf5e5983fd9240c17ecb1cea48bee3fc6161e77a3"
     },
     {
       "path": "teacher/index.html",
       "bytes": 24406,
-      "sha256": "c6ad9efb4f283bbbee007b7867aeae17be4a63243f0236dc3feb60da89cec8f7"
+      "sha256": "43d9a01ce224fda351ac19c090c320dc63bc85fc1048d043b827aa59aab33394"
     },
     {
       "path": "tests/ai-entry.test.js",
@@ -8530,14 +8555,14 @@
       "sha256": "3ba9985d9a4f5d25359add4d6f3c182033524c40886b4aa049abeac374c50c84"
     },
     {
+      "path": "tests/vocabulary-test.test.js",
+      "bytes": 9114,
+      "sha256": "92399ad789fa34e5dccbf4b45f7ec8c8331845b14e4b61adfd391b0182115be2"
+    },
+    {
       "path": "tests/vocabulary-update.test.js",
       "bytes": 6551,
       "sha256": "306d24adc3fa4ed948d826d0ca9a225fec6ab2b0134df2243ce9047bb85f31fd"
-    },
-    {
-      "path": "tools/Enable-Deck-TTL.cmd",
-      "bytes": 435,
-      "sha256": "b8328181fde6283e9b7ecb528c5e0199257205d5f957f38c38fa83bc00ec6e52"
     },
     {
       "path": "tools/build-suite.py",
@@ -8550,6 +8575,11 @@
       "sha256": "430543d8ac73430edd4307bc22ebf4f48adecc12189705164d9b22ed78e50a92"
     },
     {
+      "path": "tools/Enable-Deck-TTL.cmd",
+      "bytes": 435,
+      "sha256": "b8328181fde6283e9b7ecb528c5e0199257205d5f957f38c38fa83bc00ec6e52"
+    },
+    {
       "path": "tools/quick_ears_lessons.py",
       "bytes": 1449,
       "sha256": "9eb0133ed5987d79f009fb1e9e38898930df43c85e342e9143e3c4a4d74a94cc"
@@ -8560,7 +8590,7 @@
       "sha256": "c58c3911bec3d861c3a42921c35716c6a051a4ea57bec5f6f072b6662451c0e4"
     }
   ],
-  "currentArchitectureDelta": "docs/architecture-delta-44.43.0.md",
+  "currentArchitectureDelta": "docs/architecture-delta-44.68.0.md",
   "pruning": {
     "deletedFiles": 68,
     "deletedBytes": 13173297,
@@ -12354,5 +12384,16 @@
         "sha256": "3ba9985d9a4f5d25359add4d6f3c182033524c40886b4aa049abeac374c50c84"
       }
     ]
+  },
+  "exam44_68": {
+    "sourceRecords": 714,
+    "chapters": 7,
+    "pages": 207,
+    "heldForReview": [
+      312,
+      626
+    ],
+    "eligiblePrompts": 412,
+    "verification": "10/10 kiểm thử Test đạt. Đã thử tạo đề 10 và 50 câu, tải lại, nộp bài và xem kết quả trên trình duyệt. 233/234 kiểm thử dự án đạt. deck-links.test.js cũng hết thời gian ở bản gốc e91c08e."
   }
 }

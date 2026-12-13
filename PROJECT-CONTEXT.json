@@ -18,7 +18,8 @@
     "hashes": "docs/suite-baseline.json",
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
-    "build": "tools/build-suite.py"
+    "build": "tools/build-suite.py",
+    "recent_suite_update": "docs/architecture-delta-44.68.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
@@ -81,7 +82,11 @@
     ],
     "Vocabulary Test": [
       "apps/vocabulary-test/index.html",
-      "apps/vocabulary-test/js/exam.js"
+      "apps/vocabulary-test/js/exam.js",
+      "apps/vocabulary-test/css/exam.css",
+      "apps/vocabulary-test/assets/internet-tmdt.json",
+      "apps/vocabulary-test/assets/vocabulary_test_bank.json",
+      "tests/vocabulary-test.test.js"
     ],
     "Dictation Practice | nghe, lưu lượt": [
       "apps/quick-ears/index.html",
@@ -109,13 +114,19 @@
     "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu."
   ],
   "checkpoint": {
-    "version": "44.60.2",
-    "release_date": "2026-11-24",
-    "cache": "1bd6ec2ee5813a",
-    "validation": "225 kiểm thử đạt; Chrome xác nhận hai hàng cờ giữ nguyên kích thước ô và hình cờ Trung Quốc dùng đúng tỷ lệ.",
-    "deployment": "Bản sửa đã tích hợp trên máy."
+    "version": "44.68.0",
+    "release_date": "2026-12-13",
+    "cache": "cfe760c0b9630c",
+    "validation": "10/10 kiểm thử Test đạt. Đã thử tạo đề 10 và 50 câu, tải lại, nộp bài và xem kết quả trên trình duyệt. 233/234 kiểm thử dự án đạt. deck-links.test.js cũng hết thời gian ở bản gốc e91c08e.",
+    "deployment": "Phát hành qua GitHub Pages từ nhánh main. Bản này giữ nền mã GitHub trước thay đổi Test."
   },
   "recent_changes": [
+    {
+      "version": "44.68.0",
+      "scope": "Arcade Hub · Test",
+      "note": "Thi thử Internet và Thương mại điện tử với 10, 20, 30, 40 hoặc 50 câu ngẫu nhiên. Xem lại đáp án theo trang tài liệu. Tạm bỏ câu 312 và 626 khi rút đề vì đáp án mâu thuẫn.",
+      "source": "docs/architecture-delta-44.68.0.md"
+    },
     {
       "version": "44.60.2",
       "scope": "LexicalSpace",
@@ -136,11 +147,6 @@
       "version": "44.59.1",
       "scope": "Space Dominators",
       "note": "Ẩn Radio Log ngay từ HTML và đặt bảng xếp hạng sát lề trái."
-    },
-    {
-      "version": "44.59.0",
-      "scope": "Space Dominators",
-      "note": "Tạm ẩn Radio Log và Boss Lab, đường Boss Lab chuyển về sảnh. Cần mở lại khi người dùng yêu cầu."
     }
   ]
 }

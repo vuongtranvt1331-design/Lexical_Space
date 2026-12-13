@@ -1,34 +1,131 @@
 <!doctype html>
-<html lang="en" data-suite-module="vocabulary-test" data-lexical-theme="ivory">
+<html lang="vi" data-suite-module="vocabulary-test" data-lexical-theme="ivory">
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F1E8">
-  <title>Test · LexicalSpace</title>
-  <script src="../../suite/js/core.js?v=44.60.2-a5b98868bd"></script><script src="../../js/features/appearance.js?v=44.60.2-600e490765"></script>
+  <title>Thi thử trắc nghiệm · LexicalSpace</title>
+  <script src="../../suite/js/core.js?v=44.68.0-a5b98868bd"></script><script src="../../js/features/appearance.js?v=44.68.0-600e490765"></script>
   <link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
-  <link rel="stylesheet" href="./css/exam.css?v=44.60.2-ef24d1548e"><script defer src="../../js/core/offline.js?v=44.60.2-39c886b7ac"></script><script defer src="./js/exam.js?v=44.60.2-08c18b620b"></script>
+  <link rel="stylesheet" href="./css/exam.css?v=44.68.0-6f0172f995"><script defer src="../../js/core/offline.js?v=44.68.0-263cb2c273"></script><script defer src="./js/exam.js?v=44.68.0-e7d66f5830"></script>
 </head>
 <body>
-  <div class="shell">
-    <header class="header">
-      <a class="back" href="../arcade/" data-suite-return>← Arcade Hub</a>
-      <div class="brand"><h1>Test</h1><span id="examCodeDisplay" class="exam-code">Bộ 1 · B2/C1</span></div>
-      <div class="header-actions">
-        <div class="timer" id="timerBox" aria-label="Time remaining"><strong id="timerDigits" aria-live="off">15:00</strong></div>
-        <label class="upload">📁 Nạp đề<input id="jsonFileInput" type="file" accept=".json,application/json"></label>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M4 15v5h16v-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="back" href="../arcade/" data-suite-return><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>Arcade Hub</a>
+      <div class="brand"><svg class="icon" aria-hidden="true"><use href="#book"/></svg>LexicalSpace <span>Test</span></div>
+      <div class="actions" id="examActions" hidden>
+        <div id="timerBox" role="timer" aria-label="Thời gian còn lại"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><strong id="timerDigits"></strong></div>
+        <button class="primary" id="btnOpenSubmitModal">Nộp bài</button>
       </div>
-    </header>
-    <p id="status" class="status" role="status" aria-live="polite"></p>
-    <div class="set-selector" role="group" aria-label="Bộ đề"><span>Bộ đề:</span><button type="button" data-question-set="0" aria-pressed="false" disabled>Bộ 1</button><button type="button" data-question-set="1" aria-pressed="false" disabled>Bộ 2</button><button type="button" data-question-set="2" aria-pressed="false" disabled>Bộ 3</button><button type="button" data-question-set="3" aria-pressed="false" disabled>Bộ 4</button><button type="button" data-question-set="4" aria-pressed="false" disabled>Bộ 5</button></div>
-    <main class="exam-main">
-      <article class="question-card" aria-labelledby="qPromptText">
-        <div class="palette-strip"><div id="paletteGrid" class="palette" aria-label="Question navigation"></div><strong id="answeredRatioText" aria-label="Questions answered">0/10</strong></div>
-        <div class="question-top"><div class="tags"><span class="number" id="qNumberTag">Câu 1/10</span><span class="badge" id="qLevelTag">B2/C1</span><span id="qTopicTag">Academic Vocabulary</span></div><button class="flag" id="btnFlagQuestion" type="button" aria-pressed="false">⚑ <span id="flagBtnText">Flag for review</span></button></div>
-        <h2 id="qPromptText">Loading questions…</h2><p id="qContextBox" class="context" hidden></p><div id="optionsGrid" class="options" role="group" aria-label="Answer choices"></div>
-        <div class="card-nav"><button id="btnPrevQ" class="secondary" type="button">← Câu trước</button><button id="btnNextQ" class="secondary" type="button">Câu tiếp →</button><button id="btnOpenSubmitModal" class="primary" type="button">Nộp bài thi</button></div>
-      </article>
-    </main>
-  </div>
-  <dialog id="submitModal" aria-labelledby="submitTitle"><h2 id="submitTitle">Submit your test?</h2><p id="submitWarningMsg"></p><div class="modal-actions"><button id="btnCancelSubmit" class="secondary" type="button">Keep working</button><button id="btnConfirmFinalSubmit" class="primary" type="button">Submit and see results</button></div></dialog>
-  <dialog id="resultModal" class="result-dialog" aria-labelledby="resultTitle"><div class="result-header"><h2 id="resultTitle">Your scorecard</h2><p id="resultFeedbackText"></p></div><div class="score-summary"><div><span>Correct</span><strong id="resScoreVal"></strong></div><div><span>Accuracy</span><strong id="resPercentVal"></strong></div><div><span>Time taken</span><strong id="resTimeVal"></strong></div><div><span>Unanswered</span><strong id="resUnansweredVal"></strong></div></div><h3>Question review</h3><p class="review-intro">Review every answer and its explanation.</p><div id="reviewListContainer" class="review-list"></div><div class="modal-actions"><a href="../arcade/" data-suite-return class="secondary">Arcade Hub</a><button id="btnRestartExam" class="primary" type="button">Try again</button></div></dialog>
-</body></html>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="setup" aria-labelledby="setupTitle">
+      <div class="ticket">
+        <div class="cover">
+          <p class="eyebrow"><span></span> Thi thử trắc nghiệm</p>
+          <h1 id="examCodeDisplay">Internet &amp; Thương mại điện tử</h1>
+          <p id="bankInfo">Đang tải ngân hàng câu hỏi…</p>
+          <svg class="campus" viewBox="0 0 480 222" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="currentColor" opacity=".35"/></pattern>
+              <g id="col"><path d="M0 0h24v5H0zM2 5h20v4H2zM5 9 3 87h18L19 9M1 87h22v6H1zM0 93h24v4H0zM10 9 9 87m5-78 1 78"/></g>
+              <g id="wing"><path d="M0 0h92v106H0zM0 6h92M0 11h92M0 94h92M0 99h92M8 21h14v23H8zM35 21h14v23H35zM62 21h14v23H62zM8 58h14v23H8zM35 58h14v23H35zM62 58h14v23H62z"/></g>
+            </defs>
+            <circle cx="354" cy="84" r="61" fill="#edb968"/>
+            <g stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round">
+              <path d="M52 71h81M24 78h57M390 43h52M417 50h39M111 40l9 4 8-6m-36-6 9 4 8-6M37 215h406M12 220h456"/>
+              <g fill="var(--cover)"><use href="#wing" x="20" y="104"/><use href="#wing" transform="translate(460 104) scale(-1 1)"/>
+                <path d="M103 204h274V82L240 20 103 82z"/>
+                <path d="M91 81 240 12l149 69v6H91zM100 87h280v10H100zM106 97h268v6H106z"/>
+              </g>
+              <path fill="url(#hatch)" d="m124 76 116-53 116 53z"/>
+              <circle cx="240" cy="54" r="17" fill="var(--cover)"/><path d="M240 43v11l7 4"/>
+              <use href="#col" x="113" y="103"/><use href="#col" x="159" y="103"/><use href="#col" x="205" y="103"/>
+              <use href="#col" x="251" y="103"/><use href="#col" x="297" y="103"/><use href="#col" x="343" y="103"/>
+              <path d="M104 206v-6h272v6M94 211v-5h292v5M80 215v-4h320v4"/>
+            </g>
+          </svg>
+        </div>
+        <div class="configure">
+          <h2 id="setupTitle" tabindex="-1">Tạo đề thi</h2>
+          <fieldset id="sizes">
+            <legend>Chọn số câu</legend>
+            <div id="sizeChoices"></div>
+          </fieldset>
+          <div class="specs">
+            <p><span><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Thời gian làm bài</span><strong id="timeValue" aria-live="polite">—</strong></p>
+            <p><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Thang điểm</span><strong>10 điểm</strong></p>
+          </div>
+          <p class="note" id="rules"></p>
+          <button class="primary large" id="btnStart" disabled>Bắt đầu làm bài <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </div>
+      </div>
+      <div class="tools">
+        <label for="bankSelect">Bộ đề</label>
+        <select id="bankSelect">
+          <option value="internet">Internet &amp; Thương mại điện tử</option>
+          <optgroup label="Từ vựng tiếng Anh · B2/C1">
+            <option value="0">Từ vựng · Bộ 1</option><option value="1">Từ vựng · Bộ 2</option>
+            <option value="2">Từ vựng · Bộ 3</option><option value="3">Từ vựng · Bộ 4</option>
+            <option value="4">Từ vựng · Bộ 5</option>
+          </optgroup>
+        </select>
+        <label class="upload"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Nạp đề JSON<input id="jsonFileInput" type="file" accept=".json,application/json"></label>
+      </div>
+      <p class="status" id="status" role="status"></p><button id="retry" hidden>Thử tải lại</button>
+    </section>
+    <section id="exam" hidden aria-labelledby="subject">
+      <h1 class="subject" id="subject"></h1>
+      <div class="layout">
+        <article class="panel question-card">
+          <div class="bar">
+            <div><strong id="qNumberTag"></strong><span id="qTopicTag"></span></div>
+            <button id="btnFlagQuestion" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#flag"/></svg>Đánh dấu</button>
+          </div>
+          <h2 id="qPromptText" tabindex="-1"></h2><p id="qContextBox" hidden></p>
+          <div id="optionsGrid" role="group" aria-label="Chọn một đáp án"></div>
+          <div class="nav">
+            <button id="btnPrevQ"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>Câu trước</button>
+            <button class="primary" id="btnNextQ"><span id="nextText">Câu tiếp</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </article>
+        <aside class="panel palette-box" aria-label="Phiếu trả lời">
+          <div class="bar"><strong>Đã trả lời</strong><strong id="answeredRatioText" aria-live="polite"></strong></div>
+          <progress id="progress" aria-label="Tiến độ"></progress>
+          <div id="paletteGrid" aria-label="Chuyển câu"></div>
+          <div class="legend"><span>Đã chọn</span><span>Chưa chọn</span><span>Đánh dấu</span></div>
+          <p class="shortcuts">Nhấn A–D hoặc 1–4 để chọn đáp án. Dùng ← → để chuyển câu.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="results" hidden aria-labelledby="resultTitle">
+      <div class="panel report">
+        <div><p id="resultSubject"></p><h1 id="resultTitle" tabindex="-1">Kết quả bài thi</h1><p id="resultFeedbackText"></p></div>
+        <div class="grade"><strong id="grade"></strong> / 10</div>
+        <dl class="metrics">
+          <div><dt>Đúng</dt><dd id="resScoreVal"></dd></div>
+          <div><dt>Sai</dt><dd id="resWrongVal"></dd></div>
+          <div><dt>Bỏ trống</dt><dd id="resUnansweredVal"></dd></div>
+          <div><dt>Thời gian</dt><dd id="resTimeVal"></dd></div>
+        </dl>
+        <div class="actions"><button id="btnSetup">Đổi đề</button><button class="primary" id="btnRestartExam">Tạo đề mới</button></div>
+      </div>
+      <div class="bar review-head"><h2>Xem lại bài</h2><label><input type="checkbox" id="missedOnly"> Chỉ câu sai và bỏ trống</label></div>
+      <div id="reviewListContainer"></div><p hidden id="allCorrect">Bạn đã trả lời đúng tất cả các câu.</p>
+    </section>
+  </main>
+  <dialog id="submitModal" aria-labelledby="submitTitle" aria-describedby="submitWarningMsg">
+    <h2 id="submitTitle">Nộp bài thi?</h2><p id="submitWarningMsg"></p>
+    <div class="actions"><button id="btnCancelSubmit" autofocus>Làm tiếp</button><button id="btnConfirmFinalSubmit" class="primary">Nộp bài</button></div>
+  </dialog>
+</body>
+</html>

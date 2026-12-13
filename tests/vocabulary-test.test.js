@@ -3,62 +3,179 @@ import assert from 'node:assert/strict';
 import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 const { JSDOM } = createRequire(import.meta.url)('jsdom');
-const html = await readFile(new URL('../apps/vocabulary-test/index.html', import.meta.url), 'utf8');
-const script = await readFile(new URL('../apps/vocabulary-test/js/exam.js', import.meta.url), 'utf8');
-const appearance = await readFile(new URL('../js/features/appearance.js', import.meta.url), 'utf8');
-const bank = JSON.parse(await readFile(new URL('../apps/vocabulary-test/assets/vocabulary_test_bank.json', import.meta.url), 'utf8'));
-test('five question sets reset progress and timer and retain custom import support', async () => {
-  assert.equal(bank.sets.length, 5);
-  for (const [index, set] of bank.sets.entries()) {
-    assert.match(set.testCode, new RegExp(` · Bộ ${index + 1}$`));
-    assert.doesNotMatch(set.testTitle, /\?/);
-    for (const q of set.questions) {
-      assert.doesNotMatch(q.explanation, /\?/);
-    }
-    assert.equal(set.questions.length, 10);
-    for (const q of set.questions) {
-      assert.deepEqual(q.options.map(o => o.key), ['A','B','C','D']);
-      assert.ok(q.options.some(o => o.key === q.correctAnswer));
-      assert.ok(q.explanation.trim());
-    }
+const read = path => readFile(new URL('../apps/vocabulary-test/' + path, import.meta.url), 'utf8');
+const html = await read('index.html');
+const script = await read('js/exam.js');
+const appearance = await read('../../js/features/appearance.js');
+const bank = JSON.parse(await read('assets/internet-tmdt.json'));
+const vocab = JSON.parse(await read('assets/vocabulary_test_bank.json'));
+const settle = () => new Promise(resolve => setTimeout(resolve, 0));
+const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
+
+async function open(t, {saved, profile='test', fail=false}={}) {
+  const dom = new JSDOM(html, {url:'https://example.test/Lexical_Space/apps/vocabulary-test/', runScripts:'outside-only'});
+  const w = dom.window, d = w.document, el = id => d.getElementById(id);
+  t.after(() => w.close());
+  w.scrollTo = () => {};
+  w.SpaceSuite = {profile:() => profile, ready() {}};
+  w.HTMLDialogElement.prototype.showModal = function(){ this.open=true; };
+  w.HTMLDialogElement.prototype.close = function(){ this.open=false; };
+  w.localStorage.setItem('lexical_theme','plum');
+  w.eval(appearance);
+  if (saved) w.sessionStorage.setItem(saved.key, saved.data);
+  w.fetch = async path => ({ok:!fail, json:async () => path.includes('internet-tmdt') ? bank : vocab});
+  let seed = 1234;
+  w.Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  w.eval(script);
+  await settle();
+  const snapshot = () => {
+    const key = w.sessionStorage.key(0);
+    return {key,data:w.sessionStorage.getItem(key)};
+  };
+  const key = value => d.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:value,bubbles:true}));
+  return {w, d, el, key, snapshot};
+}
+
+test('714 sequential PDF records have four choices, one source key and valid page and chapter', () => {
+  assert.equal(bank.questions.length,714);
+  for (const [i,q] of bank.questions.entries()) {
+    assert.equal(q.sourceId,i+1);
+    assert.ok(q.question.trim() && q.chapter>=1 && q.chapter<=7 && q.page>=1 && q.page<=207);
+    assert.deepEqual(q.options.map(o=>o.key),['A','B','C','D']);
+    assert.ok(q.options.every(o => o.text.trim()));
+    assert.match(q.correctAnswer,/^[A-D]$/);
   }
-  const dom = new JSDOM(html, {url:'https://example.test/suite/apps/vocabulary-test/', runScripts:'outside-only'});
-  const w=dom.window, d=w.document;
-  w.fetch=async()=>({ok:true,json:async()=>bank});w.eval(script);
-  await new Promise(resolve=>setTimeout(resolve,0));
-  const buttons=[...d.querySelectorAll('[data-question-set]')];
-  d.querySelector('#optionsGrid button').click(); d.querySelector('#btnFlagQuestion').click();
-  w.Date.now = () => Date.parse('2030-01-01T00:00:00Z');
-  buttons[4].click();
-  assert.equal(d.querySelector('#answeredRatioText').textContent,'0/10');
-  assert.equal(d.querySelector('#paletteGrid').children.length,10);
-  assert.equal(d.querySelector('#paletteGrid .flagged'),null);
-  assert.equal(d.querySelector('#qPromptText').textContent,bank.sets[4].questions[0].question);
-  assert.equal(d.querySelector('#examCodeDisplay').textContent, 'Bộ 5 · B2/C1');
-  assert.ok(d.querySelector('.question-card .palette-strip #paletteGrid'));
-  assert.equal(d.querySelector('#timerDigits').textContent,'15:00');
-  assert.deepEqual(buttons.map(b=>b.getAttribute('aria-pressed')),['false','false','false','false','true']);
-  dom.window.close();
+  assert.deepEqual(bank.questions.filter(q=>q.excluded).map(q=>q.sourceId),[312,626]);
+  assert.equal(bank.questions[0].correctAnswer,'D');
+  assert.equal(bank.questions.at(-1).correctAnswer,'B');
+  assert.equal(bank.questions[413].options[1].text,'2001:0f68:0000:0000:0000:0000:1986:69af');
+  assert.equal(new Set(bank.questions.filter(q=>!q.excluded).map(q=>normalize(q.question))).size,412);
 });
-test('exam themes, shortcuts, flagging, submission, review and custom JSON', async () => {
-  const dom = new JSDOM(html, {url:'https://example.test/suite/apps/vocabulary-test/', runScripts:'outside-only'});
-  const {window:w}=dom, d=w.document, el=id=>d.getElementById(id);
-  w.HTMLDialogElement.prototype.showModal=function(){this.setAttribute('open','');};
-  w.HTMLDialogElement.prototype.close=function(){this.removeAttribute('open');};
-  w.localStorage.setItem('lexical_theme','plum');w.eval(appearance);
-  w.fetch=async()=>({ok:true,json:async()=>bank});w.eval(script);
-  await new Promise(resolve=>setTimeout(resolve,0));
-  assert.equal(el('paletteGrid').children.length,10);assert.equal(el('timerDigits').textContent,'15:00');
+
+for (const size of [10,20,30,40,50]) {
+  test(size+' random questions have distinct prompts, time limit, clean retry and original answer order',async t => {
+    const {w,el,snapshot} = await open(t);
+    assert.equal(w.sessionStorage.length,0);
+    assert.equal(el('exam').hidden,true);
+    const choices = [...el('sizeChoices').children];
+    assert.deepEqual(choices.map(b=>Number(b.value)),[10,20,30,40,50]);
+    choices.find(b=>Number(b.value)===size).click();
+    assert.equal(el('timeValue').textContent,size+' phút');
+    el('btnStart').click();
+    assert.equal(el('timerDigits').textContent,size+':00');
+    assert.equal(el('paletteGrid').children.length,size);
+    const {ids} = JSON.parse(snapshot().data);
+    const questions = ids.map(id=>bank.questions[id-1]);
+    assert.equal(questions.length,size);
+    assert.equal(new Set(questions.map(q=>normalize(q.question))).size,size);
+    assert.ok(questions.every(q=>!q.excluded));
+    assert.equal(el('qPromptText').textContent,questions[0].question);
+    assert.deepEqual([...el('optionsGrid').children].map(b=>b.lastChild.textContent),questions[0].options.map(o=>o.text));
+    el('paletteGrid').lastChild.click();
+    el('optionsGrid').firstChild.click();
+    el('btnFlagQuestion').click();
+    el('btnNextQ').click();
+    assert.ok(el('submitModal').open);
+    assert.match(el('submitWarningMsg').textContent,new RegExp((size-1)+' câu chưa'));
+    el('btnConfirmFinalSubmit').click();
+    assert.equal(w.sessionStorage.length,0);
+    assert.equal(el('reviewListContainer').children.length,size);
+    el('btnRestartExam').click();
+    assert.notDeepEqual(JSON.parse(snapshot().data).ids,ids);
+    assert.equal(el('answeredRatioText').textContent,'0/'+size);
+    assert.equal(el('paletteGrid').querySelector('.flagged'),null);
+  });
+}
+
+test('keyboard, flags, review, score, misses, chapter and PDF references', async t => {
+  const {w,d,el,key,snapshot}=await open(t);
   assert.equal(d.documentElement.dataset.lexicalTheme,'plum');
   w.localStorage.setItem('lexical_theme','mist');
   w.dispatchEvent(new w.StorageEvent('storage',{key:'lexical_theme',newValue:'mist'}));
   assert.equal(d.documentElement.dataset.lexicalTheme,'mist');
-  d.body.dispatchEvent(new w.KeyboardEvent('keydown',{key:'2',bubbles:true}));assert.equal(el('answeredRatioText').textContent,'1/10');
+  el('btnStart').click();
+  const qs=JSON.parse(snapshot().data).ids.map(id=>bank.questions[id-1]);
+  key('2');
   assert.equal(el('optionsGrid').children[1].getAttribute('aria-pressed'),'true');
-  el('btnFlagQuestion').click();assert.equal(el('paletteGrid').children[0].classList.contains('flagged'),true);
-  el('btnOpenSubmitModal').click();assert.match(el('submitWarningMsg').textContent,/9 unanswered/);el('btnConfirmFinalSubmit').click();
-  assert.equal(el('resUnansweredVal').textContent,'9');assert.equal(el('reviewListContainer').children.length,10);assert.match(el('reviewListContainer').textContent,/Explanation:/);
-  el('btnRestartExam').click();assert.equal(el('answeredRatioText').textContent,'0/10');
-  const input=el('jsonFileInput');const bad={name:'bad.json',text:async()=>JSON.stringify({questions:[]})};Object.defineProperty(input,'files',{value:[bad],configurable:true});input.dispatchEvent(new w.Event('change'));await new Promise(resolve=>setTimeout(resolve,0));assert.match(el('status').textContent,/non-empty/);assert.equal(el('paletteGrid').children.length,10);
-  const custom={...bank,questions:[{...bank.questions[0], question:'<img src=x onerror=alert(1)>',explanation:'Custom explanation'}]};const good={name:'test.json',text:async()=>JSON.stringify(custom)};Object.defineProperty(input,'files',{value:[good],configurable:true});input.dispatchEvent(new w.Event('change'));await new Promise(resolve=>setTimeout(resolve,0));assert.equal(el('paletteGrid').children.length,1);assert.equal(el('qPromptText').querySelector('img'),null);el('btnOpenSubmitModal').click();el('btnConfirmFinalSubmit').click();assert.match(el('reviewListContainer').textContent,/Custom explanation/);assert.equal(el('reviewListContainer').querySelector('img'),null);dom.window.close();
+  key(qs[0].correctAnswer);
+  el('btnFlagQuestion').click();
+  assert.ok(el('paletteGrid').firstChild.classList.contains('flagged'));
+  key('ArrowRight');
+  key(qs[1].correctAnswer==='A'?'B':'A');
+  el('btnOpenSubmitModal').click();
+  key('ArrowRight');
+  assert.match(el('qNumberTag').textContent,/2\/10/);
+  el('btnCancelSubmit').click();
+  el('btnOpenSubmitModal').click();
+  el('btnConfirmFinalSubmit').click();
+  assert.equal(el('grade').textContent,'1');
+  assert.equal(el('resScoreVal').textContent,'1');
+  assert.equal(el('resWrongVal').textContent,'1');
+  assert.equal(el('resUnansweredVal').textContent,'8');
+  const first=el('reviewListContainer').firstChild;
+  assert.ok(first.textContent.includes('Câu gốc '+qs[0].sourceId+' · Trang '+qs[0].page));
+  assert.ok(first.querySelector('.correct').textContent.includes('Bạn chọn'));
+  el('missedOnly').click();
+  assert.ok(first.hidden);
+  el('btnSetup').click();
+  assert.equal(el('setup').hidden,false);
+});
+
+test('tab resume is profile-specific, uses original deadline and submits once on timeout',async t=>{
+  const a=await open(t);
+  a.el('btnStart').click();
+  a.key('A');a.key('ArrowRight');a.el('btnFlagQuestion').click();
+  const saved=a.snapshot();
+  const other=await open(t,{saved, profile:'different'});
+  assert.equal(other.el('exam').hidden,true);
+  const b=await open(t,{saved});
+  assert.equal(b.snapshot().data,saved.data);
+  assert.equal(b.el('qPromptText').textContent,a.el('qPromptText').textContent);
+  assert.equal(b.el('answeredRatioText').textContent,'1/10');
+  assert.equal(b.el('btnFlagQuestion').getAttribute('aria-pressed'),'true');
+  b.el('btnOpenSubmitModal').click();
+  b.w.Date.now=()=>JSON.parse(saved.data).deadline+1;
+  b.d.dispatchEvent(new b.w.Event('visibilitychange'));
+  assert.equal(b.el('submitModal').open,false);
+  assert.match(b.el('resultFeedbackText').textContent,/Hết giờ/);
+  assert.equal(b.el('resTimeVal').textContent,'10:00');
+  assert.equal(b.el('resUnansweredVal').textContent,'9');
+  assert.equal(b.w.sessionStorage.length,0);
+});
+
+test('old vocabulary sets and custom JSON remain available with safe rendering',async t=>{
+  const {el,d,w}=await open(t);
+  assert.equal(vocab.sets.length,5);
+  for (const [i,set] of vocab.sets.entries()) {
+    el('bankSelect').value=String(i);
+    el('bankSelect').dispatchEvent(new w.Event('change'));
+    await settle();
+    assert.equal(el('sizes').hidden,true);
+    assert.equal(set.questions.length,10);
+    assert.ok(set.questions.every(q=>q.explanation.trim()));
+    el('btnStart').click();
+    assert.equal(el('timerDigits').textContent,'15:00');
+    assert.equal(el('qPromptText').textContent,set.questions[0].question);
+    el('btnOpenSubmitModal').click();el('btnConfirmFinalSubmit').click();el('btnSetup').click();
+  }
+  async function upload(data) {
+    const input=el('jsonFileInput');
+    Object.defineProperty(input,'files',{value:[{name:'test.json',text:async()=>JSON.stringify(data)}],configurable:true});
+    input.dispatchEvent(new w.Event('change'));
+    await settle();
+  }
+  await upload({questions:[]});
+  assert.match(el('status').textContent,/ít nhất/);
+  await upload({questions:[{...vocab.questions[0], question:'<img src=x onerror=alert(1)>',explanation:'Custom explanation'}]});
+  el('btnStart').click();
+  assert.equal(el('paletteGrid').children.length,1);
+  el('btnOpenSubmitModal').click();el('btnConfirmFinalSubmit').click();
+  assert.match(el('reviewListContainer').textContent,/Custom explanation/);
+  assert.equal(d.querySelector('img'),null);
+});
+
+test('unavailable bank disables start and shows retry',async t=>{
+  const {el}=await open(t,{fail:true});
+  assert.equal(el('btnStart').disabled,true);
+  assert.equal(el('retry').hidden,false);
 });
