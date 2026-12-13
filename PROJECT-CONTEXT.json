@@ -19,7 +19,7 @@
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
     "build": "tools/build-suite.py",
-    "recent_suite_update": "docs/architecture-delta-44.69.0.md"
+    "recent_suite_update": "docs/architecture-delta-44.70.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
@@ -114,13 +114,19 @@
     "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu."
   ],
   "checkpoint": {
-    "version": "44.69.0",
+    "version": "44.70.0",
     "release_date": "2026-12-14",
-    "cache": "c39936382b432c",
-    "validation": "14/14 kiểm thử Test đạt. Trình duyệt máy tính và màn hình 375 px đã xác nhận chọn thời gian, kiểm tra giới hạn và tải lại khi đang làm bài. 237/238 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc ae6315d.",
+    "cache": "bdf630ec64b6c0",
+    "validation": "18/18 kiểm thử Test đạt. Kiểm tra 127 tổ hợp chương, 632 đề hợp lệ và 3 trường hợp bị khóa. Đã thử chọn chương trên trình duyệt, tải lại và tạo đề mới. 241/242 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc 7d8871b.",
     "deployment": "Phát hành qua GitHub Pages từ nhánh main. Bản này giữ nền mã GitHub trước thay đổi Test."
   },
   "recent_changes": [
+    {
+      "version": "44.70.0",
+      "scope": "Arcade Hub · Test",
+      "note": "Thi thử theo một hay nhiều chương. Các mức vượt số câu không trùng bị khóa. Giữ lựa chọn chương khi tải lại và tạo đề mới.",
+      "source": "docs/architecture-delta-44.70.0.md"
+    },
     {
       "version": "44.69.0",
       "scope": "Arcade Hub · Test",
@@ -142,12 +148,6 @@
       "version": "44.60.1",
       "scope": "LexicalSpace",
       "note": "Hotfix Cài đặt: ô cờ bằng ô màu, sửa tràn ngang, thêm cờ Trung Quốc cho hai hàng chọn."
-    },
-    {
-      "version": "44.60.0",
-      "scope": "LexicalSpace",
-      "note": "Đồng bộ thư viện Pháp và Trung theo hồ sơ. Đưa dữ liệu Pháp cũ vào hàng chờ một lần. Thêm học tiếng Trung có pinyin và giao diện giản thể độc lập.",
-      "source": "docs/architecture-delta-44.43.0.md"
     }
   ]
 }

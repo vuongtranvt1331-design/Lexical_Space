@@ -61,10 +61,14 @@ button:focus-visible,a:focus-visible,select:focus-visible,.upload:focus-within,s
 .cover h1 span {white-space:nowrap}
 #bankInfo {font-weight:500; color:#ffffffe0; white-space:pre-wrap}
 .campus {position:absolute; bottom:-2px; left:3%; width:94%; color:#fff7dcda; z-index:-1}
-.configure {display:flex; flex-direction:column; justify-content:center; padding:46px 9%; gap:24px}
+.configure {display:flex; flex-direction:column; justify-content:center; padding:34px 8%; gap:18px}
 .configure h2,.report h1 {font-size:clamp(1.7rem,3vw,2rem)}
 fieldset {padding:0; min-width:0; border:none}
 legend {padding:0; font-weight:600; margin-bottom:12px}
+#chapterChoices {display:grid; grid-template-columns:1.65fr repeat(7,1fr); gap:6px}
+#chapterChoices button {padding:6px 0; font-variant-numeric:tabular-nums; min-width:0}
+#chapterInfo {margin-top:7px; font-size:.87rem; color:var(--muted)}
+#chapterInfo.warning {color:var(--bad)}
 #sizeChoices {display:grid; grid-template-columns:repeat(5,1fr); gap:9px}
 #sizeChoices button {font-size:1.18rem; padding:11px 0; font-variant-numeric:tabular-nums}
 .specs {padding:14px 0; border-block:1px solid var(--line); font-size:.97rem}
@@ -146,12 +150,15 @@ details p strong {display:block; font-size:.85rem}
 details .note {border-top:1px solid var(--line); padding-top:12px}
 .question-card,#resultSubject,.option {overflow-wrap:anywhere}
 @media(min-width:761px) and (max-height:780px) {
-  #setup {margin:30px auto 15px}
+  #setup {margin:18px auto 15px}
   .cover {padding-block:38px 204px}
-  .configure {padding-block:32px}
+  .configure {padding-block:22px; gap:14px}
+  .configure legend {margin-bottom:8px}
+  .specs {padding-block:10px}
   .tools {margin-top:15px}
 }
 @media(max-width:950px) {
+  #chapterChoices {grid-template-columns:repeat(4,1fr)}
   .layout {grid-template-columns:minmax(0,1fr) 275px; gap:16px}
   .palette-box {padding:18px}
   .configure {padding:34px 7%; gap:20px}

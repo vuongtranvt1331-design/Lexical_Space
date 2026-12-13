@@ -7,6 +7,7 @@
   const sizeButtons = [];
   let bank, groups, attempt, clock, revision = 0, count = 10;
   let internet = true;
+  let chapterIds = [], selectedChapters = [];
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -34,28 +35,82 @@
 
   // Draw one variant per prompt. Preserve A–D order for options that refer to other letters.
   const promptKey = q => q.question.normalize('NFC').toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
-  function prepareGroups(data) {
+  function prepareGroups(data, chapters) {
     const byPrompt = new Map();
     for (const q of data.questions) {
-      if (q.excluded) continue;
+      // Filter before grouping, since the same prompt can occur in different chapters.
+      if (q.excluded || !chapters.includes(q.chapter)) continue;
       const key = promptKey(q);
       if (!byPrompt.has(key)) byPrompt.set(key, []);
       byPrompt.get(key).push(q);
     }
-    if (byPrompt.size < sizes.at(-1)) throw Error('Ngân hàng chưa đủ 50 câu khác nhau.');
     return [...byPrompt.values()];
   }
 
+  function shuffle(items) {
+    for (let i = items.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [items[i], items[j]] = [items[j], items[i]];
+    }
+    return items;
+  }
+  const sample = items => items[Math.floor(Math.random() * items.length)];
   function draw() {
     if (!internet) return bank.questions;
-    const pool = groups.slice(), questions = [];
-    for (let i = 0; i < count; i++) {
-      const j = i + Math.floor(Math.random() * (pool.length - i));
-      [pool[i], pool[j]] = [pool[j], pool[i]];
-      const variants = pool[i];
-      questions.push(variants[Math.floor(Math.random() * variants.length)]);
+    const pool = shuffle(groups.slice()), questions = [];
+    // Represent each explicitly selected chapter, then fill from the combined pool.
+    if (selectedChapters.length > 1 && selectedChapters.length < chapterIds.length) {
+      for (const chapter of selectedChapters) {
+        const index = pool.findIndex(variants => variants.some(q => q.chapter === chapter));
+        if (index === -1 || questions.length === count) break;
+        const [variants] = pool.splice(index, 1);
+        questions.push(sample(variants.filter(q => q.chapter === chapter)));
+      }
     }
-    return questions;
+    while (questions.length < count) questions.push(sample(pool.pop()));
+    return shuffle(questions);
+  }
+
+  function updateAvailability() {
+    const insufficient = internet && groups.length < count;
+    $('btnStart').disabled = insufficient;
+    if (!internet) return;
+    for (const button of sizeButtons) button.disabled = Number(button.value) > groups.length;
+    const info = $('chapterInfo');
+    info.classList.toggle('warning', insufficient);
+    info.textContent = selectedChapters.length ? groups.length + ' câu không trùng' +
+      (insufficient ? '. Chọn ít câu hơn hoặc thêm chương.' : '') : 'Hãy chọn ít nhất một chương.';
+  }
+
+  function chooseChapters(chapters) {
+    selectedChapters = chapterIds.filter(id => chapters.includes(id));
+    const all = selectedChapters.length === chapterIds.length;
+    for (const button of $('chapterChoices').children) {
+      const pressed = button.value === 'all' ? all : !all && selectedChapters.includes(Number(button.value));
+      button.setAttribute('aria-pressed', String(pressed));
+    }
+    groups = prepareGroups(bank, selectedChapters);
+    updateAvailability();
+  }
+
+  function setupChapters() {
+    const all = element('button', 'Tất cả');
+    all.type = 'button';
+    all.value = 'all';
+    all.onclick = () => chooseChapters(chapterIds);
+    $('chapterChoices').replaceChildren(all, ...chapterIds.map(id => {
+      const b = element('button', id);
+      b.type = 'button';
+      b.value = String(id);
+      b.setAttribute('aria-label', 'Chương ' + id);
+      b.onclick = () => {
+        if (selectedChapters.length === chapterIds.length) chooseChapters([id]);
+        else if (selectedChapters.includes(id)) chooseChapters(selectedChapters.filter(n => n !== id));
+        else chooseChapters([...selectedChapters, id]);
+      };
+      return b;
+    }));
+    chooseChapters(chapterIds);
   }
 
   const timeChoice = $('durationSelect');
@@ -83,6 +138,7 @@
     count = size;
     sizeButtons.forEach(b => b.setAttribute('aria-pressed', String(Number(b.value) === count)));
     if (!bank) return;
+    updateAvailability();
     const seconds = defaultSeconds();
     $('timeValue').textContent = 'Mặc định · ' + (seconds % 60 ? format(seconds) : (seconds / 60) + ' phút');
   }
@@ -100,18 +156,23 @@
   let currentSource = 'internet', custom;
   function configure(data, source) {
     validate(data);
-    const variants = source === 'internet' ? prepareGroups(data) : null;
+    const ids = source === 'internet' ? [...new Set(data.questions.filter(q => !q.excluded).map(q => q.chapter))].sort((a,b) => a-b) : [];
+    if (source === 'internet' && (!ids.length || ids.some(id => !Number.isInteger(id) || id < 1))) {
+      throw Error('Ngân hàng thiếu thông tin chương.');
+    }
     currentSource = source;
     internet = source === 'internet';
     bank = data;
-    groups = variants;
+    chapterIds = ids;
     $('bankSelect').value = source;
     $('examCodeDisplay').textContent = data.testTitle || data.testCode || 'Đề tự chọn';
     if (internet) {
+      setupChapters();
       $('examCodeDisplay').replaceChildren('Internet & ', element('span', 'Thương mại'), ' ', element('span', 'điện tử'));
     }
     $('bankInfo').textContent = internet ? data.questions.length + ' câu hỏi  ·  ' +
-      new Set(data.questions.map(q => q.chapter)).size + ' chương' : data.questions.length + ' câu hỏi';
+      chapterIds.length + ' chương' : data.questions.length + ' câu hỏi';
+    $('chapters').hidden = !internet;
     $('sizes').hidden = !internet;
     timeChoice.disabled = false;
     timeChoice.value = 'auto';
@@ -120,7 +181,6 @@
     $('rules').textContent = (internet ? 'Đề được rút ngẫu nhiên, không lặp câu. ' : 'Chọn một đáp án cho mỗi câu. ') +
       'Bài tự nộp khi hết giờ. Câu bỏ trống không được điểm.';
     $('btnRestartExam').textContent = internet ? 'Tạo đề mới' : 'Làm lại';
-    $('btnStart').disabled = false;
     $('status').textContent = '';
     $('retry').hidden = true;
     chooseSize(count);
@@ -128,6 +188,7 @@
   async function load(source, resume = false, file = null) {
     const id = ++revision;
     $('btnStart').disabled = true;
+    $('chapters').disabled = $('sizes').disabled = true;
     $('retry').hidden = true;
     $('status').textContent = 'Đang tải đề…';
     try {
@@ -158,9 +219,11 @@
       if (id !== revision) return;
       $('status').textContent = err instanceof SyntaxError ? 'Tệp JSON không hợp lệ.' : 'Không mở được đề. ' + err.message;
       $('bankSelect').value = currentSource;
-      $('btnStart').disabled = !bank;
+      if (bank) updateAvailability();
       $('retry').hidden = Boolean(bank);
       if (!bank) $('bankInfo').textContent = 'Chưa tải được ngân hàng câu hỏi';
+    } finally {
+      if (id === revision) $('chapters').disabled = $('sizes').disabled = false;
     }
   }
 
@@ -173,8 +236,8 @@
   function persist() {
     if (!internet) return;
     try {
-      const {questions, answers, flags, index, deadline, minutes} = attempt;
-      sessionStorage.setItem(storageKey, JSON.stringify({ids: questions.map(q => q.sourceId), answers, flags, index, deadline, minutes}));
+      const {questions, answers, flags, index, deadline, minutes, chapters} = attempt;
+      sessionStorage.setItem(storageKey, JSON.stringify({ids: questions.map(q => q.sourceId), answers, flags, index, deadline, minutes, chapters}));
     } catch { /* Practice also works with browser storage disabled. */ }
   }
   function restore() {
@@ -182,15 +245,18 @@
     try { saved = JSON.parse(sessionStorage.getItem(storageKey)); } catch { return; }
     if (!saved) return;
     // Older attempts used one minute per question and saved only the deadline.
-    const {ids, answers, flags, deadline, index, minutes = null} = saved;
+    const {ids, answers, flags, deadline, index, minutes = null, chapters = chapterIds} = saved;
     if (!Array.isArray(ids) || !sizes.includes(ids.length) ||
+        !Array.isArray(chapters) || !chapters.length || chapters.length > chapterIds.length ||
+        new Set(chapters).size !== chapters.length || chapters.some(id => !chapterIds.includes(id)) ||
         !Number.isInteger(index) || index < 0 || index >= ids.length ||
         !Array.isArray(answers) || answers.length !== ids.length || answers.some(a => a !== null && ![...letters].includes(a)) ||
         !Array.isArray(flags) || flags.length !== ids.length || flags.some(v => typeof v !== 'boolean') ||
         (minutes !== null && (!Number.isInteger(minutes) || minutes < 1 || minutes > 180)) ||
         !Number.isFinite(deadline) || deadline > Date.now() + (minutes ?? ids.length) * 60000) return;
     const questions = ids.map(id => bank.questions.find(q => q.sourceId === id && !q.excluded));
-    if (!questions.every(Boolean) || new Set(questions.map(promptKey)).size !== questions.length) return;
+    if (!questions.every(q => q && chapters.includes(q.chapter)) || new Set(questions.map(promptKey)).size !== questions.length) return;
+    chooseChapters(chapters);
     chooseSize(ids.length);
     if (minutes !== null) {
       timeChoice.value = String(minutes);
@@ -203,15 +269,17 @@
     start({questions, answers, flags, deadline, index});
   }
   function start(saved) {
+    if (internet && groups.length < count) return;
     const questions = saved?.questions || draw();
     const minutes = timeChoice.value === 'auto' ? null :
       timeChoice.value === 'custom' ? customMinutes.valueAsNumber : Number(timeChoice.value);
     const seconds = minutes === null ? defaultSeconds() : minutes * 60;
     attempt = {
-      questions, minutes, seconds, deadline: Date.now() + seconds * 1000, index: 0,
+      questions, minutes, seconds, chapters: selectedChapters, deadline: Date.now() + seconds * 1000, index: 0,
       answers: Array(questions.length).fill(null), flags: Array(questions.length).fill(false), ...saved
     };
-    $('subject').textContent = $('examCodeDisplay').textContent;
+    $('subject').textContent = $('examCodeDisplay').textContent +
+      (internet && selectedChapters.length < chapterIds.length ? ' · Chương ' + selectedChapters.join(', ') : '');
     $('reviewListContainer').replaceChildren();
     render();
     show('exam', 'qPromptText');

@@ -1,4 +1,4 @@
-# LexicalSpace / SpaceSuite 44.69.0
+# LexicalSpace / SpaceSuite 44.70.0
 
 Bản tích hợp ngày 17/11/2026. Mở LexicalSpace làm app chính; GrammarSpace và ArcadeSpace chạy bên trong cùng phạm vi cài đặt. ArcadeSpace mở QuickDrawn/cờ vua, Sky Dominators và Poker. Các phần vẫn có mã nguồn, giao diện và tài nguyên riêng.
 
@@ -109,3 +109,7 @@ Xem [ghi chú về nguồn câu hỏi và cách tính điểm](docs/architecture
 ## 44.69.0 · 14/12/2026
 
 Trong **Arcade Hub → Test**, mở **Thời gian làm bài** để chọn một mốc có sẵn hoặc chọn **Tự nhập…** và điền từ 1 đến 180 phút cho cả bài. **Mặc định** dùng một phút mỗi câu cho đề Internet và thời lượng gốc cho đề từ vựng hoặc JSON. Khi tự chọn thời lượng, bạn có thể thay đổi số câu mà vẫn giữ số phút đã chọn.
+
+## 44.70.0 · 14/12/2026
+
+Ở **Arcade Hub → Test**, chọn một hay nhiều chương của môn Internet & Thương mại điện tử. Nhấn lại một chương để bỏ chọn, hoặc nhấn **Tất cả** để khôi phục toàn bộ ngân hàng. Màn hình hiển thị số câu khác nhau có thể rút. Nếu số câu bạn chọn vượt quá số có sẵn, hãy giảm số câu hoặc thêm chương. **Tạo đề mới** giữ chương, số câu và thời lượng.

@@ -12,7 +12,7 @@ const vocab = JSON.parse(await read('assets/vocabulary_test_bank.json'));
 const settle = () => new Promise(resolve => setTimeout(resolve, 0));
 const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-async function open(t, {saved, profile='test', fail=false}={}) {
+async function open(t, {saved, profile='test', fail=false, seed=1234}={}) {
   const dom = new JSDOM(html, {url:'https://example.test/Lexical_Space/apps/vocabulary-test/', runScripts:'outside-only'});
   const w = dom.window, d = w.document, el = id => d.getElementById(id);
   t.after(() => w.close());
@@ -24,7 +24,6 @@ async function open(t, {saved, profile='test', fail=false}={}) {
   w.eval(appearance);
   if (saved) w.sessionStorage.setItem(saved.key, saved.data);
   w.fetch = async path => ({ok:!fail, json:async () => path.includes('internet-tmdt') ? bank : vocab});
-  let seed = 1234;
   w.Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
   w.eval(script);
   await settle();
@@ -91,6 +90,104 @@ function chooseTime({el,w}, value) {
   el('durationSelect').value = value;
   el('durationSelect').dispatchEvent(new w.Event('change'));
 }
+
+const chapter = (ui, id) => ui.el('chapterChoices').querySelector('button[value="' + id + '"]');
+const size = (ui, count) => ui.el('sizeChoices').querySelector('button[value="' + count + '"]');
+function verifyDraw(ui, chapters, count) {
+  const saved = JSON.parse(ui.snapshot().data);
+  assert.deepEqual(saved.chapters, chapters);
+  const qs = saved.ids.map(id => bank.questions[id - 1]);
+  assert.equal(qs.length, count);
+  assert.equal(new Set(qs.map(q => normalize(q.question))).size, count);
+  assert.ok(qs.every(q => !q.excluded && chapters.includes(q.chapter)));
+  if (chapters.length < 7) assert.deepEqual(new Set(qs.map(q => q.chapter)), new Set(chapters));
+  return saved.ids;
+}
+function finish(ui) {
+  ui.el('btnOpenSubmitModal').click();
+  ui.el('btnConfirmFinalSubmit').click();
+}
+
+test('default is all chapters, each individual chapter uses only its eligible prompts', async t => {
+  const ui = await open(t);
+  assert.equal(ui.el('chapters').hidden, false);
+  assert.equal(ui.el('chapterChoices').children.length, 8);
+  assert.equal(chapter(ui, 'all').getAttribute('aria-pressed'), 'true');
+  assert.match(ui.el('chapterInfo').textContent, /412/);
+  for (let id = 1; id <= 7; id++) {
+    chapter(ui, 'all').click();
+    chapter(ui, id).click();
+    const available = new Set(bank.questions.filter(q => !q.excluded && q.chapter === id).map(q => normalize(q.question))).size;
+    assert.ok(ui.el('chapterInfo').textContent.startsWith(String(available)));
+    for (const n of [10,20,30,40,50]) assert.equal(size(ui, n).disabled, n > available);
+    const n = Math.min(50, Math.floor(available / 10) * 10);
+    size(ui, n).click();
+    ui.el('btnStart').click();
+    verifyDraw(ui, [id], n);
+    assert.equal(ui.el('qTopicTag').textContent, 'Chương ' + id);
+    finish(ui);
+    ui.el('btnSetup').click();
+  }
+});
+
+test('multiple chapters filter before deduplication and survive reload, retry and changing size', async t => {
+  const ui = await open(t);
+  for (const id of [7, 1, 4, 5, 5]) chapter(ui, id).click();
+  const selected = [1,4,7];
+  size(ui, 50).click();
+  chooseTime(ui, '45');
+  ui.el('btnStart').click();
+  const ids = verifyDraw(ui, selected, 50);
+  // A new tab gets its own random stream. Restore must still use the saved IDs.
+  const restored = await open(t, {saved:ui.snapshot(), seed:5678});
+  assert.deepEqual(verifyDraw(restored, selected, 50), ids);
+  assert.match(restored.el('subject').textContent, /Chương 1, 4, 7/);
+  finish(restored);
+  restored.el('btnRestartExam').click();
+  assert.equal(restored.el('timerDigits').textContent,'45:00');
+  assert.notDeepEqual(verifyDraw(restored, selected, 50), ids);
+  finish(restored);
+  restored.el('btnSetup').click();
+  size(restored, 10).click();
+  restored.el('btnStart').click();
+  verifyDraw(restored, selected, 10);
+});
+
+test('undersized pools and empty selections prevent start without changing size or adding chapters', async t => {
+  const ui = await open(t);
+  size(ui, 50).click();
+  chapter(ui, 7).click();
+  assert.match(ui.el('chapterInfo').textContent, /32.*thêm chương/);
+  assert.ok(ui.el('btnStart').disabled);
+  ui.el('btnStart').click();
+  assert.equal(ui.w.sessionStorage.length, 0);
+  chapter(ui, 7).click();
+  assert.match(ui.el('chapterInfo').textContent, /ít nhất một chương/);
+  assert.ok(ui.el('btnStart').disabled);
+  chapter(ui, 4).click();
+  assert.ok(size(ui, 50).disabled);
+  assert.equal(size(ui, 40).disabled, false);
+  chapter(ui, 7).click();
+  assert.equal(ui.el('btnStart').disabled, false);
+  ui.el('btnStart').click();
+  verifyDraw(ui, [4,7], 50);
+  finish(ui);
+  ui.el('btnSetup').click();
+  chapter(ui, 'all').click();
+  ui.el('btnStart').click();
+  verifyDraw(ui, [1,2,3,4,5,6,7], 50);
+});
+
+test('a saved selection cannot resume with questions from a different chapter', async t => {
+  const ui = await open(t);
+  chapter(ui, 2).click();
+  ui.el('btnStart').click();
+  const saved = ui.snapshot();
+  const data = JSON.stringify({...JSON.parse(saved.data), chapters:[3]});
+  const b = await open(t, {saved:{...saved,data}});
+  assert.equal(b.el('exam').hidden,true);
+  assert.equal(chapter(b, 'all').getAttribute('aria-pressed'),'true');
+});
 
 test('a fixed limit survives question count changes and retries, automatic time follows count', async t => {
   const ui = await open(t);
@@ -167,9 +264,11 @@ test('legacy attempts resume with the size-based duration and corrupted minutes 
   const saved=a.snapshot();
   const old=JSON.parse(saved.data);
   delete old.minutes;
+  delete old.chapters;
   const b=await open(t,{saved:{...saved,data:JSON.stringify(old)}});
   assert.equal(b.el('exam').hidden,false);
   assert.equal(b.el('durationSelect').value,'auto');
+  assert.equal(chapter(b, 'all').getAttribute('aria-pressed'),'true');
   const c=await open(t,{saved:{...saved,data:JSON.stringify({...old,minutes:181})}});
   assert.equal(c.el('exam').hidden,true);
 });
@@ -238,6 +337,7 @@ test('old vocabulary sets and custom JSON remain available with safe rendering',
     el('bankSelect').dispatchEvent(new w.Event('change'));
     await settle();
     assert.equal(el('sizes').hidden,true);
+    assert.equal(el('chapters').hidden,true);
     assert.equal(set.questions.length,10);
     assert.ok(set.questions.every(q=>q.explanation.trim()));
     el('btnStart').click();
@@ -254,6 +354,7 @@ test('old vocabulary sets and custom JSON remain available with safe rendering',
   await upload({questions:[]});
   assert.match(el('status').textContent,/ít nhất/);
   await upload({questions:[{...vocab.questions[0], question:'<img src=x onerror=alert(1)>',explanation:'Custom explanation'}]});
+  assert.equal(el('chapters').hidden,true);
   el('btnStart').click();
   assert.equal(el('paletteGrid').children.length,1);
   el('btnOpenSubmitModal').click();el('btnConfirmFinalSubmit').click();
