@@ -1,7 +1,7 @@
 {
   "release": {
     "name": "SpaceSuite",
-    "lexicalVersion": "44.71.0",
+    "lexicalVersion": "44.72.0",
     "date": "2026-12-19",
     "root": "LexicalSpace-project",
     "modules": [
@@ -13,14 +13,15 @@
       "space-dominators",
       "poker",
       "vocabulary-test",
+      "companion",
       "quick-ears"
     ],
-    "cacheVersion": "11dfbbcf0c0615"
+    "cacheVersion": "b700c819ad1269"
   },
   "primaryRoot": "LexicalSpace-v29/LexicalSpace-project",
   "modules": {
     "lexical": {
-      "entry": "index.html",
+      "entry": "lexical.html",
       "domIds": [
         "space-loader",
         "toast",
@@ -41,7 +42,6 @@
         "drawer-navigation",
         "badge-review-count",
         "badge-library-count",
-        "btn-drawer-grammarspace",
         "btn-drawer-arcadespace",
         "sync-status",
         "btn-close-drawer",
@@ -71,27 +71,36 @@
         "btn-fc-example-audio",
         "btn-fc-edit",
         "btn-fc-delete",
-        "fc-front-topic-badge",
-        "card-num-front",
-        "fc-word-meta",
-        "fc-front-word",
-        "fc-front-context",
-        "fc-prompt-collocations",
-        "reverse-recall-form",
-        "recall-answer-input",
-        "reverse-recall-help",
         "recall-feedback",
+        "card-num-front",
+        "fc-prompt",
+        "fc-prompt-title",
+        "fc-front-word-button",
+        "fc-front-word",
+        "fc-prompt-meta",
+        "fc-front-phonetic",
+        "fc-word-meta",
+        "fc-prompt-example",
+        "fc-front-context",
+        "fc-prompt-phrases",
+        "fc-prompt-collocations",
         "fc-answer",
-        "fc-answer-label",
-        "fc-answer-target",
         "fc-back-meaning",
-        "fc-back-sense",
+        "fc-answer-details",
+        "fc-answer-target",
+        "fc-answer-meta",
+        "fc-back-phonetic",
+        "fc-answer-pos",
+        "fc-back-example",
         "fc-answer-context",
-        "fc-answer-source",
         "fc-collocations",
         "fc-back-synonyms-list",
-        "recall-instruction",
+        "fc-usage-field",
+        "fc-usage-notes",
+        "fc-answer-source",
         "retrieval-controls",
+        "reverse-recall-form",
+        "recall-answer-input",
         "btn-fc-next",
         "review-favorites-container",
         "review-topic-popover-container",
@@ -117,6 +126,7 @@
         "quickfill-status",
         "confirm-input-meaning",
         "entry-details",
+        "input-phonetic-label",
         "input-phonetic",
         "input-pos",
         "input-collocations",
@@ -229,6 +239,8 @@
         "settings-heading",
         "btn-close-settings",
         "settings-main",
+        "interface-language",
+        "learning-language",
         "btn-update-old-vocabulary",
         "vocabulary-update-status",
         "btn-cancel-vocabulary-update",
@@ -276,23 +288,26 @@
         "lexicalspace-app"
       ],
       "scriptOrder": [
-        "./suite/js/core.js?v=43.19.0-4ba1a9ac80",
-        "./js/features/appearance.js?v=43.19.0-600e490765",
+        "suite/js/effects-volume.js?v=44.72.0-ddd24e7a19",
+        "./suite/js/core.js?v=44.72.0-bbe978645d",
+        "./js/features/appearance.js?v=44.72.0-600e490765",
         "https://cdn.tailwindcss.com",
         "https://unpkg.com/@phosphor-icons/web",
         "./js/features/loading-failsafe.js",
-        "./js/features/loading.js?v=43.19.0-0ab2d880db",
-        "./js/core/offline.js?v=43.19.0-39c886b7ac",
+        "./js/features/loading.js?v=44.72.0-0ab2d880db",
+        "./js/core/offline.js?v=44.72.0-263cb2c273",
+        "./js/features/interface-language.js?v=44.72.0-87e5d22ee4",
         "./js/main.js"
       ],
       "styleOrder": [
-        "./suite/css/components.css?v=43.19.0-69a13ed7c3",
-        "./css/main.css?v=43.8.0-light1",
+        "./suite/css/components.css?v=44.72.0-f54f4ae651",
+        "./css/main.css?v=44.72.0-754d847126",
         "./css/animations.css?v=43.8.0-light1",
-        "./css/recall-ui.css?v=43.8.0-light1",
-        "./css/entry-ui.css?v=43.19.0-bddea1d69e",
-        "./css/theme.css?v=43.19.0-0d9f0e4ae0",
-        "./suite/css/loader.css?v=43.19.0-1112a32a51",
+        "./css/recall-ui.css?v=44.72.0-ea0b8f7267",
+        "./css/entry-ui.css?v=44.72.0-371e6fcf8e",
+        "./css/theme.css?v=44.72.0-96ff498a10",
+        "./css/lexical-layout.css?v=44.72.0-a42cafc98b",
+        "./suite/css/loader.css?v=44.72.0-f2bed9e35f",
         "./css/no-script.css?v=43.8.0-light1"
       ],
       "domIdOrderChangedFrom43_3_0": false
@@ -312,30 +327,41 @@
         "topicWordCountBadge",
         "arcadeTopicSelect",
         "modeWarningMsg",
-        "btnPlayAirStrike",
+        "btnPlayLexical",
+        "btnPlayCompanion",
+        "btnPlayVocabTest",
+        "btnPlayGrammar",
         "btnPlayQuickDrawn",
+        "btnPlayAirStrike",
+        "btnPlaySpace",
         "btnPlayPoker",
-        "btnInsertCartridge",
-        "btnBackToLS",
+        "profileButton",
         "btnSoundToggle",
-        "soundIcon"
+        "soundIcon",
+        "profileDialog",
+        "profileTitle",
+        "hubName"
       ],
       "scriptOrder": [
-        "../../suite/js/core.js?v=43.19.0-4ba1a9ac80",
+        "../../suite/js/effects-volume.js?v=44.72.0-ddd24e7a19",
+        "../../suite/js/core.js?v=44.72.0-bbe978645d",
         "./js/appearance.js",
         "./assets/lexical-vocabulary.js",
-        "../../js/core/offline.js?v=43.19.0-39c886b7ac",
-        "../../js/features/loading.js?v=43.19.0-0ab2d880db",
-        "./js/arcade-2.js?v=43.19.0-bf424467b1"
+        "../../js/core/offline.js?v=44.72.0-263cb2c273",
+        "../../js/features/loading.js?v=44.72.0-0ab2d880db",
+        "./js/space-chase.js?v=44.72.0-ddfbbe75af",
+        "./js/arcade-2.js?v=44.72.0-99857409d4"
       ],
       "styleOrder": [
         "https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=Press+Start+2P&display=swap",
-        "../../suite/css/components.css?v=43.11.0-69a13ed7c3",
-        "./css/arcade-1.css?v=43.11.0-b611dcdafd",
-        "../../suite/css/no-script.css?v=43.11.0-2a571df59e",
-        "../../suite/css/loader.css?v=43.11.0-1112a32a51",
-        "../../suite/css/game-icons.css?v=43.11.0-18940026b2",
-        "./css/action-frames.css?v=43.11.0-6f8c4c9c09"
+        "../../suite/css/components.css?v=44.72.0-f54f4ae651",
+        "./css/arcade-1.css?v=44.72.0-0cc8ec9d43",
+        "../../suite/css/no-script.css?v=44.72.0-2a571df59e",
+        "../../suite/css/game-logo-loader.css?v=44.72.0-0d8db1e93c",
+        "../../suite/css/loader.css?v=44.72.0-f2bed9e35f",
+        "../../suite/css/game-icons.css?v=44.72.0-18940026b2",
+        "./css/action-frames.css?v=44.72.0-a19e666164",
+        "./css/space-chase.css"
       ],
       "domIdOrderChangedFrom43_3_0": true
     },
@@ -703,6 +729,208 @@
         "../arcade/css/action-frames.css?v=43.11.0-6f8c4c9c09"
       ],
       "domIdOrderChangedFrom43_3_0": true
+    },
+    "companion": {
+      "entry": "apps/companion/index.html",
+      "domIds": [
+        "book",
+        "clock",
+        "flag",
+        "arrow",
+        "upload",
+        "check",
+        "examActions",
+        "timerBox",
+        "timerDigits",
+        "btnOpenSubmitModal",
+        "setup",
+        "examCodeDisplay",
+        "bankInfo",
+        "hatch",
+        "col",
+        "wing",
+        "examSettings",
+        "setupTitle",
+        "bankSelect",
+        "chapters",
+        "chapterChoices",
+        "chapterInfo",
+        "sizes",
+        "sizeChoices",
+        "durationSelect",
+        "timeValue",
+        "customTime",
+        "customMinutes",
+        "rules",
+        "btnStart",
+        "status",
+        "retry",
+        "exam",
+        "subject",
+        "questionCard",
+        "qNumberTag",
+        "qTopicTag",
+        "btnFlagQuestion",
+        "qMarks",
+        "qPen",
+        "qUndo",
+        "qClear",
+        "qPromptText",
+        "qContextBox",
+        "optionsGrid",
+        "btnPrevQ",
+        "btnNextQ",
+        "nextText",
+        "answeredRatioText",
+        "progress",
+        "paletteGrid",
+        "results",
+        "resultSubject",
+        "resultTitle",
+        "resultFeedbackText",
+        "grade",
+        "resScoreVal",
+        "resWrongVal",
+        "resUnansweredVal",
+        "resTimeVal",
+        "btnSetup",
+        "btnRestartExam",
+        "missedOnly",
+        "reviewListContainer",
+        "allCorrect",
+        "submitModal",
+        "submitTitle",
+        "submitWarningMsg",
+        "btnCancelSubmit",
+        "btnConfirmFinalSubmit"
+      ],
+      "scriptOrder": [
+        "../../suite/js/core.js?v=44.72.0-bbe978645d",
+        "../../js/features/appearance.js?v=44.72.0-600e490765",
+        "../../js/core/offline.js?v=44.72.0-263cb2c273",
+        "../vocabulary-test/js/test-tools.js?v=44.72.0-dd9b4255cd",
+        "../vocabulary-test/js/exam.js?v=44.72.0-01081fda1d"
+      ],
+      "styleOrder": [
+        "../vocabulary-test/css/exam.css?v=44.72.0-a020350370"
+      ]
+    },
+    "vocabulary-test": {
+      "entry": "apps/vocabulary-test/index.html",
+      "domIds": [
+        "book",
+        "clock",
+        "flag",
+        "arrow",
+        "upload",
+        "check",
+        "listenActions",
+        "listenTimer",
+        "listenTime",
+        "hwSubmit",
+        "hwDownload",
+        "examActions",
+        "timerBox",
+        "timerDigits",
+        "btnOpenSubmitModal",
+        "setup",
+        "examCodeDisplay",
+        "bankInfo",
+        "hatch",
+        "col",
+        "wing",
+        "examSettings",
+        "setupTitle",
+        "assignmentDrop",
+        "assignmentFile",
+        "assignmentHelp",
+        "assignmentMessage",
+        "durationSelect",
+        "timeValue",
+        "customTime",
+        "customMinutes",
+        "rules",
+        "btnStart",
+        "status",
+        "homework",
+        "hwClose",
+        "hwTitle",
+        "hwSaved",
+        "hwScore",
+        "hwTracks",
+        "hwTrack",
+        "hwSpeed",
+        "hwAudio",
+        "hwAudioError",
+        "hwClips",
+        "hwMarks",
+        "hwPen",
+        "hwUndo",
+        "hwClear",
+        "hwSheet",
+        "hwPrevious",
+        "hwNext",
+        "hwCount",
+        "hwProgress",
+        "hwInfo",
+        "hwPalette",
+        "hwRetry",
+        "hwDialog",
+        "hwConfirmTitle",
+        "hwWarning",
+        "hwCancel",
+        "hwConfirm",
+        "exam",
+        "subject",
+        "questionCard",
+        "qNumberTag",
+        "qTopicTag",
+        "btnFlagQuestion",
+        "qMarks",
+        "qPen",
+        "qUndo",
+        "qClear",
+        "qPromptText",
+        "qContextBox",
+        "optionsGrid",
+        "btnPrevQ",
+        "btnNextQ",
+        "nextText",
+        "answeredRatioText",
+        "progress",
+        "paletteGrid",
+        "results",
+        "resultSubject",
+        "resultTitle",
+        "resultFeedbackText",
+        "grade",
+        "resScoreVal",
+        "resWrongVal",
+        "resUnansweredVal",
+        "resTimeVal",
+        "btnSetup",
+        "btnRestartExam",
+        "missedOnly",
+        "reviewListContainer",
+        "allCorrect",
+        "submitModal",
+        "submitTitle",
+        "submitWarningMsg",
+        "btnCancelSubmit",
+        "btnConfirmFinalSubmit"
+      ],
+      "scriptOrder": [
+        "../../suite/js/core.js?v=44.72.0-bbe978645d",
+        "../../js/features/appearance.js?v=44.72.0-600e490765",
+        "../../js/core/offline.js?v=44.72.0-263cb2c273",
+        "./js/test-tools.js?v=44.72.0-dd9b4255cd",
+        "./js/exam.js?v=44.72.0-01081fda1d",
+        "./js/homework.js?v=44.72.0-808a651a12"
+      ],
+      "styleOrder": [
+        "./css/exam.css?v=44.72.0-a020350370",
+        "./css/homework.css?v=44.72.0-da4c8e8468"
+      ]
     }
   },
   "changedExistingSourceFiles": {
@@ -1066,14 +1294,15 @@
     "childManifest": "../../manifest.webmanifest",
     "worker": "root service-worker.js",
     "retireCaches": "own scoped old shell only; media-v1 retained",
-    "updates": "Versioned install + normal revalidation; three already-viewed Hub logos cache-first in current content-hashed shell; no forced in-match reload.",
-    "offlineMedia": "cached on use, not all82MB at install"
+    "updates": "Scoped shell and shared Hub logos, application media and question banks cached on first use.",
+    "offlineMedia": "cached on use, not all82MB at install",
+    "entry": "apps/arcade/index.html"
   },
   "verification": {
-    "release": "44.71.0",
-    "nodeTests": 249,
+    "release": "44.72.0",
+    "nodeTests": 253,
     "nodeFailures": 1,
-    "browser": "Test homework round trip, 375px and desktop, multi-track legacy import, real audio, grade, export, resume."
+    "checks": "252/253 kiểm thử đạt. Kiểm thử deck-links.test.js hết thời gian trên cả mã 4e59d1f trước cập nhật. Chromium 1280 và 375 px. Đã thử đổi phần, lưu nét gạch, tiếp tục bài, tự chấm 40/40 và mở lại khi ngoại tuyến."
   },
   "files": [
     {
@@ -1088,8 +1317,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 7091,
-      "sha256": "7182c4d07b06b818cd23175d76d3821161304d3bb18224409ac9814c9e3dcd16"
+      "bytes": 7217,
+      "sha256": "cddbd83080cff9502f6504e97f2b15d6fc952ee364f7ecc34c1e1a7fcfc7a6b4"
     },
     {
       "path": "apps/arcade/.nojekyll",
@@ -1110,6 +1339,11 @@
       "path": "apps/arcade/assets/arcade_space_logo.png",
       "bytes": 1214369,
       "sha256": "b4465514c914346e315a64641a436e8bc371b8e7ce274afd12f24d56bccf4b07"
+    },
+    {
+      "path": "apps/arcade/assets/arcade_space_logo.webp",
+      "bytes": 137424,
+      "sha256": "99a6ba178017e2051b953d0c6fafd0ce3581c45028e9e13463c4235777301226"
     },
     {
       "path": "apps/arcade/assets/audio/game-open.mp3",
@@ -1147,9 +1381,29 @@
       "sha256": "499d5b6fece877af0ec3229b5207a331fad2dad3edd0886f7d9fe314cd6edd09"
     },
     {
+      "path": "apps/arcade/assets/logo/companion.svg",
+      "bytes": 9853,
+      "sha256": "5ba8a1b6c11deaed0eed4a38a7f67f8f97b2b86ba200dc61ecc71c056f465158"
+    },
+    {
+      "path": "apps/arcade/assets/logo/dictation_practice.webp",
+      "bytes": 280846,
+      "sha256": "c013f93dd340a9758025af18e697201468a23aa21e85de7379dfb2d0761285b7"
+    },
+    {
       "path": "apps/arcade/assets/logo/fist_of_legends.png",
       "bytes": 2273414,
       "sha256": "bb7a7a91303987ee7c93457ff10b6d1786a836ffe8fdf045e8974eedb3d78884"
+    },
+    {
+      "path": "apps/arcade/assets/logo/grammar_space.webp",
+      "bytes": 195984,
+      "sha256": "8601d2af7d19ccc7a2bedccf3998b251b568e3e07b953e4ec25d1453e0fc75df"
+    },
+    {
+      "path": "apps/arcade/assets/logo/lexicalspace.svg",
+      "bytes": 8014,
+      "sha256": "2f3614ed9bc501b6ad584e4626cbcad01406ae0d571c6f2a286b5a2e3aac5008"
     },
     {
       "path": "apps/arcade/assets/logo/quick_ears.png",
@@ -1167,6 +1421,16 @@
       "sha256": "aa1aa020e49141bb23871e21b899a6d67bc24d5c3ae4739ff1b5c750a25208a8"
     },
     {
+      "path": "apps/arcade/assets/logo/sky_dominators_logo.webp",
+      "bytes": 158856,
+      "sha256": "c5a7c44f8dcedddc6e568845a6bccd1daccd74c19b3373ee43bb33a6f6e93b2f"
+    },
+    {
+      "path": "apps/arcade/assets/logo/space_dominator_super_update.webp",
+      "bytes": 257816,
+      "sha256": "39f1b7e33099f691a22443d5c169b762161c75f8e8f2e895beefd8b5cf0b51b7"
+    },
+    {
       "path": "apps/arcade/assets/logo/spellsmith.png",
       "bytes": 1932339,
       "sha256": "26cbc7789e63207aa208c18e5a88579de522f83fc70bd8aa0f657a6e5826a512"
@@ -1177,14 +1441,29 @@
       "sha256": "d942083688fe192ccec325fa75ced2a2d81ba387755d33ea3125471648f1eca6"
     },
     {
+      "path": "apps/arcade/assets/logo/vocabulary_test.webp",
+      "bytes": 196564,
+      "sha256": "d9e517244d312c84e2265e727842fc924e57bd64610bc14353f7366232767b90"
+    },
+    {
       "path": "apps/arcade/assets/logo/wild_west_poker_logo.png",
       "bytes": 1381239,
       "sha256": "39e7cea3648c2daa017510740c167ff7749927fa90b95fefb801cf1d4f1d85d6"
     },
     {
+      "path": "apps/arcade/assets/logo/wild_west_poker_logo.webp",
+      "bytes": 239034,
+      "sha256": "d0571ed0d00d66649359386de546719126a63f12475c1d91e60bd9fe5077e0b0"
+    },
+    {
       "path": "apps/arcade/assets/logo/word_battles_logo.png",
       "bytes": 1526527,
       "sha256": "b857800f9a562d9249d383ca6ab885b1b704c026cee973cb628ec5bb712f7333"
+    },
+    {
+      "path": "apps/arcade/assets/logo/word_battles_logo.webp",
+      "bytes": 316892,
+      "sha256": "828f48d131ab973c85caad80543502c740f9ef323b0ed320daa912ae399451d1"
     },
     {
       "path": "apps/arcade/assets/system-controls.png",
@@ -1203,13 +1482,13 @@
     },
     {
       "path": "apps/arcade/css/arcade-1.css",
-      "bytes": 18937,
-      "sha256": "71fc542929d358793d428fe16a4c7246602e7c6d2a2171ca1df64f90a14be950"
+      "bytes": 21405,
+      "sha256": "0cc8ec9d43ab4e6ca5acddcd451c578ae763a4d5c3395ee85654e6736f713540"
     },
     {
       "path": "apps/arcade/index.html",
-      "bytes": 12765,
-      "sha256": "62348a7469b4be1b6f302debec35c0426107b0139a69967ede8249ac180ee1da"
+      "bytes": 14189,
+      "sha256": "ab31741aea2bfcbb8c4ee471e5eb0db303cb922e6d176da86b40444db3120a58"
     },
     {
       "path": "apps/arcade/js/action-frames.js",
@@ -1223,8 +1502,18 @@
     },
     {
       "path": "apps/arcade/js/arcade-2.js",
-      "bytes": 28565,
-      "sha256": "8185c2add39b58e06efb9646d258ef36bdfbf441357d7076d4af01657cf617b7"
+      "bytes": 30245,
+      "sha256": "99857409d42bc5ece25f45c5fdb26f09838a438e7e01272b46a560baf5667a73"
+    },
+    {
+      "path": "apps/arcade/js/space-chase.js",
+      "bytes": 4061,
+      "sha256": "ddfbbe75afe524c10f751c80c9f9ac52eb8113452355f80c534aedc2dd03b6a5"
+    },
+    {
+      "path": "apps/companion/index.html",
+      "bytes": 10802,
+      "sha256": "8a93bb1d890aef51a34d73392762d3efc564d0fbce0ffdb264cc08159cfee68e"
     },
     {
       "path": "apps/grammar/css/notebook-3d.css",
@@ -1239,7 +1528,7 @@
     {
       "path": "apps/grammar/index.html",
       "bytes": 5921,
-      "sha256": "3b2b8559508ed65805787daa34a60744afd86078385dcf7978096d48f5e027b2"
+      "sha256": "b948cea12492ab7b6be039048632d4d9a825dbdf26d9bb972749b849cdaf62c7"
     },
     {
       "path": "apps/grammar/js/app.js",
@@ -1618,8 +1907,8 @@
     },
     {
       "path": "apps/poker/index.html",
-      "bytes": 14584,
-      "sha256": "b69e2db69e28a5db4ae0d014c3259db6f3c5a17959b6c81a7f029ecfe30b4bca"
+      "bytes": 14586,
+      "sha256": "1279f6db86a3dfb693322581badd50edbbb61731dc6c791df75de2931a7d8987"
     },
     {
       "path": "apps/poker/js/poker-1.js",
@@ -1848,8 +2137,8 @@
     },
     {
       "path": "apps/quick-drawn/index.html",
-      "bytes": 21712,
-      "sha256": "5bb7053d9b5893eb2aa0b524a69ec54c90227fc36941aabb8d8183ffbb9cde31"
+      "bytes": 21714,
+      "sha256": "b97c1eb55f52586211d3a4e9c4ef6218d4ffa71309f7ac81d7f6fa2e989dc5a3"
     },
     {
       "path": "apps/quick-drawn/js/audio.js",
@@ -1938,8 +2227,8 @@
     },
     {
       "path": "apps/quick-ears/index.html",
-      "bytes": 4132,
-      "sha256": "f12cc63ed28933deb5b78672af1c2510619430cb0c2cd70cd7455cf4b54f11ae"
+      "bytes": 4133,
+      "sha256": "ffc211ecba1d4e0d3a760c58b52a129c41114d3681b35d02766d8999b2d33824"
     },
     {
       "path": "apps/quick-ears/lessons.json",
@@ -7313,8 +7602,8 @@
     },
     {
       "path": "apps/sky-dominators/index.html",
-      "bytes": 33364,
-      "sha256": "193eb7f79a564bc34481fa83598d83929dee3b7c2319957765f4b9adf5341998"
+      "bytes": 33367,
+      "sha256": "95a0454698912dd5b54abc991bd131d033ce9294d32cea14667b42dadccfb7c5"
     },
     {
       "path": "apps/sky-dominators/js/app.js",
@@ -7874,7 +8163,7 @@
     {
       "path": "apps/space-dominators/boss-practice.html",
       "bytes": 5024,
-      "sha256": "084fdf5012e1f894cc7e2666aa8251f7d70fc8d5f97e07d40422c3e5b3384bd0"
+      "sha256": "b49ead6487d96dc67c53c7204fea3a115995552bf7b8e74af02dd5b4787c8197"
     },
     {
       "path": "apps/space-dominators/boss-practice.js",
@@ -7948,8 +8237,8 @@
     },
     {
       "path": "apps/space-dominators/index.html",
-      "bytes": 13125,
-      "sha256": "b6c6d7ad4bfe52c2a84c28b1f1aa8f789ae96ec75a68de04f433c3ff3a4d35b2"
+      "bytes": 13127,
+      "sha256": "0d56f05a4c71b44a90569d76af4b7071416f5e045118c040dbcd60a0e34b3ed6"
     },
     {
       "path": "apps/space-dominators/inspecting-dock.js",
@@ -7988,33 +8277,38 @@
     },
     {
       "path": "apps/vocabulary-test/css/exam.css",
-      "bytes": 12275,
-      "sha256": "af96a960f520134f11826ca134f5142aa00bbc748a695eebbd915091283f4404"
+      "bytes": 13578,
+      "sha256": "a020350370eeaced6728fde5dcda6aa849b160bd3c2eee86ae980b41a11671d4"
     },
     {
       "path": "apps/vocabulary-test/css/homework.css",
-      "bytes": 5383,
-      "sha256": "78e889ee62344e547b8c02afe4fc8363b76e38f4825ee5c1eec30bb07a7130b1"
+      "bytes": 5774,
+      "sha256": "da4c8e846860ab76a25405a0477345eeb467ba307e2d443d97ab7890c395a07b"
     },
     {
       "path": "apps/vocabulary-test/index.html",
-      "bytes": 14421,
-      "sha256": "11c95adb570b9d5d462ca9fd55742080513f4f2273b5c9ecf473578b62e3338e"
+      "bytes": 14286,
+      "sha256": "1de62b22f4bdf5d299c8af1151ae2913351ff10f03452ee3be9afc84b91e1d3d"
     },
     {
       "path": "apps/vocabulary-test/js/exam.js",
-      "bytes": 20931,
-      "sha256": "06b957f1b8e791dbfedbf3223b012ad68368c4cdac84887e19b64435beb2c3d3"
+      "bytes": 21124,
+      "sha256": "01081fda1d33ca2791bf91bf90bc01cfa5484402882a41fa4be42a8965f5a509"
     },
     {
       "path": "apps/vocabulary-test/js/homework.js",
-      "bytes": 15205,
-      "sha256": "784b7efabd03c219ecfe81abee3e5be5fb6fa0b86ed400468f8ec500ac4500d6"
+      "bytes": 18350,
+      "sha256": "808a651a12e1ee1bd47134f4d523a5d5b278009872b0166a5c3d5ed4e8020033"
     },
     {
       "path": "apps/vocabulary-test/js/listening-format.js",
-      "bytes": 4780,
-      "sha256": "9b7ef081daa7fe87a4c80fca8a3f4e57cb6f0213e7bd887cc57414cfae52f135"
+      "bytes": 4817,
+      "sha256": "a81ff4d66e49fd79a952ac5c09d754ddb1abaf711ee6ef7e002d1e069fa74755"
+    },
+    {
+      "path": "apps/vocabulary-test/js/test-tools.js",
+      "bytes": 4144,
+      "sha256": "dd9b4255cdba34504a607ffb1ddb1257275edbf9ae2619e23a5935e43161a18d"
     },
     {
       "path": "assets/icons/icon-192.png",
@@ -8127,6 +8421,11 @@
       "sha256": "be15f6e30caaaa172ae4fec919d3afbbeec2cee059d4b42548557c99266bb882"
     },
     {
+      "path": "docs/architecture-delta-44.72.0.md",
+      "bytes": 2644,
+      "sha256": "2bbd7440f991e64794635fe55b8b743ff855e32bcc698a5f49a644cba5798452"
+    },
+    {
       "path": "firestore/firestore.rules",
       "bytes": 1962,
       "sha256": "fee2aa72ffc952d0aba626ff993f98cf297e21e745d09475edc55b5e47bca5f3"
@@ -8143,8 +8442,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 58303,
-      "sha256": "ef7523d6d1c2e53f51f550bb8bfac26adbb6029ac324866348b308a09dfbff99"
+      "bytes": 1020,
+      "sha256": "495761f442868af45532a549958d0510214a7ad9d1d35466af7377584367e0a6"
     },
     {
       "path": "js/core/ai-vocabulary.js",
@@ -8322,6 +8621,11 @@
       "sha256": "d71c7cbdc7f767e70e56cfeb7ef2b30bdf6c86f559d003bb73f3746bea5ba15d"
     },
     {
+      "path": "lexical.html",
+      "bytes": 58279,
+      "sha256": "4dac7b801500294d500ed866f2689d318518eea3d692e3494594329f43f32535"
+    },
+    {
       "path": "manifest.webmanifest",
       "bytes": 956,
       "sha256": "c1cdeea044e5aeb2389d26a0f03ea1b110067297475fe217870f0e7d0dc37a6e"
@@ -8329,27 +8633,27 @@
     {
       "path": "offline.html",
       "bytes": 678,
-      "sha256": "2c965bb51a2829e9c41c0f3aa810f5fe3e017d77167c58946add5342c0f6862e"
+      "sha256": "d22d1f27408d298efdc6fb88652c4d197f143747de13e5ab3c2cf727463d295e"
     },
     {
       "path": "package-lock.json",
       "bytes": 13732,
-      "sha256": "b7f6b54f3205a2569f92ff266b73a4fb700b94f9895f9852741c2a91eebc5c35"
+      "sha256": "ba9e4c21a4865783e3904b14a68924d4cac9711f44880fa58020dc969b14d33d"
     },
     {
       "path": "package.json",
       "bytes": 248,
-      "sha256": "5a9fd04464758546791099eb5c211331676e9001291b589453386fd5e11a3c7c"
+      "sha256": "2294ee0678b35f802c8127bf29e050312b084a49c739d926787b0a9594866308"
     },
     {
       "path": "PROJECT-CONTEXT.json",
-      "bytes": 8286,
-      "sha256": "2ce0d6b7f61337073825e58f1755ea89390f578810513c636f56b510d6f27c80"
+      "bytes": 9026,
+      "sha256": "b6b49495a81a2c1a3984acd9b60497f1288f540a9d90eedd29d6d82856584575"
     },
     {
       "path": "README-SUITE.md",
-      "bytes": 12125,
-      "sha256": "cfdfd2cb31fed33d2705626a4fe1b4bdda78f71c33d1f165be3132dec81dd483"
+      "bytes": 12254,
+      "sha256": "c5e4d3fc708f700edb4dd8f28e1e95a3770ee82c570bc52edfa04f614aec8ea9"
     },
     {
       "path": "run-local.bat",
@@ -8368,8 +8672,8 @@
     },
     {
       "path": "service-worker.js",
-      "bytes": 20235,
-      "sha256": "50106ce6dbac5cae90bed86118aa487165333da1a3844da4b0a44e25592707f4"
+      "bytes": 9451,
+      "sha256": "f22918aa0ef0539ab72a343deedf542e4d5f77fb7b514c93ffd13b36e2c48985"
     },
     {
       "path": "start-localhost.bat",
@@ -8418,8 +8722,8 @@
     },
     {
       "path": "suite/js/core.js",
-      "bytes": 5857,
-      "sha256": "4ba1a9ac80e36e28d95ba9d74918725024614a2f4f90ed4d1d1ddb7c7e30e6bd"
+      "bytes": 6172,
+      "sha256": "bbe978645d564f854bbfa13585508ee2b6198a332a1b85f587a03a88e4c2cd1e"
     },
     {
       "path": "suite/js/effects-volume.js",
@@ -8433,18 +8737,18 @@
     },
     {
       "path": "suite/release.json",
-      "bytes": 350,
-      "sha256": "2aaddcb393ced00ff14ec5d3d33d2e074d211f525f206b6c4e48bdec42bd19d7"
+      "bytes": 368,
+      "sha256": "2da3254ab3d811d4570c410364bf9b82b8a7525e6dc5ceeddcf91d4cf1bf4c81"
     },
     {
       "path": "teacher/index.html",
       "bytes": 24470,
-      "sha256": "76491c977c87bd2340f530c0ea8bab9683e8f5f85711c43b81dc11965bf25e34"
+      "sha256": "c6241fbe77893412622e4d0928c112a981bcb4de2d124ee284569adde8a745c2"
     },
     {
       "path": "teacher/listening.html",
-      "bytes": 2389362,
-      "sha256": "99e6e281f1fb60e87b00e1696384b2bedf3eb8602740ab2a36bac8ee596e8ff2"
+      "bytes": 2389364,
+      "sha256": "03ff3d4f05a130e5a077bca61201cd6c405d8b82f871bde5d9e1bfac8c5fa74f"
     },
     {
       "path": "teacher/listening.js",
@@ -8458,23 +8762,23 @@
     },
     {
       "path": "tests/card-borders.test.js",
-      "bytes": 4026,
-      "sha256": "53e1208164dbbf5a693c0ba1160632092121ac442d3ce357ed3cc24ba3043f62"
+      "bytes": 4099,
+      "sha256": "0247d455b7c07724418e00ed72e2a784eb082546dd1299529cf223bef5979099"
     },
     {
       "path": "tests/check-more-cards.test.js",
-      "bytes": 6987,
-      "sha256": "e028b3b931f2750be43fb7bf4d28f31e18e5361c792db53e720b8c8e6dffa873"
+      "bytes": 7151,
+      "sha256": "2c322b077c7d27cbe905df5648d2ba92e96c71f36a1e12aa1ab2e4747a37533b"
     },
     {
       "path": "tests/chinese-study.test.js",
-      "bytes": 4966,
-      "sha256": "a8657c63b781202b51c4a0275b0b15adf0b65358ecaf892c5ef42122b8732313"
+      "bytes": 4968,
+      "sha256": "5dbc5bcc920a3078086dd3453159a337c9979e494e5c21a622b3c6ed0b2c3ff2"
     },
     {
       "path": "tests/cloud-bootstrap.test.js",
-      "bytes": 4981,
-      "sha256": "446c5407b7b647181f053815f98759e8218bd4a8d37125f6934a433705a44700"
+      "bytes": 4983,
+      "sha256": "c72988c3fec66f2bd89ce46d1aa79be3dcfabd4ec9c08d677e6b397165dbc226"
     },
     {
       "path": "tests/coop-room-solo.test.js",
@@ -8493,28 +8797,38 @@
     },
     {
       "path": "tests/daily-limits.test.js",
-      "bytes": 9476,
-      "sha256": "9acef2903e2ee64e1625c15f67ef43aeb795bc05b0b62b1a1cd22df49c85b0b2"
+      "bytes": 9478,
+      "sha256": "25dda0453e12de832e19574b207cd74523a2f6cc249a1b0b4f966eb05dc8d3dc"
     },
     {
       "path": "tests/deck-codes.test.js",
-      "bytes": 9183,
-      "sha256": "bb484e24a86ff6e313954743d07e4cc266d78ba6a05bf5ae18244c47f2cd5bba"
+      "bytes": 9185,
+      "sha256": "f1ff4c675ea109b0ea945496419a3071c9dc1b4073510c36e8b002825ed44519"
+    },
+    {
+      "path": "tests/deck-links.test.js",
+      "bytes": 9461,
+      "sha256": "5c9a7f3b7f50a78a36d9efecd51da4a89de94ef687485459084198f8ea0cd10b"
     },
     {
       "path": "tests/entry-return.test.js",
-      "bytes": 6745,
-      "sha256": "d7e68be208ae2d1e9e880d396696c3eb4e06becbff0850c835796b56d125f705"
+      "bytes": 6880,
+      "sha256": "3212dfa86179c042ddc3e35c3f2f4ccef4c331d65d5dbfd49edae991328c5da4"
     },
     {
       "path": "tests/in-class-check.test.js",
-      "bytes": 15105,
-      "sha256": "bc5113355c7dc03ff6c06499fd65143b81173fa17add79765c55c3b6de9f8d37"
+      "bytes": 15107,
+      "sha256": "58893bb79a802d3fe4ec1528f81e1d35155c46af56edb691954796998c363ea6"
+    },
+    {
+      "path": "tests/library-presentation-ai.test.js",
+      "bytes": 18200,
+      "sha256": "d8bd50cd8ae6e0221d708e8e4b3540604077c4b6389d667ca4d3d20203850af2"
     },
     {
       "path": "tests/library-v31.test.js",
-      "bytes": 12971,
-      "sha256": "7508af9d5fa2bcdd6d9e2d709d81ae3f367a2637060e344078e1dfebb72685de"
+      "bytes": 13256,
+      "sha256": "c1e940de78af7be0067fadde1ed442791c2e5b78dc7fa7d043596e17f046df4f"
     },
     {
       "path": "tests/listening-homework.test.js",
@@ -8528,8 +8842,8 @@
     },
     {
       "path": "tests/profile-navigation.test.js",
-      "bytes": 15170,
-      "sha256": "36370dc110350ef97e06c66475842334536a89d8a37b092bdae2c3f847056053"
+      "bytes": 15062,
+      "sha256": "cf1b2cc4e2b4e1a4cceffea2882a8347bc4baebfb754db52573b301417aed5e7"
     },
     {
       "path": "tests/profile-storage.test.js",
@@ -8538,13 +8852,13 @@
     },
     {
       "path": "tests/pwa.test.js",
-      "bytes": 5751,
-      "sha256": "a0e9ed9bcca3800d99a8ff7be9b3db5950c1e983f057d2656af564352bfb4ac7"
+      "bytes": 5968,
+      "sha256": "b5f4ccb21fb21be0ec7d3b55523407e422112b8c93a4478821bd0e0ef985b202"
     },
     {
       "path": "tests/random-rounds.test.js",
-      "bytes": 8749,
-      "sha256": "6f37b387207d70f13f0e75b16fe7d7c3d4ff43015d40fd7856c272985d449cf4"
+      "bytes": 8751,
+      "sha256": "1906344802ec16b333451f5771a0786bc418b152b1008caaab80050641be8185"
     },
     {
       "path": "tests/recall-utils.test.js",
@@ -8553,8 +8867,8 @@
     },
     {
       "path": "tests/session.test.js",
-      "bytes": 26301,
-      "sha256": "e78576c73b2e05dede79c83abcfebedb01c3048fb0f3052d01ee7f62203fc19e"
+      "bytes": 26303,
+      "sha256": "1900c57829d88f8733060907a24857e535b8938055fb8b593556181292028052"
     },
     {
       "path": "tests/settings.test.js",
@@ -8578,8 +8892,8 @@
     },
     {
       "path": "tests/startup-recovery.test.js",
-      "bytes": 4238,
-      "sha256": "c95574a954e54620c08582fcc7c4f31257f4a48e418d69e1a759d71f0993316d"
+      "bytes": 4326,
+      "sha256": "16f1863b688ca0b7a18d4d00d9cfacc707c3dcd62c7b44fb21fbd6c96e314ca7"
     },
     {
       "path": "tests/study-language.test.js",
@@ -8588,28 +8902,28 @@
     },
     {
       "path": "tests/suite.test.js",
-      "bytes": 8839,
-      "sha256": "37a6209db754d99c0a84c92ae6c487a6465290c14542eb3ee875d39f920f8a63"
+      "bytes": 10141,
+      "sha256": "5352acf1163766a3e2916d2bdf095fc8d91c35efe4de2133ea1cf295cbe62d73"
     },
     {
       "path": "tests/ui-v30.test.js",
-      "bytes": 33606,
-      "sha256": "3ba9985d9a4f5d25359add4d6f3c182033524c40886b4aa049abeac374c50c84"
+      "bytes": 33608,
+      "sha256": "c4f2692808028c08b0eeb4b5635b6fe4af6fc0cb339cdf4f4e5326fb3cbece3f"
     },
     {
       "path": "tests/vocabulary-test.test.js",
-      "bytes": 17004,
-      "sha256": "b37aad46c294e9a8383e5fa688e7168e72257b6ef6b87111c11713747cce22b8"
+      "bytes": 20305,
+      "sha256": "4a8b8a46a186e52d98958166d6ec7d9ccdf452786811c6ec618eccb40674b243"
     },
     {
       "path": "tests/vocabulary-update.test.js",
-      "bytes": 6551,
-      "sha256": "306d24adc3fa4ed948d826d0ca9a225fec6ab2b0134df2243ce9047bb85f31fd"
+      "bytes": 6553,
+      "sha256": "fc059c3cc29935b0f80b9dd1120d110cfb6bce62e51573dc417790ff987d55d3"
     },
     {
       "path": "tools/build-suite.py",
-      "bytes": 9690,
-      "sha256": "60195f022cbb5e1b52525629129108dd4e202c8f154271a1cfac8598ec99249a"
+      "bytes": 8089,
+      "sha256": "38d09a7fc61d3bf37bd92b99e05ab5a672ef23e19ac3f90fad0a1d65b58a8bcb"
     },
     {
       "path": "tools/enable-deck-ttl.cjs",
@@ -8632,7 +8946,7 @@
       "sha256": "c58c3911bec3d861c3a42921c35716c6a051a4ea57bec5f6f072b6662451c0e4"
     }
   ],
-  "currentArchitectureDelta": "docs/architecture-delta-44.71.0.md",
+  "currentArchitectureDelta": "docs/architecture-delta-44.72.0.md",
   "pruning": {
     "deletedFiles": 68,
     "deletedBytes": 13173297,
@@ -8725,8 +9039,8 @@
     "suite/css/game-logo-loader.css"
   ],
   "inventory": {
-    "filesIncludingBaseline": 1512,
-    "subdirectories": 263,
+    "filesIncludingBaseline": 1529,
+    "subdirectories": 264,
     "baselineSelfHashExcluded": true
   },
   "previousReleaseVerification": {

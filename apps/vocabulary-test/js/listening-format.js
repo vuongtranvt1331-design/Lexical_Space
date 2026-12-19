@@ -25,7 +25,7 @@ export function readPackage(raw, openQuiz) {
     return null;
   }
   if (!isText(data?.title) || !Array.isArray(data.tracks) || !data.tracks.length || data.tracks.length > 80)
-    fail('Cần một tệp bài nghe HTML hoặc JSON do giáo viên xuất. Với đề trắc nghiệm, dùng “Nạp đề JSON” bên dưới.');
+    fail('Chọn tệp bài nghe HTML, JSON hoặc tệp trắc nghiệm JSON do giáo viên gửi.');
   let total = 0, keyed = 0, chars = 0;
   const tracks = data.tracks.map((t, i) => {
     const prefix = 'Phần ' + (i + 1) + ' · ';

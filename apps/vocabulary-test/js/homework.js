@@ -4,7 +4,12 @@ const $ = id => document.getElementById(id);
 const audio = $('hwAudio'), sheet = $('hwSheet'), zone = $('assignmentDrop'), message = $('assignmentMessage');
 const profile = window.SpaceSuite?.profile() || '';
 let lesson, key, state, result, current = 0, audioUrl, clipEnd = Infinity, serial = 0;
-let words = [], history = [], drag;
+let clock, entries = [], active = 0;
+const tools = window.TestTools;
+const renderMarks = tools.underline(sheet, $('hwMarks'), list => {
+  state.marks[current] = list;
+  save();
+});
 const create = (tag, text, cls) => {
   const el = document.createElement(tag);
   if (text) el.textContent = text;
@@ -20,7 +25,25 @@ const focusTop = id => {
   $(id).focus({preventScroll:true});
   window.scrollTo(0, 0);
 };
-const fresh = () => ({answers:{}, marks:{}, track:0, submitted:false});
+let limit = 0;
+const fresh = () => ({answers:{}, marks:{}, flags:{}, track:0, active:0, submitted:false,
+  started:Date.now(), limit, finished:0});
+function tick() {
+  if (!state || result) return;
+  const elapsed = Math.max(0,Math.floor((Date.now()-state.started)/1000));
+  const remaining = state.limit ? Math.max(0,state.limit-elapsed) : elapsed;
+  $('listenTime').textContent = tools.time(remaining);
+  $('listenTimer').classList.toggle('warning',!!state.limit && remaining<=60);
+  if (state.limit && !remaining) finish();
+}
+function finish() {
+  if (result || !state) return;
+  $('hwDialog').close();
+  state.finished = Date.now();
+  state.submitted = true;
+  state.track = state.active = 0;
+  renderSession();
+}
 function resume() {
   const draft = fresh();
   try {
@@ -28,6 +51,14 @@ function resume() {
     if (!saved) return draft;
     if (Number.isInteger(saved.track) && lesson.tracks[saved.track]) draft.track = saved.track;
     draft.submitted = saved.submitted === true;
+    if (Number.isFinite(saved.started) && saved.started>0 && saved.started<=Date.now()) {
+      draft.started = saved.started;
+      draft.limit = Number.isInteger(saved.limit) && saved.limit>=0 && saved.limit<=10800 ? saved.limit : 0;
+      draft.finished = Number.isFinite(saved.finished) ? saved.finished : 0;
+    }
+    if (Number.isInteger(saved.active) && entries[saved.active]?.part === draft.track) draft.active = saved.active;
+    else draft.active = entries.findIndex(e=>e.part===draft.track);
+    entries.forEach(({id})=>{ if (saved.flags?.[id]) draft.flags[id]=true; });
     lesson.tracks.forEach((track, i) => {
       if (Array.isArray(saved.marks?.[i])) draft.marks[i] = saved.marks[i].filter(Number.isInteger);
       track.questions.forEach((q, j) => {
@@ -50,6 +81,7 @@ function save() {
 }
 async function open(files) {
   if ($('setup').hidden) return;
+  document.dispatchEvent(new Event('test:reset'));
   const ticket = ++serial;
   const file = files[0];
   message.className = '';
@@ -58,18 +90,23 @@ async function open(files) {
       throw Error('Chọn một tệp bài nghe HTML hoặc JSON đã đóng gói, gồm đề và audio. Nếu nhận ZIP, hãy giải nén trước.');
     if (!file.size || file.size > fileLimit) throw Error('Tệp trống hoặc vượt quá 96 MB. Hãy kiểm tra lại tệp.');
     message.textContent = 'Đang đọc bài nghe trên thiết bị…';
+    const duration = $('durationSelect').value;
+    if (duration === 'custom' && !$('customMinutes').reportValidity()) { message.textContent = ''; return; }
+    limit = duration === 'auto' ? 0 : 60*Number(duration === 'custom' ? $('customMinutes').value : duration);
     const bytes = await file.arrayBuffer();
     if (ticket !== serial || $('setup').hidden) return;
     const data = readPackage(new TextDecoder().decode(bytes), quiz => {
       message.textContent = '';
       document.dispatchEvent(new CustomEvent('test:quiz-file', {detail:{quiz,name:file.name}}));
-      $('bankSelect').scrollIntoView({block:'center'});
+      $('btnStart').scrollIntoView({block:'nearest'});
     });
     if (!data) return;
     const digest = window.crypto?.subtle && await window.crypto.subtle.digest('SHA-256', bytes);
     if (ticket !== serial || $('setup').hidden) return;
     key = digest ? 'spacesuite:listening:v1:' + JSON.stringify([profile, [...new Uint8Array(digest)].join('.')]) : '';
     lesson = data;
+    entries = lesson.tracks.flatMap((t,part) => t.questions.map((q,j)=>({part,j,id:part+'-'+j})));
+    $('hwPalette').replaceChildren();
     state = resume();
     $('hwTitle').textContent = lesson.title;
     $('hwInfo').textContent = lesson.tracks.length + ' phần · ' + lesson.total + ' câu · ' +
@@ -77,12 +114,13 @@ async function open(files) {
     $('hwProgress').max = lesson.total;
     $('hwTracks').replaceChildren(...lesson.tracks.map((t, i) => {
       const item = button('', () => loadTrack(i));
-      item.append(create('span', String(i+1).padStart(2,'0')), create('span', t.title), create('small'));
+      item.title = t.title;
+      item.append(create('span','Part '+(i+1)),create('small'));
       return item;
     }));
     message.textContent = '';
     $('setup').hidden = true;
-    $('homework').hidden = false;
+    $('homework').hidden = $('listenActions').hidden = false;
     renderSession();
   } catch (error) {
     if (ticket === serial) {
@@ -96,7 +134,7 @@ $('assignmentFile').onchange = e => {
   if (e.target.files.length) open([...e.target.files]);
   e.target.value = '';
 };
-document.addEventListener('test:listening-file', e => open([e.detail]));
+
 document.addEventListener('dragover', e => {
   if (!e.dataTransfer?.types.includes('Files')) return;
   e.preventDefault();
@@ -122,7 +160,8 @@ function releaseSound() {
 $('hwClose').onclick = () => {
   save();
   releaseSound();
-  $('homework').hidden = true;
+  clearInterval(clock);
+  $('homework').hidden = $('listenActions').hidden = true;
   $('setup').hidden = false;
   lesson = state = result = key = null;
   sheet.replaceChildren();
@@ -130,12 +169,38 @@ $('hwClose').onclick = () => {
   $('hwClips').replaceChildren();
   $('hwTitle').textContent = $('hwTrack').textContent = $('hwScore').textContent = '';
   $('hwNext').onclick = null;
-  $('hwHint').hidden = true;
-  $('hwPen').setAttribute('aria-pressed', 'false');
-  sheet.classList.remove('pen');
-  words = history = [];
+  entries = [];
+  $('hwPalette').replaceChildren();
+  $('assignmentMessage').textContent = '';
+  if (sheet.classList.contains('pen')) $('hwPen').click();
+  renderMarks();
   focusTop('assignmentFile');
 };
+function refreshMap() {
+  tools.palette($('hwPalette'),entries.map(({id,part,j},i)=>({
+    answer: state.answers[id]?.trim(), flag: state.flags[id], current:i===active
+  })),jump);
+  if (result) entries.forEach(({part,j},i)=>{
+    $('hwPalette').children[i].classList.toggle('wrong',result.rows[part][j].right===false);
+  });
+}
+function setActive(i) {
+  active = state.active = i;
+  for (const el of sheet.querySelectorAll('.hw-question')) el.classList.toggle('active',Number(el.dataset.order)===i);
+  refreshMap();
+}
+function jump(i) {
+  const {part} = entries[i];
+  if (part!==current) loadTrack(part,false);
+  setActive(i);
+  const target=sheet.querySelector('[data-order="'+i+'"]');
+  const player=$('hwTrack').closest('.hw-player');
+  const offset = document.querySelector('.top').offsetHeight + (getComputedStyle(player).position==='sticky' ? player.offsetHeight : 0) + 22;
+  sheet.style.setProperty('--question-offset',offset+'px');
+  target.scrollIntoView({block:'start'});
+  (target.querySelector('input') || target).focus({preventScroll:true});
+  save();
+}
 function progress() {
   let count = 0;
   lesson.tracks.forEach((t, i) => {
@@ -144,10 +209,14 @@ function progress() {
     count += n;
   });
   $('hwProgress').value = count;
-  $('hwCount').textContent = (result ? 'Đã nộp · ' : 'Đã làm ') + count + '/' + lesson.total + ' câu';
+  $('hwCount').textContent = count + '/' + lesson.total;
+  refreshMap();
   return count;
 }
 function renderSession() {
+  clearInterval(clock);
+  $('listenTimer').hidden = state.submitted;
+  $('listenTimer').setAttribute('aria-label',state.limit ? 'Thời gian còn lại' : 'Thời gian đã làm');
   result = state.submitted ? score(lesson, state.answers) : null;
   $('hwSubmit').hidden = !!result;
   $('hwDownload').hidden = $('hwRetry').hidden = !result;
@@ -157,21 +226,30 @@ function renderSession() {
   if (result) {
     panel.append(create('h2', result.grade === null ? 'Đã hoàn thành bài làm' : 'Kết quả · ' + result.grade + '/10'));
     const lines = [];
+    const used = Math.max(0,Math.floor((state.finished-state.started)/1000));
+    if (state.finished) lines.push(state.limit && used >= state.limit ? 'Hết giờ. Bài đã tự nộp.' : 'Thời gian làm bài '+tools.time(used)+'.');
     if (lesson.keyed) lines.push('Đúng ' + result.correct + '/' + lesson.keyed + ' câu có đáp án.');
     if (lesson.total > lesson.keyed) lines.push((lesson.total-lesson.keyed)+' câu cần giáo viên chấm.');
     if (result.filled < lesson.total) lines.push('Bỏ trống '+(lesson.total-result.filled)+' câu.');
     panel.append(create('p', lines.join(' ')), create('p','Bài làm lưu trên máy. Chọn “Tải bài làm” để gửi kết quả cho giáo viên.'));
   }
   loadTrack(state.track, false);
+  if (!result) {
+    clock = setInterval(tick, 500);
+    tick();
+  }
   focusTop(result ? 'hwScore' : 'hwTitle');
   if (result) panel.scrollIntoView({block:'nearest'});
 }
 function loadTrack(i, scroll = true) {
   releaseSound();
   current = state.track = i;
+  active = state.active = !scroll && entries[state.active]?.part===i ? state.active : entries.findIndex(e=>e.part===i);
   const t = lesson.tracks[i];
   [...$('hwTracks').children].forEach((b,n) => b.setAttribute('aria-pressed',String(i===n)));
-  $('hwTrack').textContent = t.title;
+  $('hwTrack').textContent = /^Part\s+\d+/i.test(t.title) ? t.title : 'Part '+(i+1)+' · '+t.title;
+  const tab = $('hwTracks').children[i];
+  $('hwTracks').scrollLeft = tab.offsetLeft-$('hwTracks').children[0].offsetLeft;
   $('hwPrevious').hidden = i === 0;
   const last = i === lesson.tracks.length - 1;
   $('hwNext').textContent = !last ? 'Phần sau →' : result ? 'Tải bài làm' : 'Nộp bài';
@@ -189,14 +267,16 @@ function loadTrack(i, scroll = true) {
   clips.replaceChildren();
   if (t.parts.length) {
     clips.append(button('Nghe cả bài', () => play(0,Infinity)));
-    t.parts.forEach(([start,end],j) => clips.append(button('Câu '+t.questions[j].num, () => play(start,end))));
+    const firstNumber = entries.findIndex(entry => entry.part === i) + 1;
+    t.parts.forEach(([start,end],j) => clips.append(button('Câu '+(firstNumber+j), () => play(start,end))));
   }
   renderSheet(t);
+  setActive(active);
   progress();
   save();
   if (scroll) {
     $('hwTrack').focus({preventScroll:true});
-    $('hwTrack').closest('.hw-player').scrollIntoView({block:'start'});
+    $('hwTracks').scrollIntoView({block:'start'});
   }
 }
 function play(start, end) {
@@ -213,25 +293,41 @@ audio.onerror = () => {
 $('hwSpeed').onchange = e => { audio.playbackRate = Number(e.target.value); };
 $('hwPrevious').onclick = () => loadTrack(current - 1);
 
-function withWords(el, text) {
-  for (const piece of text.match(/\S+|\s+/gu) || []) {
-    if (!piece.trim()) { el.append(piece); continue; }
-    const part = create('span', piece, 'token');
-    part.dataset.index = words.length;
-    words.push(part);
-    el.append(part);
-  }
+function withWords(el,text) {
+  el.textContent = text;
+  el.setAttribute('data-markable','');
   return el;
 }
 function renderSheet(t) {
-  words = []; history = []; drag = null;
   sheet.replaceChildren();
   if (t.intro) sheet.append(withWords(create('p','','hw-intro'),t.intro));
   t.questions.forEach((q,j) => {
     const id = current+'-'+j;
     const group = create('section','','hw-question panel');
+    const order = entries.findIndex(e=>e.id===id);
+    group.tabIndex = -1;
+    group.dataset.order = order;
+    group.classList.toggle('short', !q.o.length);
+    const activate = () => { if (active!==order) { setActive(order); save(); } };
+    group.addEventListener('focusin', activate);
+    group.addEventListener('pointerdown', activate);
     const title = create('h3');
-    title.append(create('span', String(q.num), 'hw-num'), withWords(create('span'),q.q));
+    title.append(create('span', String(order+1), 'hw-num'), withWords(create('span'),q.q));
+    if (!result) {
+      const flag=button('',()=>{
+        state.flags[id]=!state.flags[id];
+        flag.setAttribute('aria-pressed',String(state.flags[id]));
+        refreshMap(); save();
+      });
+      flag.className='hw-flag';
+      flag.setAttribute('aria-label','Đánh dấu câu '+(order+1));
+      flag.setAttribute('aria-pressed',String(!!state.flags[id]));
+      const icon=document.createElementNS('http://www.w3.org/2000/svg','svg');
+      icon.setAttribute('class','icon');
+      const use=document.createElementNS(icon.namespaceURI,'use');
+      use.setAttribute('href','#flag'); icon.append(use); flag.append(icon);
+      title.append(flag);
+    }
     group.append(title);
     const grade = result?.rows[current][j];
     if (q.o.length) {
@@ -240,7 +336,7 @@ function renderSheet(t) {
         const choice = button('', () => {
           if (result) return;
           state.answers[id] = state.answers[id] === value ? '' : value;
-          for (const b of group.querySelectorAll('button')) b.setAttribute('aria-pressed', String(b.value === state.answers[id]));
+          for (const b of group.querySelectorAll('.hw-option')) b.setAttribute('aria-pressed', String(b.value === state.answers[id]));
           progress(); save();
         });
         choice.className = 'option hw-option';
@@ -255,7 +351,7 @@ function renderSheet(t) {
       const input = create('input');
       input.type = 'text'; input.autocomplete = 'off'; input.spellcheck = false;
       input.placeholder = 'Nhập câu trả lời';
-      input.setAttribute('aria-label','Câu '+q.num);
+      input.setAttribute('aria-label','Câu '+(order+1));
       input.value = state.answers[id] || '';
       input.readOnly = !!result;
       input.oninput = () => { state.answers[id] = input.value; progress(); save(); };
@@ -268,55 +364,10 @@ function renderSheet(t) {
     sheet.append(group);
   });
   if (t.tip) sheet.append(create('p', (t.tipTitle ? t.tipTitle+' · ' : '') + t.tip, 'hw-intro'));
-  paint();
+  renderMarks(state.marks[current]);
 }
-
-function paint() {
-  const marks = new Set(state.marks[current]);
-  words.forEach((w,i) => w.classList.toggle('marked', marks.has(i)));
-  $('hwUndo').disabled = !history.length;
-  $('hwClear').disabled = !marks.size;
-}
-function setMarks(next) {
-  history.push(state.marks[current] || []);
-  if (history.length > 30) history.shift();
-  state.marks[current] = [...next];
-  paint(); save();
-}
-$('hwUndo').onclick = () => { state.marks[current] = history.pop(); paint(); save(); };
-$('hwClear').onclick = () => setMarks([]);
-$('hwPen').onclick = () => {
-  const on = sheet.classList.toggle('pen');
-  $('hwPen').setAttribute('aria-pressed',String(on));
-  $('hwHint').hidden = !on;
-};
-sheet.addEventListener('click', e => {
-  if (sheet.classList.contains('pen') && e.target.closest('.token')) e.stopPropagation();
-}, true);
-sheet.onpointerdown = e => {
-  if (!sheet.classList.contains('pen') || !e.isPrimary || e.button !== 0 || !e.target.matches('.token')) return;
-  const start = Number(e.target.dataset.index);
-  drag = {id:e.pointerId,start,last:start,erase:state.marks[current]?.includes(start)};
-  sheet.setPointerCapture(e.pointerId);
-};
-sheet.onpointermove = e => {
-  if (drag?.id !== e.pointerId) return;
-  const token = document.elementFromPoint(e.clientX,e.clientY)?.closest('.token');
-  if (!token || !sheet.contains(token)) return;
-  drag.last = Number(token.dataset.index);
-  paint();
-  for (let i=Math.min(drag.start,drag.last);i<=Math.max(drag.start,drag.last);i++) words[i].classList.toggle('marked',!drag.erase);
-};
-sheet.onpointerup = e => {
-  if (drag?.id !== e.pointerId) return;
-  const {start,last,erase} = drag;
-  drag = null;
-  const next = new Set(state.marks[current]);
-  for (let i=Math.min(start,last);i<=Math.max(start,last);i++) erase ? next.delete(i) : next.add(i);
-  setMarks(next);
-};
-sheet.onlostpointercapture = sheet.onpointercancel = () => { if (drag) { drag = null; paint(); } };
-
+document.addEventListener('visibilitychange', tick);
+window.addEventListener('pageshow', tick);
 function confirmAction() {
   audio.pause();
   $('hwConfirmTitle').textContent = result ? 'Làm lại bài nghe?' : 'Nộp bài nghe?';
@@ -331,19 +382,20 @@ $('hwSubmit').onclick = $('hwRetry').onclick = confirmAction;
 $('hwCancel').onclick = () => $('hwDialog').close();
 $('hwConfirm').onclick = () => {
   $('hwDialog').close();
-  if (result) state = fresh();
-  else { state.submitted = true; state.track = 0; }
+  if (!result) return finish();
+  state = fresh();
   renderSession();
 };
 function download() {
   if (!result) return;
   const lines = [lesson.title, profile || 'Khách', 'Đã làm '+result.filled+'/'+lesson.total+' câu'];
   if (lesson.keyed) lines.push('Đúng '+result.correct+'/'+lesson.keyed+' câu có đáp án · '+result.grade+'/10');
+  let number=0;
   lesson.tracks.forEach((t,i) => {
     lines.push('',(i+1)+'. '+t.title);
     t.questions.forEach((q,j) => {
       const {right,response} = result.rows[i][j];
-      lines.push(q.num+'. '+q.q, '  '+(response || 'Bỏ trống')+' · '+(right === null ? 'Giáo viên chấm' : right ? 'Đúng' : 'Đáp án đúng là '+q.a));
+      lines.push((++number)+'. '+q.q, '  '+(response || 'Bỏ trống')+' · '+(right === null ? 'Giáo viên chấm' : right ? 'Đúng' : 'Đáp án đúng là '+q.a));
     });
   });
   const link = create('a');

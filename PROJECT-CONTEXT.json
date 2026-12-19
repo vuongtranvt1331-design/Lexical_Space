@@ -19,11 +19,11 @@
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
     "build": "tools/build-suite.py",
-    "recent_suite_update": "docs/architecture-delta-44.71.0.md"
+    "recent_suite_update": "docs/architecture-delta-44.72.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
-      "index.html",
+      "lexical.html",
       "js/main.js",
       "js/features/",
       "js/core/",
@@ -39,7 +39,11 @@
       "apps/arcade/index.html",
       "apps/arcade/js/arcade-2.js",
       "apps/arcade/css/arcade-1.css",
-      "apps/arcade/js/space-chase.js"
+      "apps/arcade/js/space-chase.js",
+      "index.html",
+      "apps/arcade/assets/logo/companion.svg",
+      "apps/arcade/assets/logo/lexicalspace.svg",
+      "suite/js/core.js"
     ],
     "Word Battles | từ vựng và cờ vua": [
       "apps/quick-drawn/index.html",
@@ -84,8 +88,6 @@
       "apps/vocabulary-test/index.html",
       "apps/vocabulary-test/js/exam.js",
       "apps/vocabulary-test/css/exam.css",
-      "apps/vocabulary-test/assets/internet-tmdt.json",
-      "apps/vocabulary-test/assets/vocabulary_test_bank.json",
       "tests/vocabulary-test.test.js",
       "apps/vocabulary-test/js/homework.js",
       "apps/vocabulary-test/js/listening-format.js",
@@ -93,7 +95,8 @@
       "teacher/index.html",
       "teacher/listening.html",
       "teacher/listening.js",
-      "tests/listening-homework.test.js"
+      "tests/listening-homework.test.js",
+      "apps/vocabulary-test/js/test-tools.js"
     ],
     "Dictation Practice | nghe, lưu lượt": [
       "apps/quick-ears/index.html",
@@ -113,21 +116,37 @@
       "js/features/interface-language.js",
       "js/features/interface-text.js",
       "js/features/interface-messages-zh.js"
+    ],
+    "Companion | ôn tập theo môn": [
+      "apps/companion/index.html",
+      "apps/vocabulary-test/js/test-tools.js",
+      "apps/vocabulary-test/js/exam.js",
+      "apps/vocabulary-test/css/exam.css",
+      "apps/vocabulary-test/assets/internet-tmdt.json",
+      "apps/vocabulary-test/assets/vocabulary_test_bank.json",
+      "tests/vocabulary-test.test.js"
     ]
   },
   "contracts": [
     "Bản tích hợp là nguồn chính. Bản standalone và các bản thử là lịch sử trừ khi người dùng chỉ định.",
     "LexicalSpaceDB v3 do LexicalSpace quản lý; game chỉ đọc từ vựng. Tiếng Anh, Pháp và Trung học trong thư viện riêng và đồng bộ với Firebase theo hồ sơ; thư viện khách lưu trên máy. Dùng luồng hồ sơ và điều hướng của suite.",
-    "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu."
+    "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu.",
+    "Trang gốc mở Arcade Hub. Companion dùng ngân hàng ôn tập. Test chỉ nhận tệp học viên mở. Giữ cấu trúc các phần nghe và hiển thị tất cả câu trong từng phần."
   ],
   "checkpoint": {
-    "version": "44.71.0",
+    "version": "44.72.0",
     "release_date": "2026-12-19",
-    "cache": "11dfbbcf0c0615",
-    "validation": "25/25 kiểm thử Test đạt. Chromium 1280 và 375 px. Xuất JSON, HTML, nhập lại, kéo thả, phát audio, lưu, chấm, tải TXT và mở bài cũ 5 phần. 248/249 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc d6b33dc.",
-    "deployment": "Phát hành qua GitHub Pages từ nhánh main. Bản này giữ nền mã GitHub trước thay đổi Test."
+    "cache": "b700c819ad1269",
+    "validation": "252/253 kiểm thử đạt. Kiểm thử deck-links.test.js hết thời gian trên cả mã 4e59d1f trước cập nhật. Chromium 1280 và 375 px. Đã thử đổi phần, lưu nét gạch, tiếp tục bài, tự chấm 40/40 và mở lại khi ngoại tuyến.",
+    "deployment": "GitHub Pages từ nhánh main."
   },
   "recent_changes": [
+    {
+      "version": "44.72.0",
+      "scope": "Arcade Hub · Companion · Test",
+      "note": "Đưa LexicalSpace vào Hub, thêm logo compa chữ A và sổ từ. Chuyển ôn tập theo môn sang Companion. Test mở tệp giáo viên giao. Dùng chung gạch chân, đồng hồ và phiếu trả lời. Tải ngân hàng và game khi cần.",
+      "source": "docs/architecture-delta-44.72.0.md"
+    },
     {
       "version": "44.71.0",
       "scope": "Arcade Hub · Test và Teacher dashboard",
@@ -151,11 +170,6 @@
       "scope": "Arcade Hub · Test",
       "note": "Thi thử Internet và Thương mại điện tử với 10, 20, 30, 40 hoặc 50 câu ngẫu nhiên. Xem lại đáp án theo trang tài liệu. Tạm bỏ câu 312 và 626 khi rút đề vì đáp án mâu thuẫn.",
       "source": "docs/architecture-delta-44.68.0.md"
-    },
-    {
-      "version": "44.60.2",
-      "scope": "LexicalSpace",
-      "note": "Cờ Trung Quốc giữ tỷ lệ; nhận giọng Pháp từ trình duyệt; đọc ví dụ cả hai mặt thẻ, giữ chỗ trống ở mặt trước khi điền từ."
     }
   ]
 }

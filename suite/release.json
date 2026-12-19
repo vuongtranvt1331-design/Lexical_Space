@@ -1,6 +1,6 @@
 {
   "name": "SpaceSuite",
-  "lexicalVersion": "44.71.0",
+  "lexicalVersion": "44.72.0",
   "date": "2026-12-19",
   "root": "LexicalSpace-project",
   "modules": [
@@ -12,7 +12,8 @@
     "space-dominators",
     "poker",
     "vocabulary-test",
+    "companion",
     "quick-ears"
   ],
-  "cacheVersion": "11dfbbcf0c0615"
+  "cacheVersion": "b700c819ad1269"
 }

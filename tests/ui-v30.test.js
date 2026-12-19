@@ -5,7 +5,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(process.env.LEXICALSPACE_TEST_MODULES || import.meta.url);
 const { JSDOM } = require('jsdom'), { indexedDB, IDBKeyRange } = require('fake-indexeddb');
 Math.random = () => 0.999999;
-const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
 const dom = new JSDOM(html, { url: 'http://localhost:8767/', pretendToBeVisual: true });
 const { window } = dom, spoken = [], copied = [];
 Object.assign(globalThis, { window, document: window.document, localStorage: window.localStorage, indexedDB, IDBKeyRange,

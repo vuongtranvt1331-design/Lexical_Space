@@ -9,7 +9,7 @@ const { JSDOM } = require('jsdom');
 const { IDBFactory, IDBKeyRange } = require('fake-indexeddb');
 
 test('rounds shuffle once, preserve resume, finish with misses and restart only on request', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8787/', pretendToBeVisual: true });
   const realNow = Date.now;
   const advanceCooldown = async () => { const due = Date.now() + 600001; Date.now = () => due; await flash.reconcileSession(); };

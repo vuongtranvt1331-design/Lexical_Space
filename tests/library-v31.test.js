@@ -13,7 +13,7 @@ const { JSDOM } = require('jsdom');
 const { indexedDB, IDBKeyRange } = require('fake-indexeddb');
 
 test('library flips from either face, preserves rail focus, and clears profile-local view state', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8771/' });
   Object.assign(globalThis, { window, document: window.document, indexedDB, IDBKeyRange });
   const $ = id => document.getElementById(id);
@@ -127,7 +127,7 @@ test('library flips from either face, preserves rail focus, and clears profile-l
 });
 
 test('deck actions are icon controls and deleting or merging a deck preserves other memberships', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8771/' });
   const originalConfirm = globalThis.confirm;
   Object.assign(globalThis, { window, document: window.document, localStorage: window.localStorage, indexedDB, IDBKeyRange,

@@ -1,6 +1,6 @@
-# LexicalSpace / SpaceSuite 44.71.0
+# Arcade Hub / SpaceSuite 44.72.0
 
-Bản tích hợp ngày 17/11/2026. Mở LexicalSpace làm app chính; GrammarSpace và ArcadeSpace chạy bên trong cùng phạm vi cài đặt. ArcadeSpace mở QuickDrawn/cờ vua, Sky Dominators và Poker. Các phần vẫn có mã nguồn, giao diện và tài nguyên riêng.
+Arcade Hub là trang chính. Mở **LexicalSpace** để học từ, **Companion** để ôn theo môn hoặc **Test** để làm bài giáo viên giao. Xem [hướng dẫn phiên bản 44.72.0](docs/architecture-delta-44.72.0.md).
 
 ## Chạy trên máy
 
@@ -11,10 +11,13 @@ Nếu cổng 8000 đang được một server cũ sử dụng, đóng cửa sổ
 ## Thư mục
 
 ```text
-index.html + css/ + js/ + assets/     LexicalSpace chính
+index.html                           Mở Arcade Hub
+lexical.html + css/ + js/ + assets/  Sổ từ LexicalSpace
+apps/companion/                      Ôn tập môn học
+apps/vocabulary-test/                Test, bài nghe và giao diện thi dùng chung
 teacher/                            Công cụ giáo viên hiện có
 apps/grammar/                       Thư viện và sổ bài học GrammarSpace
-apps/arcade/                        ArcadeSpace, CSS/JS đã tách khỏi HTML
+apps/arcade/                        Trang chính Arcade Hub
 apps/quick-drawn/                    Word Battles, danh tướng và cờ vua
 apps/sky-dominators/                 Game máy bay và tài nguyên riêng
 apps/poker/                         Poker từ vựng, CSS/JS đã tách khỏi HTML
@@ -98,24 +101,24 @@ Sky Dominators uses a full mobile field, floating left stick, manual fire up to 
 
 Grammar Space is available from the Arcade Hub. Vocabulary Test uses the LexicalSpace Ivory, Mist, and Plum themes, with a timed assessment, question navigation, review, and teacher JSON import. The installed app identity and existing data ownership remain unchanged.
 
-Teachers can use `apps/vocabulary-test/assets/vocabulary_test_bank.json` as the custom-test format. Each question needs a prompt, four options keyed A?D, and a matching `correctAnswer`; `topic`, `context`, `explanation`, and `cefr` are optional. `durationMinutes` defaults to 15.
+Teachers can use `apps/vocabulary-test/assets/vocabulary_test_bank.json` as the custom-test format. Each question needs a prompt, four options keyed A–D, and a matching `correctAnswer`; `topic`, `context`, `explanation`, and `cefr` are optional. `durationMinutes` defaults to 15.
 
 ## 44.68.0 · 13/12/2026
 
-Vào **Arcade Hub → Test** để thi thử Internet & Thương mại điện tử. Chọn 10, 20, 30, 40 hoặc 50 câu và bấm **Bắt đầu làm bài**. Mỗi câu tương ứng một phút trong tổng thời gian. Có thể quay lại câu trước và đánh dấu câu cần xem lại. Sau khi nộp, mở từng câu để xem đáp án và trang PDF. Nút **Tạo đề mới** rút lại cùng số câu. Mục **Bộ đề** giữ năm đề từ vựng.
+Vào **Arcade Hub → Companion** để thi thử Internet & Thương mại điện tử. Chọn 10, 20, 30, 40 hoặc 50 câu và bấm **Bắt đầu làm bài**. Mỗi câu tương ứng một phút trong tổng thời gian. Có thể quay lại câu trước và đánh dấu câu cần xem lại. Sau khi nộp, mở từng câu để xem đáp án và trang PDF. Nút **Tạo đề mới** rút lại cùng số câu. Mục **Bộ đề** giữ năm đề từ vựng.
 
 Xem [ghi chú về nguồn câu hỏi và cách tính điểm](docs/architecture-delta-44.68.0.md).
 
 ## 44.69.0 · 14/12/2026
 
-Trong **Arcade Hub → Test**, mở **Thời gian làm bài** để chọn một mốc có sẵn hoặc chọn **Tự nhập…** và điền từ 1 đến 180 phút cho cả bài. **Mặc định** dùng một phút mỗi câu cho đề Internet và thời lượng gốc cho đề từ vựng hoặc JSON. Khi tự chọn thời lượng, bạn có thể thay đổi số câu mà vẫn giữ số phút đã chọn.
+Trong **Arcade Hub → Companion**, mở **Thời gian làm bài** để chọn một mốc có sẵn hoặc chọn **Tự nhập…** và điền từ 1 đến 180 phút cho cả bài. **Mặc định** dùng một phút mỗi câu cho đề Internet và thời lượng gốc cho đề từ vựng hoặc JSON. Khi tự chọn thời lượng, bạn có thể thay đổi số câu mà vẫn giữ số phút đã chọn.
 
 ## 44.70.0 · 14/12/2026
 
-Ở **Arcade Hub → Test**, chọn một hay nhiều chương của môn Internet & Thương mại điện tử. Nhấn lại một chương để bỏ chọn, hoặc nhấn **Tất cả** để khôi phục toàn bộ ngân hàng. Màn hình hiển thị số câu khác nhau có thể rút. Nếu số câu bạn chọn vượt quá số có sẵn, hãy giảm số câu hoặc thêm chương. **Tạo đề mới** giữ chương, số câu và thời lượng.
+Ở **Arcade Hub → Companion**, chọn một hay nhiều chương của môn Internet & Thương mại điện tử. Nhấn lại một chương để bỏ chọn, hoặc nhấn **Tất cả** để khôi phục toàn bộ ngân hàng. Màn hình hiển thị số câu khác nhau có thể rút. Nếu số câu bạn chọn vượt quá số có sẵn, hãy giảm số câu hoặc thêm chương. **Tạo đề mới** giữ chương, số câu và thời lượng.
 
 ## 44.71.0 · 19/12/2026
 
-Giáo viên vào **Teacher dashboard → Tạo bài nghe IELTS**, thêm đề, audio và đáp án rồi chọn **Xuất bài cho Test**. Gửi một tệp JSON cho học viên. Trong **Arcade Hub → Test**, học viên thả tệp vào **Bài tập nghe IELTS** hoặc bấm **Chọn tệp**. Tệp HTML đã xuất bằng công cụ cũ cũng dùng được.
+Giáo viên vào **Teacher dashboard → Tạo bài nghe IELTS**, thêm đề, audio và đáp án rồi chọn **Xuất bài cho Test**. Gửi một tệp JSON cho học viên. Trong **Arcade Hub → Test**, học viên thả tệp vào ô mở bài hoặc bấm chọn tệp. Tệp HTML đã xuất bằng công cụ cũ cũng dùng được.
 
 Xem [cách soạn, làm và chấm bài nghe](docs/architecture-delta-44.71.0.md).

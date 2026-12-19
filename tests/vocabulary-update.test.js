@@ -7,7 +7,7 @@ const { JSDOM } = require('jsdom');
 const { IDBFactory, IDBKeyRange } = require('fake-indexeddb');
 
 test('the guide updates blank legacy fields, preserves review history, and cancels on profile switch', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8788/', pretendToBeVisual: true });
   Object.assign(globalThis, { window, document: window.document, localStorage: window.localStorage,
     sessionStorage: window.sessionStorage, indexedDB: new IDBFactory(), IDBKeyRange });

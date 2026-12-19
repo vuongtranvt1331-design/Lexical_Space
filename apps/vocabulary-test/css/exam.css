@@ -22,7 +22,7 @@ button,select,.upload {
   background:var(--paper); border:1px solid var(--line); border-radius:11px; padding:10px 17px;
   min-height:44px; font-size:.93rem; font-weight:600;
 }
-button,.upload,.back,.brand,.actions,#timerBox,.bar,.nav,.top-inner,.specs span,.specs p,.tools,.legend,.legend span {
+button,.upload,.back,.brand,.actions,:is(#timerBox,#listenTimer),.bar,.nav,.top-inner,.specs span,.specs p,.tools,.legend,.legend span {
   display:flex; gap:10px; align-items:center; justify-content:center;
 }
 button:not(:disabled):hover,.upload:hover,select:hover {border-color:var(--primary); color:var(--primary); background:var(--soft)}
@@ -46,7 +46,7 @@ button:focus-visible,a:focus-visible,select:focus-visible,.upload:focus-within,s
 .brand span {padding-left:11px; border-left:1px solid var(--line); color:var(--muted); font-weight:500}
 .brand .icon {color:var(--primary); width:24px; height:24px}
 .actions {gap:16px}
-#timerBox {font-size:1.24rem; font-variant-numeric:tabular-nums}
+:is(#timerBox,#listenTimer) {font-size:1.24rem; font-variant-numeric:tabular-nums}
 .warning,.status {color:var(--bad)}
 #setup {max-width:956px; margin:clamp(36px,9vh,115px) auto 36px}
 .ticket,.panel,details,dialog {background:var(--paper); border:1px solid var(--line); border-radius:20px; box-shadow:var(--shadow)}
@@ -87,10 +87,6 @@ legend {padding:0; font-weight:600; margin-bottom:12px}
 .specs .icon {width:18px; color:var(--primary)}
 .note,.shortcuts,#qTopicTag,#resultSubject,#resultFeedbackText,dt {font-size:.93rem; color:var(--muted)}
 .large {width:100%; font-size:1.04rem; min-height:56px; gap:16px}
-.tools {margin-top:24px; color:var(--muted); font-size:.9rem}
-.tools select,.upload {max-width:100%; font-size:.87rem; background:transparent}
-.upload {position:relative; cursor:pointer; overflow:hidden}
-.upload input {position:absolute; inset:0; width:100%; opacity:0}
 .status {margin:14px auto 0; text-align:center}
 #retry {margin:10px auto}
 #exam,#results {padding:32px 0 60px}
@@ -109,15 +105,15 @@ legend {padding:0; font-weight:600; margin-bottom:12px}
 .option {justify-content:flex-start; gap:15px; padding:14px 17px; text-align:left; font-size:1rem; font-weight:450}
 .option[aria-pressed=true] {border-color:var(--primary); background:var(--soft); box-shadow:inset 0 0 0 1px var(--primary)}
 .key {display:grid; place-items:center; flex:0 0 34px; height:34px; border:1px solid var(--line); border-radius:50%; font-weight:650}
-.option[aria-pressed=true] .key,#paletteGrid .answered {background:var(--primary); color:var(--on); border-color:var(--primary)}
+.option[aria-pressed=true] .key,.question-grid .answered {background:var(--primary); color:var(--on); border-color:var(--primary)}
 .nav {margin-top:28px}
 .palette-box {padding:24px; position:sticky; top:98px}
 progress {display:block; width:100%; height:6px; margin:12px 0 22px; border:none; border-radius:8px; overflow:hidden; background:var(--line); accent-color:var(--primary)}
 progress::-webkit-progress-bar {background:var(--line)}
 progress::-webkit-progress-value {background:var(--primary)}
-#paletteGrid {display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
-#paletteGrid button {position:relative; padding:0; border-radius:8px; min-height:38px; font-size:.92rem}
-#paletteGrid [aria-current] {outline:2px solid var(--primary); outline-offset:2px}
+.question-grid {display:grid; grid-template-columns:repeat(5,1fr); gap:10px}
+.question-grid button {position:relative; padding:0; border-radius:8px; min-height:38px; font-size:.92rem}
+.question-grid [aria-current] {outline:2px solid var(--primary); outline-offset:2px}
 .legend {margin-top:20px; flex-wrap:wrap; justify-content:flex-start; color:var(--muted); font-size:.79rem}
 .legend span {gap:5px}
 .legend span::before,.flagged::after {content:""; width:10px; height:10px; border-radius:3px; border:1px solid var(--line)}
@@ -163,14 +159,14 @@ details .note {border-top:1px solid var(--line); padding-top:12px}
   .palette-box {padding:18px}
   .configure {padding:34px 7%; gap:20px}
   .cover {padding:42px 8% 190px}
-  .top-inner:has(#examActions:not([hidden])) .brand {display:none}
+  .top-inner:has(:is(#examActions,#listenActions):not([hidden])) .brand {display:none}
 }
 @media(max-width:760px) {
   .top-inner {min-height:62px}
   .layout,.ticket {grid-template-columns:minmax(0,1fr)}
   .palette-box {position:static}
   .shortcuts {display:none}
-  #paletteGrid {grid-template-columns:repeat(10,1fr); gap:9px}
+  .question-grid {grid-template-columns:repeat(10,1fr); gap:9px}
   #setup {max-width:540px; margin:20px auto 30px}
   .cover {padding:26px 24px 30px}
   .cover h1 {max-width:78%; font-size:clamp(1.75rem,6.3vw,2.3rem); margin:15px 0 12px}
@@ -186,7 +182,7 @@ details .note {border-top:1px solid var(--line); padding-top:12px}
   .subject {font-size:1rem; margin-bottom:15px}
   .actions {gap:10px}
   .brand,.back {font-size:.88rem; gap:6px}
-  #timerBox {font-size:1.02rem; gap:6px}
+  :is(#timerBox,#listenTimer) {font-size:1.02rem; gap:6px}
   .option {padding:12px; gap:10px}
   .nav button,#btnOpenSubmitModal {padding:9px 12px}
   #qTopicTag {display:block; margin-left:0; font-size:.82rem}
@@ -199,15 +195,44 @@ details .note {border-top:1px solid var(--line); padding-top:12px}
 }
 @media(max-width:570px) {
   #durationSelect {flex:auto}
-  #paletteGrid {grid-template-columns:repeat(5,1fr)}
-  #paletteGrid button {min-height:43px}
+  .question-grid {grid-template-columns:repeat(5,1fr)}
+  .question-grid button {min-height:43px}
 }
 @media(max-width:410px) {
   .configure,.panel {padding:18px}
-  .brand .icon,#timerBox .icon {display:none}
+  .brand .icon,:is(#timerBox,#listenTimer) .icon {display:none}
   .specs,.note {font-size:.88rem}
   .nav button,.actions button {font-size:.85rem; padding:10px; gap:5px}
   .report {grid-template-columns:1fr; gap:12px}
   .cover {padding:21px 18px}
   #sizeChoices {gap:6px}
 }
+
+#setup {margin-block:clamp(20px,5vh,64px) 32px}
+.brand img {width:42px;height:42px}
+.bank-pick {display:grid;gap:6px;min-width:0}
+.bank-pick label {font-weight:600}
+.bank-pick select {width:100%;min-width:0;color:var(--primary);background:var(--soft);border-color:transparent}
+.markbar {display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin:15px 0}
+.markbar button {min-height:36px;padding:6px 11px;font-size:.84rem}
+.markbar button:first-child {gap:8px}
+.markbar small {flex-basis:100%;color:var(--muted)}
+.pen .token {cursor:crosshair;touch-action:none;user-select:none;-webkit-user-select:none}
+.marked {text-decoration:underline 3px #e0a641;text-underline-offset:4px}
+.palette-box {max-height:calc(100dvh - 118px);overflow:auto;scrollbar-width:thin}
+.question-grid {padding:4px}
+#questionCard .option {display:flex;align-items:center;gap:13px;width:100%}
+#questionCard .option>span:last-child {min-width:0}
+:is(#timerBox,#listenTimer) {display:flex;align-items:center;gap:8px}
+@media(max-width:760px) {
+ .palette-box {max-height:none;overflow:visible}
+ .top-inner:has(:is(#examActions,#listenActions):not([hidden])) .brand {display:none}
+ .markbar button {font-size:.8rem;padding:5px 9px}
+ .brand img {width:34px;height:34px}
+ .bank-pick select {font-size:.9rem}
+}
+@media(max-width:385px) {
+ .brand span {display:none}
+ .markbar button {padding:4px 7px}
+}
+@media(max-height:520px) {.palette-box{position:static;max-height:none}}

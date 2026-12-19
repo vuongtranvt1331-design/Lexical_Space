@@ -6,7 +6,7 @@ const require = createRequire(process.env.LEXICALSPACE_TEST_MODULES || import.me
 const { JSDOM } = require('jsdom'); const { indexedDB, IDBKeyRange } = require('fake-indexeddb');
 // Keep this workflow fixture deterministic. Randomness is verified separately.
 Math.random = () => 0.999999;
-const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
 const dom = new JSDOM(html, { url: 'http://localhost:8765/', pretendToBeVisual: true });
 const { window } = dom; const spoken = [];
 Object.assign(globalThis, { window, document: window.document, localStorage: window.localStorage, indexedDB, IDBKeyRange,

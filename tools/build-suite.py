@@ -10,10 +10,11 @@ ROOT = Path(__file__).resolve().parents[1]
 VERSION = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['version']
 # Reuse the same approved Hub logo bytes across game loading screens. They are
 # cached on first view, not downloaded as part of the installation precache.
-SHARED_LOGOS = ['./apps/arcade/assets/logo/' + name + '_logo.png' for name in
-                ('sky_dominators', 'word_battles', 'wild_west_poker')] + ['./apps/arcade/assets/logo/dictation_practice.png',
-                 './apps/arcade/assets/logo/space_dominator_super_update.png', './apps/arcade/assets/logo/152-studio.png',
-                 './apps/arcade/assets/arcade_space_logo.png']
+SHARED_LOGOS = ['./apps/arcade/assets/logo/' + name + '_logo.webp' for name in
+                ('sky_dominators', 'word_battles', 'wild_west_poker')] + ['./apps/arcade/assets/logo/dictation_practice.webp',
+                 './apps/arcade/assets/logo/space_dominator_super_update.webp', './apps/arcade/assets/logo/152-studio.png',
+                 './apps/arcade/assets/arcade_space_logo.webp', './apps/arcade/assets/logo/grammar_space.webp',
+                 './apps/arcade/assets/logo/vocabulary_test.webp']
 
 
 def write_if_changed(path, text):
@@ -25,7 +26,7 @@ def build():
     versioned = [*list((ROOT / 'suite').rglob('*.js')), *list((ROOT / 'suite').rglob('*.css'))]
     versioned += [ROOT / name for name in (
         'js/features/loading.js', 'js/features/appearance.js', 'js/features/interface-language.js', 'css/main.css', 'css/recall-ui.css', 'css/lexical-layout.css', 'css/theme.css', 'css/entry-ui.css', 'js/core/offline.js', 'apps/grammar/js/app.js', 'apps/grammar/css/style.css',
-        'apps/vocabulary-test/js/exam.js', 'apps/vocabulary-test/css/exam.css',
+        'apps/vocabulary-test/js/test-tools.js', 'apps/vocabulary-test/js/exam.js', 'apps/vocabulary-test/css/exam.css',
         'apps/vocabulary-test/js/homework.js', 'apps/vocabulary-test/css/homework.css', 'teacher/listening.js',
         'apps/quick-ears/history.js', 'apps/quick-ears/practice.js', 'apps/arcade/js/arcade-2.js', 'apps/arcade/js/space-chase.js', 'apps/arcade/css/arcade-1.css', 'apps/arcade/css/action-frames.css',
         'apps/space-dominators/studio-intro.css', 'apps/space-dominators/station.css', 'apps/space-dominators/station.js', 'apps/space-dominators/flight-ranks.js',
@@ -65,28 +66,19 @@ def build():
             write_if_changed(page, updated)
 
     # Icon-only controls must be visible on the first offline game launch.
-    core = ['./', './apps/arcade/assets/space-chase.png', './apps/arcade/assets/audio/space-chase-laser.mp3', './apps/quick-ears/button-sprites.png', './apps/arcade/assets/audio/game-open.mp3', './apps/arcade/assets/audio/game-switch.mp3', './apps/arcade/assets/audio/menu-select.mp3', './apps/arcade/assets/audio/menu-exit.mp3', './apps/arcade/assets/audio/game-unavailable.mp3', './apps/arcade/assets/ui_spritesheet.png',
-            './apps/quick-drawn/assets/images/chess/chess_toolbar_emojis.png', './apps/arcade/assets/action-glyphs.png', './apps/arcade/assets/system-controls.png',
-            './apps/grammar/assets/matcha-logo.png', './apps/grammar/assets/matcha-topic.png']
-    core.extend('./assets/audio/practice-' + cue + '.wav' for cue in ('correct', 'retry', 'complete'))
-    dread_root = ROOT / 'apps/space-dominators/assets'
-    dread_sprites = json.loads((dread_root / 'sprites/manifest.json').read_text(encoding='utf-8'))
-    core.extend('./apps/space-dominators/assets/sprites/' + asset['path'] for asset in dread_sprites['assets'])
-    core.extend('./apps/space-dominators/assets/' + name for name in ('boss-six-deck/preview.png', 'star-destroyer.png', 'boss-six-ending/hull-damage-1.png', 'boss-six-ending/hull-damage-2.png', 'boss-six-ending/reactor.png', 'boss-six-ending/reactor-closed.png'))
-    dread_sfx = json.loads((dread_root / 'sfx/manifest.json').read_text(encoding='utf-8'))
-    core.extend('./' + (dread_root / 'sfx' / event['file']).resolve().relative_to(ROOT).as_posix()
-                for event in {event['file']: event for event in dread_sfx['events'].values()}.values())
-    core.extend('./apps/space-dominators/assets/' + name for name in
-                ('dock-nine-radio.png', 'fleet-lab-dreadnought.png', 'fleet-lab-venator.png', 'fleet-lab-acclamator.png', 'fleet-lab-imperial.png', 'audio/hyperspaceexit.mp3', 'celestial-survey.png', 'planet-encounters.png', 'boss-fx/enemy-flight-effects.png',
-                 'boss-fx/beacon-hulls.png', 'boss-fx/rail-hulls.png', 'boss-fx/hound-hulls.png', 'boss-fx/miner-hulls.png', 'inspecting-dock.png',
-                 'player-hulls.png', 'player-exhaust.png', 'enemy-flight-atlas.png', 'zodiac-1.png', 'zodiac-2.png', 'zodiac-3.png'))
-    core.extend('./apps/' + module + '/assets/action-buttons.png'
-                for module in ('arcade', 'sky-dominators', 'quick-drawn', 'poker'))
+    # Cache the navigation and learning shell. Game art, sound, teacher libraries
+    # and optional banks use the worker's existing on-demand cache.
+    core = ['./', './apps/arcade/assets/ui_spritesheet.png', './apps/arcade/assets/system-controls.png',
+            './apps/arcade/assets/action-buttons.png', './apps/grammar/assets/matcha-logo.png']
+    on_demand = ('apps/quick-drawn/', 'apps/poker/', 'apps/sky-dominators/', 'apps/space-dominators/',
+                 'apps/quick-ears/', 'apps/vocabulary-test/assets/', 'teacher/', 'docs/')
     excluded = {'tests', 'tools', '.git', 'node_modules', 'firestore', '__pycache__'}
     for path in sorted(ROOT.rglob('*')):
         if not path.is_file():
             continue
         relative = path.relative_to(ROOT).as_posix()
+        if relative.startswith(on_demand):
+            continue
         if any(part in excluded for part in Path(relative).parts):
             continue
         if relative in {'service-worker.js', 'suite/release.json', 'docs/suite-baseline.json', 'PROJECT-CONTEXT.json'} or relative.endswith('/service-worker.js'):
@@ -106,7 +98,7 @@ def build():
     release = {'name': 'SpaceSuite', 'lexicalVersion': VERSION,
                'date': datetime.now(timezone(timedelta(hours=7))).date().isoformat(),
                'root': 'LexicalSpace-project',
-               'modules': ['lexical', 'grammar', 'arcade', 'quick-drawn', 'sky-dominators', 'space-dominators', 'poker', 'vocabulary-test', 'quick-ears'],
+               'modules': ['lexical', 'grammar', 'arcade', 'quick-drawn', 'sky-dominators', 'space-dominators', 'poker', 'vocabulary-test', 'companion', 'quick-ears'],
                'cacheVersion': digest}
     write_if_changed(ROOT / 'suite/release.json', json.dumps(release, indent=2))
     print(json.dumps({'version': VERSION, 'cache': digest, 'coreFiles': len(core),

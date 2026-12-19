@@ -16,7 +16,7 @@ async function waitFor(condition) {
 }
 
 test('storage failures and a blocked upgrade leave login recoverable and preserve the remembered profile', async () => {
-  const markup = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const markup = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(markup, { url: 'http://localhost:8770/', pretendToBeVisual: true });
   const { document, localStorage, sessionStorage } = window;
   const indexedDB = new IDBFactory();

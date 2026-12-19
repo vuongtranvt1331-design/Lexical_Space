@@ -42,17 +42,17 @@ test('the same loader finishes for Grammar/Arcade readiness without audio or for
 });
 test('all child entrypoints use the central manifest and no child worker is registered',async()=>{
  const root=new URL('../',import.meta.url);
- for(const app of ['grammar','arcade','quick-drawn','sky-dominators','poker']){const text=await fs.readFile(new URL('apps/'+app+'/index.html',root),'utf8');assert.match(text,/href="\.\.\/\.\.\/manifest.webmanifest"/);assert.match(text,/\.\.\/\.\.\/suite\/js\/core.js/);assert.doesNotMatch(text,/serviceWorker\.register\(/);if(['grammar','arcade'].includes(app)){assert.doesNotMatch(text,/data-loader-audio|assets\/space-loader\.js/);assert.match(text,/\.\.\/\.\.\/js\/features\/loading.js/)}}
+ for(const app of ['grammar','arcade','quick-drawn','sky-dominators','poker','companion','vocabulary-test']){const text=await fs.readFile(new URL('apps/'+app+'/index.html',root),'utf8');assert.match(text,/href="\.\.\/\.\.\/manifest.webmanifest"/);assert.match(text,/\.\.\/\.\.\/suite\/js\/core.js/);assert.doesNotMatch(text,/serviceWorker\.register\(/);if(['grammar','arcade'].includes(app)){assert.doesNotMatch(text,/data-loader-audio|assets\/space-loader\.js/);assert.match(text,/\.\.\/\.\.\/js\/features\/loading.js/)}}
 });
 test('Arcade carousel places playable entries first with matching indices and links',async()=>{
  const html=await fs.readFile(new URL('../apps/arcade/index.html',import.meta.url),'utf8');
  const dom=new JSDOM(html),tiles=[...dom.window.document.querySelectorAll('[data-game-tile]')];
- assert.deepEqual(tiles.map(t=>t.dataset.gameName),['Grammar Space','Dictation Practice','Word Battles','Sky Dominators','Space Dominators','Wild West Poker','Test','Barn Adventure']);
- assert.deepEqual(tiles.map(t=>Number(t.dataset.gameIndex)),[0,1,2,3,4,5,6,7]);
- assert.deepEqual(tiles.slice(0,7).map(t=>t.querySelector('[data-game-launch]')?.getAttribute('href')),['../grammar/','../quick-ears/','../quick-drawn/','../sky-dominators/','../space-dominators/','../poker/','../vocabulary-test/']);
- assert.equal(tiles[0].matches('.is-selected'),true);
- assert.equal(tiles[4].querySelector('[data-game-launch]').dataset.loaderGame,'space');
- assert.ok(tiles[7].querySelector('button:disabled') && !tiles[7].querySelector('[data-game-launch]'));
+ assert.deepEqual(tiles.map(t=>t.dataset.gameName),['LexicalSpace','Companion','Test','Grammar Space','Dictation Practice','Word Battles','Sky Dominators','Space Dominators','Wild West Poker']);
+ assert.deepEqual(tiles.map(t=>Number(t.dataset.gameIndex)),[0,1,2,3,4,5,6,7,8]);
+ assert.deepEqual(tiles.map(t=>t.querySelector('[data-game-launch]')?.getAttribute('href')),['../../lexical.html','../companion/','../vocabulary-test/','../grammar/','../quick-ears/','../quick-drawn/','../sky-dominators/','../space-dominators/','../poker/']);
+ assert.equal(tiles[1].matches('.is-selected'),true);
+ assert.equal(tiles[7].querySelector('[data-game-launch]').dataset.loaderGame,'space');
+ assert.ok(tiles.every(t=>t.querySelector('[data-game-launch]')));
  dom.window.close();
 });
 test('offline fetches return the correct child HTML, never the lexical page for another module',async()=>{

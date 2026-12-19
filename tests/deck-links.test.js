@@ -9,7 +9,7 @@ const { indexedDB, IDBKeyRange } = require('fake-indexeddb');
 
 test('deck import preserves progress and sharing works without Firebase Auth, with loading and clipboard recovery', async () => {
   const url = 'https://lexical.example/notebook/?deck=fixture-deck';
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url, pretendToBeVisual: true });
   const { document, localStorage, sessionStorage } = window;
   Object.assign(globalThis, { window, document, localStorage, sessionStorage, indexedDB, IDBKeyRange });

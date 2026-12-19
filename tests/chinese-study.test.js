@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(process.env.LEXICALSPACE_TEST_MODULES || import.meta.url);
 const { JSDOM } = require('jsdom');
 const { indexedDB, IDBKeyRange } = require('fake-indexeddb');
-const html = await readFile(new URL('../index.html', import.meta.url), 'utf8');
+const html = await readFile(new URL('../lexical.html', import.meta.url), 'utf8');
 
 test('Chinese study translates the settings independently, retains pinyin, and lets the IME commit before submitting', async () => {
   const { window } = new JSDOM(html, { url:'https://lexical.test/' });

@@ -6,7 +6,7 @@ import { createRequire } from 'node:module';
 const require = createRequire(process.env.LEXICALSPACE_TEST_MODULES || import.meta.url);
 const { JSDOM, requestInterceptor } = require('jsdom');
 const { IDBFactory, IDBKeyRange } = require('fake-indexeddb');
-const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
 
 async function waitFor(condition) {
   for (let i = 0; i < 160; i++) {

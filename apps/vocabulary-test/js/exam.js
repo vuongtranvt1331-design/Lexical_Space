@@ -1,6 +1,13 @@
 (() => {
   'use strict';
   const $ = id => document.getElementById(id);
+  const student = document.documentElement.dataset.suiteModule === 'vocabulary-test';
+  const tools = window.TestTools;
+  const renderMarks = tools.underline($('questionCard'), $('qMarks'), marks => {
+    if (!attempt) return;
+    attempt.marks[attempt.index] = marks;
+    persist();
+  });
   const sizes = [10, 20, 30, 40, 50];
   const letters = 'ABCD';
   const storageKey = 'spacesuite:internet-exam:v1:' + (window.SpaceSuite?.profile() || '');
@@ -116,7 +123,7 @@
   const timeChoice = $('durationSelect');
   const customMinutes = $('customMinutes');
   function defaultSeconds() {
-    return internet ? count * 60 : Math.max(1, Math.round((bank.durationMinutes ?? 15) * 60));
+    return internet ? count * 60 : Math.max(1, Math.round((bank?.durationMinutes ?? 15) * 60));
   }
   function showTimeInput() {
     const manual = timeChoice.value === 'custom';
@@ -142,7 +149,7 @@
     const seconds = defaultSeconds();
     $('timeValue').textContent = 'Mặc định · ' + (seconds % 60 ? format(seconds) : (seconds / 60) + ' phút');
   }
-  for (const n of sizes) {
+  if (!student) for (const n of sizes) {
     const b = element('button', n);
     b.type = 'button';
     b.value = String(n);
@@ -153,7 +160,7 @@
   }
   chooseSize(count);
 
-  let currentSource = 'internet', custom;
+  let currentSource = 'internet';
   function configure(data, source) {
     validate(data);
     const ids = source === 'internet' ? [...new Set(data.questions.filter(q => !q.excluded).map(q => q.chapter))].sort((a,b) => a-b) : [];
@@ -164,7 +171,7 @@
     internet = source === 'internet';
     bank = data;
     chapterIds = ids;
-    $('bankSelect').value = source;
+    if (!student) $('bankSelect').value = source;
     $('examCodeDisplay').textContent = data.testTitle || data.testCode || 'Đề tự chọn';
     if (internet) {
       setupChapters();
@@ -172,42 +179,40 @@
     }
     $('bankInfo').textContent = internet ? data.questions.length + ' câu hỏi  ·  ' +
       chapterIds.length + ' chương' : data.questions.length + ' câu hỏi';
-    $('chapters').hidden = !internet;
-    $('sizes').hidden = !internet;
+    if (student) {
+      $('btnStart').hidden = false;
+      $('setupTitle').textContent = 'Thiết lập bài kiểm tra';
+    } else {
+      $('chapters').hidden = !internet;
+      $('sizes').hidden = !internet;
+    }
     timeChoice.disabled = false;
-    timeChoice.value = 'auto';
-    customMinutes.value = '';
+    if (!student) {
+      timeChoice.value = 'auto';
+      customMinutes.value = '';
+    }
     showTimeInput();
     $('rules').textContent = (internet ? 'Đề được rút ngẫu nhiên, không lặp câu. ' : 'Chọn một đáp án cho mỗi câu. ') +
       'Bài tự nộp khi hết giờ. Câu bỏ trống không được điểm.';
     $('btnRestartExam').textContent = internet ? 'Tạo đề mới' : 'Làm lại';
     $('status').textContent = '';
-    $('retry').hidden = true;
+    if (!student) $('retry').hidden = true;
     chooseSize(count);
   }
   async function load(source, resume = false, file = null) {
     const id = ++revision;
     $('btnStart').disabled = true;
-    $('chapters').disabled = $('sizes').disabled = true;
-    $('retry').hidden = true;
+    if (!student) $('chapters').disabled = $('sizes').disabled = true;
+    if (!student) $('retry').hidden = true;
     $('status').textContent = 'Đang tải đề…';
     try {
       let data;
       if (file) {
         data = validate(file.quiz || JSON.parse(await file.text()));
         if (id !== revision) return;
-        custom = data;
-        if (!$('customOption')) {
-          const option = element('option', 'Đề đã nạp');
-          option.id = 'customOption';
-          option.value = 'custom';
-          $('bankSelect').append(option);
-        }
-        $('customOption').textContent = file.name;
-      } else if (source === 'custom') {
-        data = custom;
+        $('assignmentMessage').textContent = file.name;
       } else {
-        const response = await fetch(source === 'internet' ? './assets/internet-tmdt.json' : './assets/vocabulary_test_bank.json');
+        const response = await fetch(source === 'internet' ? '../vocabulary-test/assets/internet-tmdt.json' : '../vocabulary-test/assets/vocabulary_test_bank.json');
         if (!response.ok) throw Error('Không tải được ngân hàng câu hỏi.');
         const json = await response.json();
         data = source === 'internet' ? json : json.sets[Number(source)];
@@ -218,12 +223,12 @@
     } catch (err) {
       if (id !== revision) return;
       $('status').textContent = err instanceof SyntaxError ? 'Tệp JSON không hợp lệ.' : 'Không mở được đề. ' + err.message;
-      $('bankSelect').value = currentSource;
+      if (!student) $('bankSelect').value = currentSource;
       if (bank) updateAvailability();
-      $('retry').hidden = Boolean(bank);
-      if (!bank) $('bankInfo').textContent = 'Chưa tải được ngân hàng câu hỏi';
+      if (!student) $('retry').hidden = Boolean(bank);
+      if (!student && !bank) $('bankInfo').textContent = 'Chưa tải được ngân hàng câu hỏi';
     } finally {
-      if (id === revision) $('chapters').disabled = $('sizes').disabled = false;
+      if (!student && id === revision) $('chapters').disabled = $('sizes').disabled = false;
     }
   }
 
@@ -236,8 +241,8 @@
   function persist() {
     if (!internet) return;
     try {
-      const {questions, answers, flags, index, deadline, minutes, chapters} = attempt;
-      sessionStorage.setItem(storageKey, JSON.stringify({ids: questions.map(q => q.sourceId), answers, flags, index, deadline, minutes, chapters}));
+      const {questions, answers, flags, index, deadline, minutes, chapters, marks} = attempt;
+      sessionStorage.setItem(storageKey, JSON.stringify({ids: questions.map(q => q.sourceId), answers, flags, index, deadline, minutes, chapters, marks}));
     } catch { /* Practice also works with browser storage disabled. */ }
   }
   function restore() {
@@ -266,7 +271,7 @@
         showTimeInput();
       }
     }
-    start({questions, answers, flags, deadline, index});
+    start({questions, answers, flags, deadline, index, marks: Array.isArray(saved.marks) ? saved.marks : []});
   }
   function start(saved) {
     if (internet && groups.length < count) return;
@@ -275,7 +280,7 @@
       timeChoice.value === 'custom' ? customMinutes.valueAsNumber : Number(timeChoice.value);
     const seconds = minutes === null ? defaultSeconds() : minutes * 60;
     attempt = {
-      questions, minutes, seconds, chapters: selectedChapters, deadline: Date.now() + seconds * 1000, index: 0,
+      questions, minutes, seconds, marks: [], chapters: selectedChapters, deadline: Date.now() + seconds * 1000, index: 0,
       answers: Array(questions.length).fill(null), flags: Array(questions.length).fill(false), ...saved
     };
     $('subject').textContent = $('examCodeDisplay').textContent +
@@ -288,7 +293,7 @@
     tick();
   }
   const remaining = () => Math.max(0, Math.ceil((attempt.deadline - Date.now()) / 1000));
-  const format = s => [Math.floor(s / 60), s % 60].map(v => String(v).padStart(2, '0')).join(':');
+  const format = tools.time;
   function tick() {
     if (!attempt) return;
     const left = remaining();
@@ -310,9 +315,11 @@
       const b = element('button', '', 'option');
       b.value = key;
       b.append(element('span', key, 'key'), element('span', q.options.find(o => o.key === key).text));
+      b.lastChild.setAttribute('data-markable','');
       b.onclick = () => select(key);
       return b;
     }));
+    renderMarks(attempt.marks[index]);
     $('btnPrevQ').disabled = index === 0;
     $('nextText').textContent = index + 1 === questions.length ? 'Nộp bài' : 'Câu tiếp';
     updateSheet();
@@ -326,15 +333,7 @@
     $('progress').value = done;
     $('btnFlagQuestion').setAttribute('aria-pressed', String(flags[index]));
     for (const b of $('optionsGrid').children) b.setAttribute('aria-pressed', String(answers[index] === b.value));
-    $('paletteGrid').replaceChildren(...questions.map((q, i) => {
-      const b = element('button', i + 1);
-      b.setAttribute('aria-label', 'Câu ' + (i + 1) + (answers[i] ? ', chọn ' + answers[i] : ', chưa chọn') + (flags[i] ? ', đã đánh dấu' : ''));
-      if (i === index) b.setAttribute('aria-current', 'step');
-      b.classList.toggle('answered', Boolean(answers[i]));
-      b.classList.toggle('flagged', flags[i]);
-      b.onclick = () => go(i);
-      return b;
-    }));
+    tools.palette($('paletteGrid'),questions.map((_,i)=>({answer:answers[i],flag:flags[i],current:i===index})),go);
     persist();
   }
   function select(key) {
@@ -403,16 +402,20 @@
     show('results', 'resultTitle');
   }
 
-  $('bankSelect').onchange = e => load(e.target.value);
-  document.addEventListener('test:quiz-file', e => load('custom', false, e.detail));
-  $('jsonFileInput').onchange = e => {
-    const file = e.target.files[0];
-    if (file && /\.listening\.json$/i.test(file.name)) {
-      document.dispatchEvent(new CustomEvent('test:listening-file', {detail:file}));
-    } else if (file) load('custom', false, file);
-    e.target.value = '';
-  };
-  $('retry').onclick = () => load('internet', true);
+  if (student) {
+    const defaults = ['setupTitle','examCodeDisplay','bankInfo','timeValue','rules','status']
+      .map(id => [$(id), $(id).textContent]);
+    document.addEventListener('test:reset', () => {
+      revision++;
+      bank = null;
+      $('btnStart').disabled = $('btnStart').hidden = true;
+      for (const [node, text] of defaults) node.textContent = text;
+    });
+    document.addEventListener('test:quiz-file', e => load('custom',false,e.detail));
+  } else {
+    $('bankSelect').onchange = e => load(e.target.value);
+    $('retry').onclick = () => load('internet', true);
+  }
   $('examSettings').onsubmit = e => {
     e.preventDefault();
     if (!$('btnStart').disabled) start();
@@ -446,5 +449,6 @@
   });
   document.addEventListener('visibilitychange', tick);
   window.addEventListener('pageshow', tick);
-  load('internet', true).finally(() => window.SpaceSuite?.ready());
+  if (student) window.SpaceSuite?.ready();
+  else load('internet', true).finally(() => window.SpaceSuite?.ready());
 })();

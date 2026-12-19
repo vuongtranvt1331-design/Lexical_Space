@@ -15,7 +15,7 @@ const { JSDOM } = require('jsdom');
 const { indexedDB, IDBKeyRange } = require('fake-indexeddb');
 
 test('library presentation: known/unknown grouping, sorting order, and level 3 demotion to level 2', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8771/' });
   Object.assign(globalThis, { window, document: window.document, indexedDB, IDBKeyRange });
   const $ = id => document.getElementById(id);
@@ -110,7 +110,7 @@ test('library presentation: known/unknown grouping, sorting order, and level 3 d
 });
 
 test('topic-picker auto-close on surface scroll (wheel and touch paths) in Library and Review', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8771/' });
   Object.assign(globalThis, { window, document: window.document, indexedDB, IDBKeyRange });
   const $ = id => document.getElementById(id);
@@ -284,7 +284,7 @@ test('AI plain-text parser: 5-column IPA, 6-column original, corrections, and co
 });
 
 test('AI import UI preview: displays before->after corrections prior to saving and does not persist original', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8771/' });
   Object.assign(globalThis, { window, document: window.document, indexedDB, IDBKeyRange });
   const $ = id => document.getElementById(id);

@@ -17,7 +17,7 @@ async function waitFor(condition) {
 }
 
 test('daily limits follow the profile across scopes, keep retries at midnight, and update from settings', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8776/', pretendToBeVisual: true });
   const { document, localStorage, sessionStorage } = window;
   Object.assign(globalThis, { window, document, localStorage, sessionStorage, indexedDB: new IDBFactory(), IDBKeyRange });

@@ -8,7 +8,7 @@ const { JSDOM } = require('jsdom');
 const { IDBFactory, IDBKeyRange } = require('fake-indexeddb');
 
 test('saving a library edit returns to the same library context', async t => {
-  const markup = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const markup = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(markup, { url: 'http://localhost:8790/', pretendToBeVisual: true });
   const { document, localStorage, sessionStorage } = window;
   Object.assign(globalThis, { window, document, localStorage, sessionStorage, indexedDB: new IDBFactory(), IDBKeyRange });

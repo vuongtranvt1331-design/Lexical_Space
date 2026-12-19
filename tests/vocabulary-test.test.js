@@ -4,7 +4,9 @@ import { readFile } from 'node:fs/promises';
 import { createRequire } from 'node:module';
 const { JSDOM } = createRequire(import.meta.url)('jsdom');
 const read = path => readFile(new URL('../apps/vocabulary-test/' + path, import.meta.url), 'utf8');
-const html = await read('index.html');
+const html = await read('../companion/index.html');
+const studentHtml = await read('index.html');
+const common = await read('js/test-tools.js');
 const script = await read('js/exam.js');
 const appearance = await read('../../js/features/appearance.js');
 const bank = JSON.parse(await read('assets/internet-tmdt.json'));
@@ -12,8 +14,8 @@ const vocab = JSON.parse(await read('assets/vocabulary_test_bank.json'));
 const settle = () => new Promise(resolve => setTimeout(resolve, 0));
 const normalize = text => text.toLowerCase().replace(/[^\p{L}\p{N}]/gu, '');
 
-async function open(t, {saved, profile='test', fail=false, seed=1234}={}) {
-  const dom = new JSDOM(html, {url:'https://example.test/Lexical_Space/apps/vocabulary-test/', runScripts:'outside-only'});
+async function open(t, {student=false,saved, profile='test', fail=false, seed=1234}={}) {
+  const dom = new JSDOM(student ? studentHtml : html, {url:'https://example.test/Lexical_Space/apps/vocabulary-test/', runScripts:'outside-only'});
   const w = dom.window, d = w.document, el = id => d.getElementById(id);
   t.after(() => w.close());
   w.scrollTo = () => {};
@@ -25,6 +27,7 @@ async function open(t, {saved, profile='test', fail=false, seed=1234}={}) {
   if (saved) w.sessionStorage.setItem(saved.key, saved.data);
   w.fetch = async path => ({ok:!fail, json:async () => path.includes('internet-tmdt') ? bank : vocab});
   w.Math.random = () => (seed = seed * 16807 % 2147483647) / 2147483647;
+  w.eval(common);
   w.eval(script);
   await settle();
   const snapshot = () => {
@@ -345,16 +348,18 @@ test('old vocabulary sets and custom JSON remain available with safe rendering',
     assert.equal(el('qPromptText').textContent,set.questions[0].question);
     el('btnOpenSubmitModal').click();el('btnConfirmFinalSubmit').click();el('btnSetup').click();
   }
+});
+test('Test accepts teacher JSON without loading the subject picker',async t=>{
+  const {el,d,w}=await open(t,{student:true});
+  assert.equal(el('bankSelect'), null);
   async function upload(data) {
-    const input=el('jsonFileInput');
-    Object.defineProperty(input,'files',{value:[{name:'test.json',text:async()=>JSON.stringify(data)}],configurable:true});
-    input.dispatchEvent(new w.Event('change'));
+    d.dispatchEvent(new w.CustomEvent('test:quiz-file',{detail:{quiz:data,name:'test.json'}}));
     await settle();
   }
   await upload({questions:[]});
   assert.match(el('status').textContent,/ít nhất/);
   await upload({questions:[{...vocab.questions[0], question:'<img src=x onerror=alert(1)>',explanation:'Custom explanation'}]});
-  assert.equal(el('chapters').hidden,true);
+  assert.equal(el('chapters'),null);
   el('btnStart').click();
   assert.equal(el('paletteGrid').children.length,1);
   el('btnOpenSubmitModal').click();el('btnConfirmFinalSubmit').click();
@@ -366,4 +371,68 @@ test('unavailable bank disables start and shows retry',async t=>{
   const {el}=await open(t,{fail:true});
   assert.equal(el('btnStart').disabled,true);
   assert.equal(el('retry').hidden,false);
+});
+
+function tapWord(d, sheet, selector) {
+  const target = d.querySelector(selector);
+  const event = {isPrimary:true,button:0,target,pointerId:1};
+  d.elementFromPoint = () => target;
+  sheet.setPointerCapture = () => {};
+  sheet.onpointerdown(event);
+  sheet.onpointerup(event);
+}
+
+test('Companion keeps a learner underline when changing questions and resuming', async t=>{
+  const {el,d,snapshot}=await open(t);
+  el('btnStart').click();
+  el('qPen').click();
+  tapWord(d,el('questionCard'),'#qPromptText .token');
+  el('qPen').click();
+  el('btnNextQ').click();
+  assert.equal(d.querySelectorAll('#qPromptText .marked').length,0);
+  el('btnPrevQ').click();
+  assert.equal(d.querySelectorAll('#qPromptText .marked').length,1);
+  const restored=await open(t,{saved:snapshot()});
+  assert.equal(restored.d.querySelectorAll('#qPromptText .marked').length,1);
+});
+
+test('Test clears the last quiz when a new assignment is selected and retains the time choice',async t=>{
+  const {el,d,w}=await open(t,{student:true});
+  el('durationSelect').value='custom';
+  el('durationSelect').onchange();
+  el('customMinutes').value='30';
+  d.dispatchEvent(new w.CustomEvent('test:quiz-file',{detail:{quiz:{questions:[vocab.questions[0]]},name:'quiz.json'}}));
+  await settle();
+  assert.equal(el('btnStart').hidden,false);
+  d.dispatchEvent(new w.Event('test:reset'));
+  assert.equal(el('btnStart').hidden,true);
+  assert.equal(el('customMinutes').value,'30');
+  assert.equal(el('timeValue').textContent,'Không giới hạn');
+});
+
+test('Listening shows ten questions per Part, supports jumping across 40 answers and marking words',async t=>{
+  const {el,d,w}=await open(t,{student:true});
+  w.HTMLElement.prototype.scrollIntoView=()=>{};
+  w.HTMLMediaElement.prototype.pause=()=>{};
+  w.HTMLMediaElement.prototype.load=()=>{};
+  w.URL.createObjectURL=()=>'blob:test';
+  w.URL.revokeObjectURL=()=>{};
+  w.TextDecoder=TextDecoder;
+  w.format=await import('../apps/vocabulary-test/js/listening-format.js');
+  w.eval((await read('js/homework.js')).replace(/^import (.*) from .*;/,'const $1 = window.format;'));
+  const tracks=Array.from({length:4},(_,i)=>({title:'Part '+(i+1),sound:'YQ==',questions:
+    Array.from({length:10},(_,j)=>({num:j+1,q:'Room number ______',a:'123',o:[]}))}));
+  const bytes=Buffer.from(JSON.stringify({title:'Listening',tracks}));
+  el('assignmentFile').onchange({target:{files:[{name:'demo.listening.json',size:bytes.length,arrayBuffer:async()=>bytes}]}});
+  await settle();
+  assert.equal(d.querySelectorAll('.hw-question input').length,10,el('assignmentMessage').textContent);
+  assert.equal(el('hwPalette').children.length,40);
+  el('hwPen').click();
+  tapWord(d,el('hwSheet'),'.hw-question .token');
+  el('hwPen').click();
+  el('hwPalette').children[22].click();
+  assert.equal(d.querySelectorAll('.hw-question input').length,10);
+  assert.equal(d.querySelector('.hw-num').textContent,'21');
+  el('hwPalette').children[0].click();
+  assert.equal(d.querySelectorAll('.hw-question .marked').length,1);
 });

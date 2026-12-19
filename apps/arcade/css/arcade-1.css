@@ -169,5 +169,17 @@ html[data-arcade-theme="pocket"], html[data-arcade-theme="ivory"] { --hub-on-pla
 /* Keep the rail centered as captions wrap at narrow viewport widths. */
 .game-caption span { min-block-size: 2lh; }
 @media (max-width: 350px) { .game-caption span { min-block-size: 3lh; } }
-
-
+/* Topic controls belong to the games that use a vocabulary deck. */
+.vocabulary-bar.hub-study, .hub-study-links[hidden] {display:none!important}
+.hub-study-links {display:flex;gap:8px;justify-content:center;align-items:center;min-height:74px}
+.hub-study-links a {border:1px solid var(--hub-line);border-radius:10px;color:var(--hub-ink);background:var(--hub-surface);font-weight:700;font-size:15px;text-decoration:none;padding:11px 20px}
+.hub-study-links a:is(:hover,:focus-visible) {background:var(--hub-soft);outline:2px solid var(--hub-focus);outline-offset:2px}
+@media(max-width:540px) {.hub-study-links{min-height:50px;gap:6px}.hub-study-links a{font-size:13px;padding:10px 11px}}
+#profileDialog {width:min(410px,92vw);padding:26px;border-radius:19px;background:#fffdf6;color:#193935;border:2px solid #243834;font:16px/1.5 system-ui}
+#profileDialog::backdrop {background:#07152f98}
+#profileDialog h2 {margin:0 0 18px;font-size:22px}
+#profileDialog input {box-sizing:border-box;width:100%;padding:12px;font:inherit;border:1px solid #54867c;border-radius:8px;margin-top:6px;background:white;color:#193935}
+#profileDialog p {font-size:14px;color:#4d625e;margin:14px 0 20px}
+#profileDialog form div {display:flex;justify-content:flex-end;gap:10px}
+#profileDialog button {font:600 15px system-ui;padding:12px 18px;border-radius:10px;border:1px solid #d0ddd7;color:#193935;background:white;cursor:pointer}
+#profileDialog button:last-child {background:#12564d;color:white}

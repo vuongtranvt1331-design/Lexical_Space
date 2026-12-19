@@ -7,7 +7,7 @@ const { JSDOM } = require('jsdom');
 const { IDBFactory, IDBKeyRange } = require('fake-indexeddb');
 
 test('new cards have red borders without review history, and dragging neither grades nor navigates', async () => {
-  const html = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const html = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(html, { url: 'http://localhost:8791/', pretendToBeVisual: true });
   Object.assign(globalThis, { window, document: window.document, localStorage: window.localStorage,
     sessionStorage: window.sessionStorage, indexedDB: new IDBFactory(), IDBKeyRange });

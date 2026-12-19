@@ -109,7 +109,7 @@
       function createHubControls() {
         const carousel = document.querySelector('[data-game-carousel]');
         const tiles = [...document.querySelectorAll('[data-game-tile]')];
-        carousel.parentElement.querySelector('[data-library-count]').textContent = tiles.length + (tiles.length === 1 ? ' application' : ' applications');
+        carousel.parentElement.querySelector('[data-library-count]').textContent = tiles.length + ' ứng dụng';
         const previous = document.querySelector('[data-game-previous]');
         const next = document.querySelector('[data-game-next]');
         const play = document.querySelector('[data-hub-play]');
@@ -123,7 +123,7 @@
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
         const switchInterval = 500;
         let nextSwitchAt = 0;
-        let selected = 0, ready = false, swipe, suppressClickUntil = 0;
+        let selected = Math.max(0, tiles.findIndex(tile => tile.classList.contains('is-selected'))), ready = false, swipe, suppressClickUntil = 0;
         const wrap = index => ((index % tiles.length) + tiles.length) % tiles.length;
 
         const volumeSlider = dialog.querySelector('[data-hub-volume]');
@@ -154,7 +154,7 @@
           if (enabled) audio.playBlip();
         }
         // Position is measured in cards, so crossing the last index has no seam.
-        let position = 0, destination = 0, frame = 0, layoutCenter, pitch = 1;
+        let position = selected, destination = selected, frame = 0, layoutCenter, pitch = 1;
         const edges = [-1, 1].map(() => {
           const edge = document.createElement('article');
           edge.className = 'game-tile ring-edge';
@@ -201,6 +201,9 @@
             }
           });
           const playable = !!tile.querySelector('[data-game-launch]');
+          const study = ['LexicalSpace','Companion','Test','Grammar Space'].includes(tile.dataset.gameName);
+          document.querySelector('.vocabulary-bar').classList.toggle('hub-study', study);
+          document.querySelector('.hub-study-links').hidden = !study;
           const preview = tile.hasAttribute('data-space-chase');
           play.disabled = !ready && !preview;
           const icon = play.querySelector('.pixel-icon');
@@ -208,7 +211,7 @@
           icon.classList.toggle('icon-play', playable);
           play.toggleAttribute('data-coming-soon', !playable);
           play.setAttribute('aria-label', preview ? 'Space Dominators is locked. Preview the chase.' : playable ? 'Play ' + tile.dataset.gameName : tile.dataset.gameName + ' — coming soon');
-          playLabel.textContent = preview ? 'Preview' : playable ? 'Play' : 'Coming soon';
+          playLabel.textContent = preview ? 'Preview' : study ? 'Open' : playable ? 'Play' : 'Coming soon';
           summary.textContent = tile.dataset.gameName + ' selected. ' + tile.dataset.gameDescription;
         }
         function triggerTileLift(tile) {
@@ -373,7 +376,7 @@
           }
         }, true);
         document.addEventListener('keydown', event => {
-          if (dialog.open || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
+          if (document.querySelector('dialog[open]') || event.altKey || event.ctrlKey || event.metaKey || event.isComposing) return;
           const target = event.target;
           if (target.closest('select, input, textarea, [contenteditable="true"]')) return;
           if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
@@ -390,8 +393,8 @@
 
       window.addEventListener('DOMContentLoaded', async () => {
         const hub = createHubControls();
-        const profile = window.lexicalVocabulary?.activeProfile() || '';
-        const activeUser = profile || 'Guest Cowboy';
+        const profile = SpaceSuite.profile();
+        const activeUser = profile || 'Khách';
         const domName = document.getElementById('playerName');
         const domAvatar = document.getElementById('playerAvatar');
         const domWordCount = document.getElementById('playerWordCount');
@@ -401,14 +404,11 @@
         const topicSelect = document.getElementById('arcadeTopicSelect');
         const topicWordBadge = document.getElementById('topicWordCountBadge');
         const modeWarningMsg = document.getElementById('modeWarningMsg');
-        const btnQD = document.getElementById('btnPlayQuickDrawn');
-        const btnPK = document.getElementById('btnPlayPoker');
-        const btnAS = document.getElementById('btnPlayAirStrike');
         domName.textContent = activeUser;
         domAvatar.textContent = (activeUser.charAt(0) || 'G').toUpperCase();
 
         const wordData = await queryIndexedDBWordData(profile);
-        domWordCount.textContent = wordData.totalCount > 0 ? String(wordData.totalCount) : '24+';
+        domWordCount.textContent = String(wordData.totalCount);
         const urlParams = new URLSearchParams(window.location.search);
         let selectedMode = (urlParams.get('mode') || sessionStorage.getItem('arcade_vocab_mode') || 'full').trim().toLowerCase();
         if (!['full', 'topic'].includes(selectedMode)) {
@@ -427,24 +427,17 @@
         topicSelect.value = selectedTopic;
 
         function updateGameLinks(mode, topic) {
-          const userParam = profile ? `user=${encodeURIComponent(profile)}` : '';
-          const modeParam = `mode=${encodeURIComponent(mode)}`;
-          const topicParam = mode === 'topic' && topic ? `topic=${encodeURIComponent(topic)}` : '';
-          const returnUrlParam = `returnUrl=${encodeURIComponent(window.location.href)}`;
-          const queryString = '?' + [userParam, modeParam, topicParam, returnUrlParam].filter(Boolean).join('&');
-          const isGitHubPages = window.location.hostname.endsWith('github.io');
-          const qdUrl = window.SpaceSuite ? SpaceSuite.href('quick-drawn', {mode, topic}) : isGitHubPages
-            ? `https://vuongtranvt1331-design.github.io/QuickDrawn/${queryString}` : `../quick-drawn/${queryString}`;
-          const pkUrl = window.SpaceSuite ? SpaceSuite.href('poker', {mode, topic}) : isGitHubPages
-            ? `https://vuongtranvt1331-design.github.io/Poker/${queryString}` : `../poker/${queryString}`;
-          const asUrl = window.SpaceSuite ? SpaceSuite.href('sky-dominators', {mode, topic}) : isGitHubPages
-            ? `https://vuongtranvt1331-design.github.io/Sky_Dominators/${queryString}` : `../sky-dominators/${queryString}`;
-          document.getElementById('btnPlayGrammar').href = window.SpaceSuite ? SpaceSuite.href('grammar', {mode, topic: mode === 'topic' ? topic : ''}) : '../grammar/' + queryString;
-          document.getElementById('btnPlayVocabTest').href = window.SpaceSuite ? SpaceSuite.href('vocabulary-test', {mode, topic: mode === 'topic' ? topic : ''}) : '../vocabulary-test/' + queryString;
-          btnQD.href = qdUrl;
-          btnPK.href = pkUrl;
-          btnAS.href = asUrl;
-          document.getElementById('btnPlaySpace').href = window.SpaceSuite ? SpaceSuite.href('space-dominators', {mode,topic}) : '../space-dominators/' + queryString;
+          const destinations = {
+            btnPlayLexical:'lexical', btnPlayCompanion:'companion', btnPlayVocabTest:'vocabulary-test',
+            btnPlayGrammar:'grammar', btnPlayQuickDrawn:'quick-drawn', btnPlayPoker:'poker',
+            btnPlayAirStrike:'sky-dominators', btnPlaySpace:'space-dominators'
+          };
+          for (const [id, app] of Object.entries(destinations)) {
+            document.getElementById(id).href = SpaceSuite.href(app, {mode, topic:mode === 'topic' ? topic : ''});
+          }
+          document.querySelectorAll('.hub-study-links a').forEach((link,i) => {
+            link.href = SpaceSuite.href(['lexical','companion','vocabulary-test'][i]);
+          });
           modeWarningMsg.style.display = 'none';
           vocabModeBadge.textContent = mode === 'topic' ? 'TOPIC' : 'FULL VOCABULARY';
           topicWrapper.style.opacity = mode === 'full' ? '0.65' : '1';
@@ -573,7 +566,7 @@
         }
         document.querySelectorAll('.mobile-btn-play').forEach(button => {
           button.addEventListener('click', event => {
-            if (!['grammar', 'vocab-test'].includes(button.dataset.loaderGame) && selectedMode === 'topic' && !selectedTopic) {
+            if (!['grammar', 'vocab-test', 'companion', 'lexicalspace'].includes(button.dataset.loaderGame) && selectedMode === 'topic' && !selectedTopic) {
               event.preventDefault();
               audio.playBlip();
               modeWarningMsg.style.display = 'block';
@@ -586,12 +579,22 @@
             launchGame(button);
           });
         });
-        const defaultLsUrl = window.location.hostname.endsWith('github.io')
-          ? 'https://vuongtranvt1331-design.github.io/Lexical_Space/' : '../../';
-        const finalLsUrl = window.SpaceSuite ? SpaceSuite.href('lexical') : urlParams.get('returnUrl') || defaultLsUrl;
-        const back = document.getElementById('btnBackToLS');
-        back.href = finalLsUrl;
-        back.addEventListener('click', () => audio.playBlip());
+        const profileDialog = document.getElementById('profileDialog');
+        const hubName = document.getElementById('hubName');
+        document.getElementById('profileButton').onclick = () => {
+          profileDialog.returnValue = '';
+          hubName.value = profile;
+          profileDialog.showModal();
+          hubName.select();
+        };
+        profileDialog.onclose = () => {
+          if (profileDialog.returnValue !== 'save' || hubName.value.trim() === profile) return;
+          const name = hubName.value.trim();
+          const url = new URL(location.href);
+          if (name) url.searchParams.set('user',name); else url.searchParams.delete('user');
+          try { sessionStorage.setItem('ls_active_profile',name); } catch {}
+          location.replace(url.href);
+        };
         hub.setReady();
         window.SpaceSuite?.ready();
       });

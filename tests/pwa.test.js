@@ -13,7 +13,7 @@ test('PWA identity, launch URL and icons resolve inside the GitHub Pages subpath
     assert.equal(new URL(manifest[field], hosted).href, 'https://vuongtranvt1331-design.github.io/Lexical_Space/');
     assert.equal(new URL(manifest[field], 'http://localhost:8780/manifest.webmanifest').pathname, '/');
   }
-  assert.equal(manifest.name, 'LexicalSpace');
+  assert.equal(manifest.name, 'Arcade Hub');
   assert.equal(manifest.display, 'standalone');
   assert.equal(manifest.prefer_related_applications, false);
   assert.equal(manifest.theme_color, '#F5F1E8');
@@ -68,9 +68,9 @@ test('worker precaches PWA resources and activation only retires its own previou
 test('game loader reuses Hub logos without a second network request and leaves other media fresh', async () => {
   const script = await read('service-worker.js');
   const logos = JSON.parse(script.match(/const SHARED_LOGOS=(\[.*?\]);/s)[1]);
-  assert.ok(logos.includes('./apps/arcade/assets/arcade_space_logo.png'));
-  assert.ok(logos.includes('./apps/arcade/assets/logo/space_dominator_super_update.png'));
-  assert.ok(logos.includes('./apps/arcade/assets/logo/dictation_practice.png'));
+  assert.ok(logos.includes('./apps/arcade/assets/arcade_space_logo.webp'));
+  assert.ok(logos.includes('./apps/arcade/assets/logo/space_dominator_super_update.webp'));
+  assert.ok(logos.includes('./apps/arcade/assets/logo/dictation_practice.webp'));
   const base = 'https://example.test/Lexical_Space/';
   const entries = new Map(), handlers = {}, puts = [];
   let network = 0;

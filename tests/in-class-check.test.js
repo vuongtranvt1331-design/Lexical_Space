@@ -31,7 +31,7 @@ test('weekly check prioritizes 4/3/2, includes the seven-day boundary, and fills
 test('a local check hides answers, reports results immediately, and queues only misses for this profile', async () => {
   const originalRandom = Math.random;
   Math.random = () => 0.999;
-  const markup = await fs.readFile(new URL('../index.html', import.meta.url), 'utf8');
+  const markup = await fs.readFile(new URL('../lexical.html', import.meta.url), 'utf8');
   const { window } = new JSDOM(markup, { url: 'http://localhost:8789/', pretendToBeVisual: true });
   Object.assign(globalThis, { window, document: window.document, indexedDB, IDBKeyRange, localStorage: window.localStorage, sessionStorage: window.sessionStorage });
   Object.defineProperty(globalThis, 'navigator', { value: window.navigator, configurable: true });

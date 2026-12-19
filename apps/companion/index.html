@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="vi" data-suite-module="companion" data-lexical-theme="ivory">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F5F1E8">
+  <title>Companion · Arcade Hub</title>
+  <script src="../../suite/js/core.js?v=44.72.0-bbe978645d"></script><script src="../../js/features/appearance.js?v=44.72.0-600e490765"></script>
+  <link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
+  <link rel="stylesheet" href="../vocabulary-test/css/exam.css?v=44.72.0-a020350370"><script defer src="../../js/core/offline.js?v=44.72.0-263cb2c273"></script><script defer src="../vocabulary-test/js/test-tools.js?v=44.72.0-dd9b4255cd"></script><script defer src="../vocabulary-test/js/exam.js?v=44.72.0-01081fda1d"></script>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5Q17 3 12 6v14"/></symbol>
+    <symbol id="clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+    <symbol id="flag" viewBox="0 0 24 24"><path d="M5 21V4c5-4 9 4 15 0v10c-6 4-10-4-15 0"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="upload" viewBox="0 0 24 24"><path d="M12 16V3M6 9l6-6 6 6M4 15v5h16v-5"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m4 13 5 5L20 6"/></symbol>
+  </svg>
+  <header class="top">
+    <div class="wrap top-inner">
+      <a class="back" href="../arcade/" data-suite-return><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>Arcade Hub</a>
+      <div class="brand"><img src="../arcade/assets/logo/companion.svg" alt="">Companion <span>Ôn tập</span></div>
+      <div class="actions" id="examActions" hidden>
+        <div id="timerBox" role="timer" aria-label="Thời gian còn lại"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg><strong id="timerDigits"></strong></div>
+        <button class="primary" id="btnOpenSubmitModal">Nộp bài</button>
+      </div>
+    </div>
+  </header>
+  <main class="wrap">
+    <section id="setup" aria-labelledby="setupTitle">
+      <div class="ticket">
+        <div class="cover">
+          <p class="eyebrow"><span></span> Ôn tập theo môn</p>
+          <h1 id="examCodeDisplay">Internet &amp; Thương mại điện tử</h1>
+          <p id="bankInfo">Đang tải ngân hàng câu hỏi…</p>
+          <svg class="campus" viewBox="0 0 480 222" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <pattern id="hatch" width="5" height="5" patternUnits="userSpaceOnUse"><path d="M0 5 5 0" stroke="currentColor" opacity=".35"/></pattern>
+              <g id="col"><path d="M0 0h24v5H0zM2 5h20v4H2zM5 9 3 87h18L19 9M1 87h22v6H1zM0 93h24v4H0zM10 9 9 87m5-78 1 78"/></g>
+              <g id="wing"><path d="M0 0h92v106H0zM0 6h92M0 11h92M0 94h92M0 99h92M8 21h14v23H8zM35 21h14v23H35zM62 21h14v23H62zM8 58h14v23H8zM35 58h14v23H35zM62 58h14v23H62z"/></g>
+            </defs>
+            <circle cx="354" cy="84" r="61" fill="#edb968"/>
+            <g stroke="currentColor" stroke-width="1.4" fill="none" stroke-linejoin="round">
+              <path d="M52 71h81M24 78h57M390 43h52M417 50h39M111 40l9 4 8-6m-36-6 9 4 8-6M37 215h406M12 220h456"/>
+              <g fill="var(--cover)"><use href="#wing" x="20" y="104"/><use href="#wing" transform="translate(460 104) scale(-1 1)"/>
+                <path d="M103 204h274V82L240 20 103 82z"/>
+                <path d="M91 81 240 12l149 69v6H91zM100 87h280v10H100zM106 97h268v6H106z"/>
+              </g>
+              <path fill="url(#hatch)" d="m124 76 116-53 116 53z"/>
+              <circle cx="240" cy="54" r="17" fill="var(--cover)"/><path d="M240 43v11l7 4"/>
+              <use href="#col" x="113" y="103"/><use href="#col" x="159" y="103"/><use href="#col" x="205" y="103"/>
+              <use href="#col" x="251" y="103"/><use href="#col" x="297" y="103"/><use href="#col" x="343" y="103"/>
+              <path d="M104 206v-6h272v6M94 211v-5h292v5M80 215v-4h320v4"/>
+            </g>
+          </svg>
+        </div>
+        <form class="configure" id="examSettings">
+          <h2 id="setupTitle" tabindex="-1">Tạo đề ôn tập</h2>
+          <div class="bank-pick">        <label for="bankSelect">Môn học</label>
+        <select id="bankSelect">
+          <option value="internet">Internet &amp; Thương mại điện tử</option>
+          <optgroup label="Từ vựng tiếng Anh · B2/C1">
+            <option value="0">Từ vựng · Bộ 1</option><option value="1">Từ vựng · Bộ 2</option>
+            <option value="2">Từ vựng · Bộ 3</option><option value="3">Từ vựng · Bộ 4</option>
+            <option value="4">Từ vựng · Bộ 5</option>
+          </optgroup>
+        </select>
+          </div>
+          <fieldset id="chapters" hidden>
+            <legend>Chọn một hoặc nhiều chương</legend>
+            <div id="chapterChoices"></div>
+            <p id="chapterInfo" aria-live="polite"></p>
+          </fieldset>
+          <fieldset id="sizes">
+            <legend>Chọn số câu</legend>
+            <div id="sizeChoices"></div>
+          </fieldset>
+          <div class="specs">
+            <p class="time-row">
+              <label for="durationSelect"><svg class="icon" aria-hidden="true"><use href="#clock"/></svg>Thời gian làm bài</label>
+              <select id="durationSelect" disabled>
+                <option value="auto" id="timeValue">Mặc định</option>
+                <option value="5">5 phút</option><option value="10">10 phút</option>
+                <option value="15">15 phút</option><option value="20">20 phút</option>
+                <option value="25">25 phút</option><option value="30">30 phút</option>
+                <option value="40">40 phút</option><option value="45">45 phút</option>
+                <option value="50">50 phút</option><option value="60">60 phút</option>
+                <option value="90">90 phút</option><option value="120">120 phút</option>
+                <option value="custom">Tự nhập…</option>
+              </select>
+            </p>
+            <p id="customTime" hidden>
+              <label for="customMinutes">Số phút (1–180)</label>
+              <input type="number" id="customMinutes" min="1" max="180" step="1" inputmode="numeric" required disabled>
+            </p>
+            <p><span><svg class="icon" aria-hidden="true"><use href="#check"/></svg>Thang điểm</span><strong>10 điểm</strong></p>
+          </div>
+          <p class="note" id="rules"></p>
+          <button type="submit" class="primary large" id="btnStart" disabled>Bắt đầu làm bài <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+        </form>
+      </div>
+      <p class="status" id="status" role="status"></p><button id="retry" hidden>Thử tải lại</button>
+    </section>
+    <section id="exam" hidden aria-labelledby="subject">
+      <h1 class="subject" id="subject"></h1>
+      <div class="layout">
+        <article class="panel question-card" id="questionCard">
+          <div class="bar">
+            <div><strong id="qNumberTag"></strong><span id="qTopicTag"></span></div>
+            <button id="btnFlagQuestion" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#flag"/></svg>Đánh dấu</button>
+          </div>
+          <div id="qMarks" class="markbar" role="group" aria-label="Gạch chân">
+            <button type="button" id="qPen" aria-pressed="false"><u>U</u> Gạch chân</button>
+            <button type="button" id="qUndo" disabled>Hoàn tác</button>
+            <button type="button" id="qClear" disabled>Xóa nét</button>
+            <small hidden>Chạm hoặc kéo qua từ để gạch chân. Chạm lại để bỏ gạch.</small>
+          </div>
+          <h2 data-markable id="qPromptText" tabindex="-1"></h2><p data-markable id="qContextBox" hidden></p>
+          <div id="optionsGrid" role="group" aria-label="Chọn một đáp án"></div>
+          <div class="nav">
+            <button id="btnPrevQ"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>Câu trước</button>
+            <button class="primary" id="btnNextQ"><span id="nextText">Câu tiếp</span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></button>
+          </div>
+        </article>
+        <aside class="panel palette-box" aria-label="Phiếu trả lời">
+          <div class="bar"><strong>Đã trả lời</strong><strong id="answeredRatioText" aria-live="polite"></strong></div>
+          <progress id="progress" aria-label="Tiến độ"></progress>
+          <div id="paletteGrid" class="question-grid" aria-label="Chuyển câu"></div>
+          <div class="legend"><span>Đã chọn</span><span>Chưa chọn</span><span>Đánh dấu</span></div>
+          <p class="shortcuts">Nhấn A–D hoặc 1–4 để chọn đáp án. Dùng ← → để chuyển câu.</p>
+        </aside>
+      </div>
+    </section>
+    <section id="results" hidden aria-labelledby="resultTitle">
+      <div class="panel report">
+        <div><p id="resultSubject"></p><h1 id="resultTitle" tabindex="-1">Kết quả bài thi</h1><p id="resultFeedbackText"></p></div>
+        <div class="grade"><strong id="grade"></strong> / 10</div>
+        <dl class="metrics">
+          <div><dt>Đúng</dt><dd id="resScoreVal"></dd></div>
+          <div><dt>Sai</dt><dd id="resWrongVal"></dd></div>
+          <div><dt>Bỏ trống</dt><dd id="resUnansweredVal"></dd></div>
+          <div><dt>Thời gian</dt><dd id="resTimeVal"></dd></div>
+        </dl>
+        <div class="actions"><button id="btnSetup">Đổi đề</button><button class="primary" id="btnRestartExam">Tạo đề mới</button></div>
+      </div>
+      <div class="bar review-head"><h2>Xem lại bài</h2><label><input type="checkbox" id="missedOnly"> Chỉ câu sai và bỏ trống</label></div>
+      <div id="reviewListContainer"></div><p hidden id="allCorrect">Bạn đã trả lời đúng tất cả các câu.</p>
+    </section>
+  </main>
+  <dialog id="submitModal" aria-labelledby="submitTitle" aria-describedby="submitWarningMsg">
+    <h2 id="submitTitle">Nộp bài thi?</h2><p id="submitWarningMsg"></p>
+    <div class="actions"><button id="btnCancelSubmit" autofocus>Làm tiếp</button><button id="btnConfirmFinalSubmit" class="primary">Nộp bài</button></div>
+  </dialog>
+</body>
+</html>
