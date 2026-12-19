@@ -1,6 +1,6 @@
-# Arcade Hub / SpaceSuite 44.72.0
+# LexicalSpace 44.73.0
 
-Arcade Hub là trang chính. Mở **LexicalSpace** để học từ, **Companion** để ôn theo môn hoặc **Test** để làm bài giáo viên giao. Xem [hướng dẫn phiên bản 44.72.0](docs/architecture-delta-44.72.0.md).
+Trang cũ thông báo chuyển địa chỉ và mở Arcade Hub của SpaceApps sau sáu giây. Có thể tạm dừng hoặc mở trực tiếp LexicalSpace. Xem [ghi chú chuyển địa chỉ](docs/architecture-delta-44.73.0.md).
 
 ## Chạy trên máy
 
@@ -11,7 +11,7 @@ Nếu cổng 8000 đang được một server cũ sử dụng, đóng cửa sổ
 ## Thư mục
 
 ```text
-index.html                           Mở Arcade Hub
+index.html                           Thông báo chuyển địa chỉ
 lexical.html + css/ + js/ + assets/  Sổ từ LexicalSpace
 apps/companion/                      Ôn tập môn học
 apps/vocabulary-test/                Test, bài nghe và giao diện thi dùng chung

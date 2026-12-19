@@ -19,7 +19,7 @@
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
     "build": "tools/build-suite.py",
-    "recent_suite_update": "docs/architecture-delta-44.72.0.md"
+    "recent_suite_update": "docs/architecture-delta-44.73.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
@@ -125,22 +125,38 @@
       "apps/vocabulary-test/assets/internet-tmdt.json",
       "apps/vocabulary-test/assets/vocabulary_test_bank.json",
       "tests/vocabulary-test.test.js"
+    ],
+    "Khởi động và giao diện": [
+      "index.html",
+      "suite/js/app-wave.js",
+      "suite/css/app-wave.css",
+      "suite/wave/",
+      "css/fonts.css",
+      "css/utilities.css",
+      "suite/js/arrival.js",
+      "suite/css/arrival.css"
     ]
   },
   "contracts": [
     "Bản tích hợp là nguồn chính. Bản standalone và các bản thử là lịch sử trừ khi người dùng chỉ định.",
     "LexicalSpaceDB v3 do LexicalSpace quản lý; game chỉ đọc từ vựng. Tiếng Anh, Pháp và Trung học trong thư viện riêng và đồng bộ với Firebase theo hồ sơ; thư viện khách lưu trên máy. Dùng luồng hồ sơ và điều hướng của suite.",
     "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu.",
-    "Trang gốc mở Arcade Hub. Companion dùng ngân hàng ôn tập. Test chỉ nhận tệp học viên mở. Giữ cấu trúc các phần nghe và hiển thị tất cả câu trong từng phần."
+    "Trang cũ thông báo chuyển địa chỉ và mở Arcade Hub của SpaceApps sau sáu giây. Có thể tạm dừng hoặc mở trực tiếp LexicalSpace."
   ],
   "checkpoint": {
-    "version": "44.72.0",
+    "version": "44.73.0",
     "release_date": "2026-12-19",
-    "cache": "b700c819ad1269",
-    "validation": "252/253 kiểm thử đạt. Kiểm thử deck-links.test.js hết thời gian trên cả mã 4e59d1f trước cập nhật. Chromium 1280 và 375 px. Đã thử đổi phần, lưu nét gạch, tiếp tục bài, tự chấm 40/40 và mở lại khi ngoại tuyến.",
-    "deployment": "GitHub Pages từ nhánh main."
+    "cache": "ad6506200ae5a2",
+    "validation": "Kiểm tra trang chuyển tiếp, năm biểu tượng, tạm dừng, tiếp tục, vào thẳng sổ từ và quay lại Arcade. Kiểm thử liên kết nhập từ cũ deck-links đã hết thời gian trên bản nền.",
+    "deployment": "GitHub Pages · Lexical_Space · main"
   },
   "recent_changes": [
+    {
+      "version": "44.73.0",
+      "scope": "SpaceApps",
+      "note": "Trang cũ thông báo chuyển địa chỉ và mở Arcade Hub của SpaceApps sau sáu giây. Có thể tạm dừng hoặc mở trực tiếp LexicalSpace.",
+      "source": "docs/architecture-delta-44.73.0.md"
+    },
     {
       "version": "44.72.0",
       "scope": "Arcade Hub · Companion · Test",
@@ -164,12 +180,6 @@
       "scope": "Arcade Hub · Test",
       "note": "Chọn mốc thời gian hoặc tự nhập 1–180 phút. Thời gian đã chọn được giữ khi đổi số câu, làm lại và tải lại bài thi Internet.",
       "source": "docs/architecture-delta-44.69.0.md"
-    },
-    {
-      "version": "44.68.0",
-      "scope": "Arcade Hub · Test",
-      "note": "Thi thử Internet và Thương mại điện tử với 10, 20, 30, 40 hoặc 50 câu ngẫu nhiên. Xem lại đáp án theo trang tài liệu. Tạm bỏ câu 312 và 626 khi rút đề vì đáp án mâu thuẫn.",
-      "source": "docs/architecture-delta-44.68.0.md"
     }
   ]
 }

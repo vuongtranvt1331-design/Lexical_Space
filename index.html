@@ -2,24 +2,35 @@
 <html lang="vi">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F1E8">
+  <title>LexicalSpace đã chuyển sang SpaceApps</title>
   <link rel="manifest" href="./manifest.webmanifest">
-  <title>Arcade Hub</title>
-  <script>
-    const source = new URL(location.href);
-    const params = source.searchParams;
-    const notebook = params.get('app') === 'lexical' || params.has('deck') || params.has('code') || source.hash.startsWith('#deck');
-    const target = new URL(notebook ? './lexical.html' : './apps/arcade/', source);
-    if (notebook) {
-      params.delete('app');
-      target.search = params;
-      target.hash = source.hash;
-    } else {
-      for (const field of ['user','topic','mode']) if (params.has(field)) target.searchParams.set(field, params.get(field));
-    }
-    location.replace(target.href);
-  </script>
+  <link rel="icon" href="./suite/wave/arcade.webp">
+  <link rel="stylesheet" href="./css/fonts.css?v=44.73.0-059ff81702">
+  <link rel="stylesheet" href="./suite/css/app-wave.css?v=44.73.0-73ba3f374a">
+  <link rel="stylesheet" href="./suite/css/arrival.css?v=44.73.0-bb8814060d">
+  <script defer src="./suite/js/app-wave.js?v=44.73.0-0e4df01ae1"></script>
+  <script defer src="./suite/js/arrival.js?v=44.73.0-1dc6aac8d3"></script>
+  <script defer src="./js/core/offline.js?v=44.73.0-263cb2c273"></script>
 </head>
-<body><a href="./apps/arcade/">Mở Arcade Hub</a> · <a href="./lexical.html">LexicalSpace</a></body>
+<body class="arrival">
+  <main>
+    <div class="arcade-splash">
+      <img src="./suite/wave/arcade.webp" alt="Arcade Space" width="640" height="266" fetchpriority="high">
+      <div class="app-wave" data-app-wave aria-hidden="true"></div>
+    </div>
+    <h1>LexicalSpace có nhà mới!</h1>
+    <p class="description">Mở <strong>SpaceApps</strong> để tiếp tục học từ, ôn tập và làm bài.<br> Ghé Arcade Hub để khám phá các ứng dụng.</p>
+    <nav aria-label="Chọn nơi đến">
+      <a id="hub" href="https://vuongtranvt1331-design.github.io/SpaceApps/apps/arcade/">Vào Arcade Hub <svg aria-hidden="true" width="20" height="20" viewBox="0 0 20 20"><path d="M2 10h15m-6-6 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+      <a id="notebook" href="https://vuongtranvt1331-design.github.io/SpaceApps/">Mở LexicalSpace</a>
+    </nav>
+    <div id="controls" hidden>
+      <span id="status"></span>
+      <button id="pause" type="button">Tạm dừng</button>
+    </div>
+    <p id="offline" hidden>Bạn đang ngoại tuyến. <a href="./lexical.html?local=1">Mở sổ từ trên máy</a></p>
+  </main>
+</body>
 </html>

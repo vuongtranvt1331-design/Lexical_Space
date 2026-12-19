@@ -25,7 +25,7 @@ def write_if_changed(path, text):
 def build():
     versioned = [*list((ROOT / 'suite').rglob('*.js')), *list((ROOT / 'suite').rglob('*.css'))]
     versioned += [ROOT / name for name in (
-        'js/features/loading.js', 'js/features/appearance.js', 'js/features/interface-language.js', 'css/main.css', 'css/recall-ui.css', 'css/lexical-layout.css', 'css/theme.css', 'css/entry-ui.css', 'js/core/offline.js', 'apps/grammar/js/app.js', 'apps/grammar/css/style.css',
+        'js/features/loading.js', 'js/features/appearance.js', 'js/features/interface-language.js', 'css/main.css', 'css/fonts.css', 'css/utilities.css', 'css/recall-ui.css', 'css/lexical-layout.css', 'css/theme.css', 'css/entry-ui.css', 'js/core/offline.js', 'apps/grammar/js/app.js', 'apps/grammar/css/style.css',
         'apps/vocabulary-test/js/test-tools.js', 'apps/vocabulary-test/js/exam.js', 'apps/vocabulary-test/css/exam.css',
         'apps/vocabulary-test/js/homework.js', 'apps/vocabulary-test/css/homework.css', 'teacher/listening.js',
         'apps/quick-ears/history.js', 'apps/quick-ears/practice.js', 'apps/arcade/js/arcade-2.js', 'apps/arcade/js/space-chase.js', 'apps/arcade/css/arcade-1.css', 'apps/arcade/css/action-frames.css',
@@ -86,7 +86,7 @@ def build():
         # Sentence data is fetched only when the student opens that lesson.
         if relative.startswith('apps/quick-ears/lesson-packs/') and path.name != 'available.json':
             continue
-        if path.suffix.lower() in {'.js', '.css', '.html', '.json', '.webmanifest', '.svg'} or relative.startswith('assets/icons/') or relative == 'apps/space-dominators/assets/fonts/PressStart2P-Regular.ttf':
+        if path.suffix.lower() in {'.js', '.css', '.html', '.json', '.webmanifest', '.svg'} or relative.startswith(('assets/icons/', 'suite/wave/')) or (relative.startswith('assets/fonts/') and relative.endswith('.woff2')) or relative == 'apps/space-dominators/assets/fonts/PressStart2P-Regular.ttf':
             if path.name.startswith(('test_', 'boss-test')) or path.stat().st_size > 1600000 or path.name in {'package-lock.json', 'package.json'}:
                 continue
             core.append('./' + relative)

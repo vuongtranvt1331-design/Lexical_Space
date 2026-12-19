@@ -9,13 +9,13 @@ These instructions apply to this LexicalSpace project.
 - For a release that changes the side menu and adds features, increment X and reset Y and z to 0.
 - Bug-fix-only releases increment z and show the word hotfix alongside the version in the footer/release notes. Keep package.json/package-lock.json versions numeric X.Y.z.
 - Keep the footer version, build/file reference, package version and lockfile root version consistent. Refresh service-worker cache VERSION/CORE when app-shell assets change.
-- Current release: 44.72.0. See docs/architecture-delta-44.72.0.md for the Arcade Hub entry, Companion and student Test.
+- Current release: 44.73.0. See docs/architecture-delta-44.73.0.md for the SpaceApps move and compatibility pages.
 - Never clear user storage, unregister the service worker, or purge all origin caches as an update step.
 - Commit/push only when the user requests it.
 
 
 SpaceSuite integration conventions:
-- index.html launches Arcade Hub. lexical.html is the LexicalSpace notebook. apps/companion is for subject practice, apps/vocabulary-test for teacher assignments. apps/grammar,apps/arcade,apps/quick-drawn,apps/sky-dominators,apps/poker are pages in the SAME installed application. Keep all internal routes under the deployment base; use SpaceSuite.href/safeReturn, never hardcode an external repo or target=_blank for app navigation.
+- index.html announces the move and sends visitors to Arcade Hub on SpaceApps. lexical.html is the LexicalSpace notebook. apps/companion is for subject practice, apps/vocabulary-test for teacher assignments. apps/grammar,apps/arcade,apps/quick-drawn,apps/sky-dominators,apps/poker are pages in the SAME installed application. Keep all internal routes under the deployment base; use SpaceSuite.href/safeReturn, never hardcode an external repo or target=_blank for app navigation.
 - suite/js/core.js is navigation/profile glue only. Existing sessionStorage ls_active_profile (including empty sign-out) takes priority over vocab_user and stale URL user. Do not add DB migrations or vocabulary writes from games.
 - js/features/loading.js is the single canonical silent loader for Lexical,Grammar,Arcade. Child modules signal spacesuite:ready, Lexical keeps lexicalspace:ready. Readiness ends the loader immediately; do not reintroduce startup audio or mandatory animation delays.
 - Preserve existing schemas and cloud boundaries: LexicalSpaceDB version3 remains owned by Lexical; games read words only. Grammar keeps its current local lesson/progress schemas. QuickDrawn keeps home-page-d6c39 standings and existing result dedupe. Sky retains skydominators progress backend. Do not silently migrate anonymous grammar progress or merge cloud providers.
