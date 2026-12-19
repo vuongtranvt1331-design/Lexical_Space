@@ -19,7 +19,7 @@
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
     "build": "tools/build-suite.py",
-    "recent_suite_update": "docs/architecture-delta-44.70.0.md"
+    "recent_suite_update": "docs/architecture-delta-44.71.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
@@ -86,7 +86,14 @@
       "apps/vocabulary-test/css/exam.css",
       "apps/vocabulary-test/assets/internet-tmdt.json",
       "apps/vocabulary-test/assets/vocabulary_test_bank.json",
-      "tests/vocabulary-test.test.js"
+      "tests/vocabulary-test.test.js",
+      "apps/vocabulary-test/js/homework.js",
+      "apps/vocabulary-test/js/listening-format.js",
+      "apps/vocabulary-test/css/homework.css",
+      "teacher/index.html",
+      "teacher/listening.html",
+      "teacher/listening.js",
+      "tests/listening-homework.test.js"
     ],
     "Dictation Practice | nghe, lưu lượt": [
       "apps/quick-ears/index.html",
@@ -114,13 +121,19 @@
     "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu."
   ],
   "checkpoint": {
-    "version": "44.70.0",
-    "release_date": "2026-12-14",
-    "cache": "bdf630ec64b6c0",
-    "validation": "18/18 kiểm thử Test đạt. Kiểm tra 127 tổ hợp chương, 632 đề hợp lệ và 3 trường hợp bị khóa. Đã thử chọn chương trên trình duyệt, tải lại và tạo đề mới. 241/242 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc 7d8871b.",
+    "version": "44.71.0",
+    "release_date": "2026-12-19",
+    "cache": "11dfbbcf0c0615",
+    "validation": "25/25 kiểm thử Test đạt. Chromium 1280 và 375 px. Xuất JSON, HTML, nhập lại, kéo thả, phát audio, lưu, chấm, tải TXT và mở bài cũ 5 phần. 248/249 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc d6b33dc.",
     "deployment": "Phát hành qua GitHub Pages từ nhánh main. Bản này giữ nền mã GitHub trước thay đổi Test."
   },
   "recent_changes": [
+    {
+      "version": "44.71.0",
+      "scope": "Arcade Hub · Test và Teacher dashboard",
+      "note": "Soạn và giao một tệp bài nghe IELTS. Test đọc JSON hoặc HTML học viên, phát từng đoạn, gạch chân, lưu theo hồ sơ, chấm sau khi nộp và tải bài làm.",
+      "source": "docs/architecture-delta-44.71.0.md"
+    },
     {
       "version": "44.70.0",
       "scope": "Arcade Hub · Test",
@@ -143,11 +156,6 @@
       "version": "44.60.2",
       "scope": "LexicalSpace",
       "note": "Cờ Trung Quốc giữ tỷ lệ; nhận giọng Pháp từ trình duyệt; đọc ví dụ cả hai mặt thẻ, giữ chỗ trống ở mặt trước khi điền từ."
-    },
-    {
-      "version": "44.60.1",
-      "scope": "LexicalSpace",
-      "note": "Hotfix Cài đặt: ô cờ bằng ô màu, sửa tràn ngang, thêm cờ Trung Quốc cho hai hàng chọn."
     }
   ]
 }

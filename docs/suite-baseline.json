@@ -1,8 +1,8 @@
 {
   "release": {
     "name": "SpaceSuite",
-    "lexicalVersion": "44.70.0",
-    "date": "2026-12-14",
+    "lexicalVersion": "44.71.0",
+    "date": "2026-12-19",
     "root": "LexicalSpace-project",
     "modules": [
       "lexical",
@@ -15,7 +15,7 @@
       "vocabulary-test",
       "quick-ears"
     ],
-    "cacheVersion": "bdf630ec64b6c0"
+    "cacheVersion": "11dfbbcf0c0615"
   },
   "primaryRoot": "LexicalSpace-v29/LexicalSpace-project",
   "modules": {
@@ -1070,13 +1070,10 @@
     "offlineMedia": "cached on use, not all82MB at install"
   },
   "verification": {
-    "release": "43.9.0",
-    "nodeTests": 135,
-    "nodeFailures": 0,
-    "skyBootChecks": 6,
-    "wordBattlesBootChecks": 12,
-    "pokerDealerScenarios": 6,
-    "browser": "Edge, 320px and 1280px. Four visual action states in each game and Arcade, three live Hub returns, cached UI resources offline, Poker pause/resume and menu-to-game scoring. Chess host/guest/spectator exercised with a local peer transport; all four draw-response toolbar cells match at 320/390/1280px."
+    "release": "44.71.0",
+    "nodeTests": 249,
+    "nodeFailures": 1,
+    "browser": "Test homework round trip, 375px and desktop, multi-track legacy import, real audio, grade, export, resume."
   },
   "files": [
     {
@@ -1091,8 +1088,8 @@
     },
     {
       "path": "AGENTS.md",
-      "bytes": 7095,
-      "sha256": "4b99827ce008d59b631e7d020c32df89ce3269ccc3455e2ab4cf5791507e4e79"
+      "bytes": 7091,
+      "sha256": "7182c4d07b06b818cd23175d76d3821161304d3bb18224409ac9814c9e3dcd16"
     },
     {
       "path": "apps/arcade/.nojekyll",
@@ -1211,8 +1208,8 @@
     },
     {
       "path": "apps/arcade/index.html",
-      "bytes": 12769,
-      "sha256": "b91618a32cd65093bccffec63a73568c0d5c1901f177b0c6e4c0089fff2b0507"
+      "bytes": 12765,
+      "sha256": "62348a7469b4be1b6f302debec35c0426107b0139a69967ede8249ac180ee1da"
     },
     {
       "path": "apps/arcade/js/action-frames.js",
@@ -1242,7 +1239,7 @@
     {
       "path": "apps/grammar/index.html",
       "bytes": 5921,
-      "sha256": "1aa87c7e8c3cbdb29bb09b845344da23c466fe0d06e830458ef1c06b050552f5"
+      "sha256": "3b2b8559508ed65805787daa34a60744afd86078385dcf7978096d48f5e027b2"
     },
     {
       "path": "apps/grammar/js/app.js",
@@ -1622,7 +1619,7 @@
     {
       "path": "apps/poker/index.html",
       "bytes": 14584,
-      "sha256": "2076ffd1c968220591a0cc469e4381a20fda7164684c5a013e6370f38693b6f3"
+      "sha256": "b69e2db69e28a5db4ae0d014c3259db6f3c5a17959b6c81a7f029ecfe30b4bca"
     },
     {
       "path": "apps/poker/js/poker-1.js",
@@ -1852,7 +1849,7 @@
     {
       "path": "apps/quick-drawn/index.html",
       "bytes": 21712,
-      "sha256": "02bd8d6c0c037fb0be0188aed7a31cfc777fd2c4789cde60b4e8948ead3e8560"
+      "sha256": "5bb7053d9b5893eb2aa0b524a69ec54c90227fc36941aabb8d8183ffbb9cde31"
     },
     {
       "path": "apps/quick-drawn/js/audio.js",
@@ -1942,7 +1939,7 @@
     {
       "path": "apps/quick-ears/index.html",
       "bytes": 4132,
-      "sha256": "f68e5ca815aaf9321c71b87befa2d7141b2b64facbaaa9f43bfebee5d18e3e32"
+      "sha256": "f12cc63ed28933deb5b78672af1c2510619430cb0c2cd70cd7455cf4b54f11ae"
     },
     {
       "path": "apps/quick-ears/lessons.json",
@@ -7317,7 +7314,7 @@
     {
       "path": "apps/sky-dominators/index.html",
       "bytes": 33364,
-      "sha256": "882eef694c26b56eeb81fa38e85ccefc50803d9f750d115ec3f4735b5f651402"
+      "sha256": "193eb7f79a564bc34481fa83598d83929dee3b7c2319957765f4b9adf5341998"
     },
     {
       "path": "apps/sky-dominators/js/app.js",
@@ -7877,7 +7874,7 @@
     {
       "path": "apps/space-dominators/boss-practice.html",
       "bytes": 5024,
-      "sha256": "a4915bb4796941d27d2f71cedc999ff82af3dfc20e19ea2984060706547dc0c3"
+      "sha256": "084fdf5012e1f894cc7e2666aa8251f7d70fc8d5f97e07d40422c3e5b3384bd0"
     },
     {
       "path": "apps/space-dominators/boss-practice.js",
@@ -7952,7 +7949,7 @@
     {
       "path": "apps/space-dominators/index.html",
       "bytes": 13125,
-      "sha256": "0cddfd15147f8acabb066470959c2aec95410f7b39d494c77c38f53b5da8d5c0"
+      "sha256": "b6c6d7ad4bfe52c2a84c28b1f1aa8f789ae96ec75a68de04f433c3ff3a4d35b2"
     },
     {
       "path": "apps/space-dominators/inspecting-dock.js",
@@ -7995,14 +7992,29 @@
       "sha256": "af96a960f520134f11826ca134f5142aa00bbc748a695eebbd915091283f4404"
     },
     {
+      "path": "apps/vocabulary-test/css/homework.css",
+      "bytes": 5383,
+      "sha256": "78e889ee62344e547b8c02afe4fc8363b76e38f4825ee5c1eec30bb07a7130b1"
+    },
+    {
       "path": "apps/vocabulary-test/index.html",
-      "bytes": 10360,
-      "sha256": "f6101d2f726d215da8501f882de1abe24f62d68cac1f22940dd38fd1894b63c7"
+      "bytes": 14421,
+      "sha256": "11c95adb570b9d5d462ca9fd55742080513f4f2273b5c9ecf473578b62e3338e"
     },
     {
       "path": "apps/vocabulary-test/js/exam.js",
-      "bytes": 20659,
-      "sha256": "1e47e702fd24134e7d143901790dcbb1887b8f03163d11dc9b9a9af39c175d20"
+      "bytes": 20931,
+      "sha256": "06b957f1b8e791dbfedbf3223b012ad68368c4cdac84887e19b64435beb2c3d3"
+    },
+    {
+      "path": "apps/vocabulary-test/js/homework.js",
+      "bytes": 15205,
+      "sha256": "784b7efabd03c219ecfe81abee3e5be5fb6fa0b86ed400468f8ec500ac4500d6"
+    },
+    {
+      "path": "apps/vocabulary-test/js/listening-format.js",
+      "bytes": 4780,
+      "sha256": "9b7ef081daa7fe87a4c80fca8a3f4e57cb6f0213e7bd887cc57414cfae52f135"
     },
     {
       "path": "assets/icons/icon-192.png",
@@ -8110,6 +8122,11 @@
       "sha256": "ab2b557b27855b90cfe5c7261ad78c40052a05b8df8b011ac2db9a72465d8e2d"
     },
     {
+      "path": "docs/architecture-delta-44.71.0.md",
+      "bytes": 2974,
+      "sha256": "be15f6e30caaaa172ae4fec919d3afbbeec2cee059d4b42548557c99266bb882"
+    },
+    {
       "path": "firestore/firestore.rules",
       "bytes": 1962,
       "sha256": "fee2aa72ffc952d0aba626ff993f98cf297e21e745d09475edc55b5e47bca5f3"
@@ -8127,7 +8144,7 @@
     {
       "path": "index.html",
       "bytes": 58303,
-      "sha256": "ed7c01c374e913e816e62d0f0102e64b703a95f04ae047bf6623cc7c5c5f8e4d"
+      "sha256": "ef7523d6d1c2e53f51f550bb8bfac26adbb6029ac324866348b308a09dfbff99"
     },
     {
       "path": "js/core/ai-vocabulary.js",
@@ -8312,27 +8329,27 @@
     {
       "path": "offline.html",
       "bytes": 678,
-      "sha256": "53a2b314276ba54fd07694e9c9f347ee2a0bf43b27c6cbc5620bef6b139e407b"
+      "sha256": "2c965bb51a2829e9c41c0f3aa810f5fe3e017d77167c58946add5342c0f6862e"
     },
     {
       "path": "package-lock.json",
       "bytes": 13732,
-      "sha256": "c70a50ebe96ec98e964cc0c3f5c0616bf80d02315243496d77ce4864d5523534"
+      "sha256": "b7f6b54f3205a2569f92ff266b73a4fb700b94f9895f9852741c2a91eebc5c35"
     },
     {
       "path": "package.json",
       "bytes": 248,
-      "sha256": "ee3fdd72d366fde7e7a3c1004d7667dd2c94183c9983a23eafd1ec8cf6baea2c"
+      "sha256": "5a9fd04464758546791099eb5c211331676e9001291b589453386fd5e11a3c7c"
     },
     {
       "path": "PROJECT-CONTEXT.json",
-      "bytes": 7882,
-      "sha256": "acbbc47ef5feb98773f0f99ba527dfa5b87c27a93317f53e5ec856e777c008de"
+      "bytes": 8286,
+      "sha256": "2ce0d6b7f61337073825e58f1755ea89390f578810513c636f56b510d6f27c80"
     },
     {
       "path": "README-SUITE.md",
-      "bytes": 11646,
-      "sha256": "c17f597750f2b062ca3f03ab26046af42e2b74b9636a69c0bbb03668c27c1a10"
+      "bytes": 12125,
+      "sha256": "cfdfd2cb31fed33d2705626a4fe1b4bdda78f71c33d1f165be3132dec81dd483"
     },
     {
       "path": "run-local.bat",
@@ -8351,8 +8368,8 @@
     },
     {
       "path": "service-worker.js",
-      "bytes": 20076,
-      "sha256": "2c83e5cd123ee8425e8c59b06c952eb33cb42afd0ba0ed704fccdded11cd4ae2"
+      "bytes": 20235,
+      "sha256": "50106ce6dbac5cae90bed86118aa487165333da1a3844da4b0a44e25592707f4"
     },
     {
       "path": "start-localhost.bat",
@@ -8417,12 +8434,22 @@
     {
       "path": "suite/release.json",
       "bytes": 350,
-      "sha256": "e864293b5b8d5ef507ae31f28b08514444bdf0c80421a0915b90faec27c04b67"
+      "sha256": "2aaddcb393ced00ff14ec5d3d33d2e074d211f525f206b6c4e48bdec42bd19d7"
     },
     {
       "path": "teacher/index.html",
-      "bytes": 24406,
-      "sha256": "fed05f22066b3e8c21543b3000e1aed94584dbbc44fa662e4cb91f8cee23e493"
+      "bytes": 24470,
+      "sha256": "76491c977c87bd2340f530c0ea8bab9683e8f5f85711c43b81dc11965bf25e34"
+    },
+    {
+      "path": "teacher/listening.html",
+      "bytes": 2389362,
+      "sha256": "99e6e281f1fb60e87b00e1696384b2bedf3eb8602740ab2a36bac8ee596e8ff2"
+    },
+    {
+      "path": "teacher/listening.js",
+      "bytes": 21955,
+      "sha256": "998a5ce7a77c47487daa86ce2cae74eb29069d29cf1e16dd7dcbf0f3ee947428"
     },
     {
       "path": "tests/ai-entry.test.js",
@@ -8488,6 +8515,11 @@
       "path": "tests/library-v31.test.js",
       "bytes": 12971,
       "sha256": "7508af9d5fa2bcdd6d9e2d709d81ae3f367a2637060e344078e1dfebb72685de"
+    },
+    {
+      "path": "tests/listening-homework.test.js",
+      "bytes": 3819,
+      "sha256": "3487b0fb292b4c77d7b396836f2df1f5ff25725defa4bb822b80b1cd1570311f"
     },
     {
       "path": "tests/loader.test.js",
@@ -8576,8 +8608,8 @@
     },
     {
       "path": "tools/build-suite.py",
-      "bytes": 9577,
-      "sha256": "7255e345fa9250ef4efc27242e81ecf638d6d936caa1946af6930928d2c32b7f"
+      "bytes": 9690,
+      "sha256": "60195f022cbb5e1b52525629129108dd4e202c8f154271a1cfac8598ec99249a"
     },
     {
       "path": "tools/enable-deck-ttl.cjs",
@@ -8600,7 +8632,7 @@
       "sha256": "c58c3911bec3d861c3a42921c35716c6a051a4ea57bec5f6f072b6662451c0e4"
     }
   ],
-  "currentArchitectureDelta": "docs/architecture-delta-44.70.0.md",
+  "currentArchitectureDelta": "docs/architecture-delta-44.71.0.md",
   "pruning": {
     "deletedFiles": 68,
     "deletedBytes": 13173297,
@@ -8693,7 +8725,7 @@
     "suite/css/game-logo-loader.css"
   ],
   "inventory": {
-    "filesIncludingBaseline": 1399,
+    "filesIncludingBaseline": 1512,
     "subdirectories": 263,
     "baselineSelfHashExcluded": true
   },
@@ -12420,5 +12452,12 @@
     "availableExams": 632,
     "blockedSizes": 3,
     "verification": "18/18 kiểm thử Test đạt. Kiểm tra 127 tổ hợp chương, 632 đề hợp lệ và 3 trường hợp bị khóa. Đã thử chọn chương trên trình duyệt, tải lại và tạo đề mới. 241/242 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc 7d8871b."
+  },
+  "listening44_71": {
+    "formats": [
+      ".listening.json",
+      ".html"
+    ],
+    "verification": "25/25 kiểm thử Test đạt. Chromium 1280 và 375 px. Xuất JSON, HTML, nhập lại, kéo thả, phát audio, lưu, chấm, tải TXT và mở bài cũ 5 phần. 248/249 kiểm thử đạt. deck-links.test.js hết thời gian cả trên bản gốc d6b33dc."
   }
 }

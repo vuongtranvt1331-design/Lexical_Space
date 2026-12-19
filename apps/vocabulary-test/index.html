@@ -3,10 +3,12 @@
 <head>
   <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#F5F1E8">
-  <title>Thi thử trắc nghiệm · LexicalSpace</title>
-  <script src="../../suite/js/core.js?v=44.70.0-a5b98868bd"></script><script src="../../js/features/appearance.js?v=44.70.0-600e490765"></script>
+  <title>Test · LexicalSpace</title>
+  <script src="../../suite/js/core.js?v=44.71.0-a5b98868bd"></script><script src="../../js/features/appearance.js?v=44.71.0-600e490765"></script>
   <link rel="manifest" href="../../manifest.webmanifest"><link rel="apple-touch-icon" href="../../assets/icons/icon-192.png">
-  <link rel="stylesheet" href="./css/exam.css?v=44.70.0-af96a960f5"><script defer src="../../js/core/offline.js?v=44.70.0-263cb2c273"></script><script defer src="./js/exam.js?v=44.70.0-1e47e702fd"></script>
+  <link rel="stylesheet" href="./css/exam.css?v=44.71.0-af96a960f5"><script defer src="../../js/core/offline.js?v=44.71.0-263cb2c273"></script><script defer src="./js/exam.js?v=44.71.0-06b957f1b8"></script>
+  <link rel="stylesheet" href="./css/homework.css?v=44.71.0-78e889ee62">
+  <script type="module" src="./js/homework.js?v=44.71.0-784b7efabd"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -29,6 +31,16 @@
   </header>
   <main class="wrap">
     <section id="setup" aria-labelledby="setupTitle">
+      <label class="assignment-drop" id="assignmentDrop">
+        <input type="file" id="assignmentFile" accept=".html,.htm,.json" aria-label="Chọn tệp bài nghe của giáo viên" aria-describedby="assignmentHelp">
+        <svg class="headphones" viewBox="0 0 64 64" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M9 38v-6a23 23 0 0 1 46 0v6"/><rect x="7" y="32" width="12" height="21" rx="5"/><rect x="45" y="32" width="12" height="21" rx="5"/>
+          <path d="M25 39v5m5-11v16m5-20v24m5-16v9" stroke-width="3"/>
+        </svg>
+        <span class="assignment-label"><strong>Bài tập nghe IELTS</strong><span id="assignmentHelp">Thả một tệp HTML hoặc JSON của giáo viên vào đây. Đề và audio đã có sẵn.</span></span>
+        <span class="assignment-cta"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Chọn tệp</span>
+      </label>
+      <p id="assignmentMessage" role="status" aria-live="polite"></p>
       <div class="ticket">
         <div class="cover">
           <p class="eyebrow"><span></span> Thi thử trắc nghiệm</p>
@@ -103,6 +115,54 @@
         <label class="upload"><svg class="icon" aria-hidden="true"><use href="#upload"/></svg>Nạp đề JSON<input id="jsonFileInput" type="file" accept=".json,application/json"></label>
       </div>
       <p class="status" id="status" role="status"></p><button id="retry" hidden>Thử tải lại</button>
+    </section>
+    <section id="homework" aria-labelledby="hwTitle" hidden>
+      <div class="hw-heading">
+        <button id="hwClose"><svg class="icon reverse" aria-hidden="true"><use href="#arrow"/></svg>Về Test</button>
+        <span id="hwSaved" role="status"></span>
+      </div>
+      <div class="hw-layout">
+        <aside class="hw-console">
+          <div class="hw-title">
+            <p class="eyebrow"><span></span> IELTS Listening</p>
+            <h1 id="hwTitle" tabindex="-1"></h1>
+            <p id="hwInfo"></p>
+            <progress id="hwProgress" aria-label="Tiến độ toàn bài"></progress>
+            <div id="hwCount" aria-live="polite"></div>
+          </div>
+          <nav id="hwTracks" aria-label="Chọn phần nghe"></nav>
+          <div class="hw-actions">
+            <button id="hwSubmit" class="primary">Nộp bài</button>
+            <button id="hwDownload" hidden>Tải bài làm</button>
+            <button id="hwRetry" hidden>Làm lại</button>
+          </div>
+        </aside>
+        <div class="hw-main">
+          <div id="hwScore" class="panel" tabindex="-1" hidden></div>
+          <div class="panel hw-player">
+            <div class="hw-track-heading"><h2 id="hwTrack" tabindex="-1"></h2>
+              <label aria-label="Tốc độ phát"><select id="hwSpeed" aria-label="Tốc độ phát">
+              <option value="0.5">0,5×</option><option value="0.75">0,75×</option><option value="0.9">0,9×</option><option value="1" selected>1×</option><option value="1.25">1,25×</option><option value="1.5">1,5×</option><option value="2">2×</option>
+              </select></label>
+            </div>
+            <audio id="hwAudio" controls preload="metadata" aria-label="Bản ghi âm"></audio>
+            <p id="hwAudioError" class="status" role="status"></p>
+            <div id="hwClips" role="group" aria-label="Phát lại từng đoạn"></div>
+          </div>
+          <div class="hw-markbar">
+            <button id="hwPen" aria-pressed="false"><u>U</u> Gạch chân</button>
+            <button id="hwUndo" disabled>Hoàn tác</button>
+            <button id="hwClear" disabled>Xóa nét</button>
+          </div>
+          <p id="hwHint" hidden>Chạm hoặc kéo qua từ để gạch chân. Bấm lại vào từ để bỏ gạch.</p>
+          <div id="hwSheet" lang="en"></div>
+          <div class="hw-nav"><button id="hwPrevious">Phần trước</button><button id="hwNext" class="primary">Phần sau</button></div>
+        </div>
+      </div>
+      <dialog id="hwDialog" aria-labelledby="hwConfirmTitle" aria-describedby="hwWarning">
+        <h2 id="hwConfirmTitle"></h2><p id="hwWarning"></p>
+        <div class="actions"><button id="hwCancel" autofocus>Hủy</button><button id="hwConfirm" class="primary"></button></div>
+      </dialog>
     </section>
     <section id="exam" hidden aria-labelledby="subject">
       <h1 class="subject" id="subject"></h1>

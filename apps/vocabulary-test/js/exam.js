@@ -194,7 +194,7 @@
     try {
       let data;
       if (file) {
-        data = validate(JSON.parse(await file.text()));
+        data = validate(file.quiz || JSON.parse(await file.text()));
         if (id !== revision) return;
         custom = data;
         if (!$('customOption')) {
@@ -214,7 +214,7 @@
       }
       if (id !== revision) return;
       configure(data, source);
-      if (resume) restore();
+      if (resume && !$('setup').hidden) restore();
     } catch (err) {
       if (id !== revision) return;
       $('status').textContent = err instanceof SyntaxError ? 'Tệp JSON không hợp lệ.' : 'Không mở được đề. ' + err.message;
@@ -404,9 +404,12 @@
   }
 
   $('bankSelect').onchange = e => load(e.target.value);
+  document.addEventListener('test:quiz-file', e => load('custom', false, e.detail));
   $('jsonFileInput').onchange = e => {
     const file = e.target.files[0];
-    if (file) load('custom', false, file);
+    if (file && /\.listening\.json$/i.test(file.name)) {
+      document.dispatchEvent(new CustomEvent('test:listening-file', {detail:file}));
+    } else if (file) load('custom', false, file);
     e.target.value = '';
   };
   $('retry').onclick = () => load('internet', true);
