@@ -19,7 +19,7 @@
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
     "build": "tools/build-suite.py",
-    "recent_suite_update": "docs/architecture-delta-44.74.0.md"
+    "recent_suite_update": "docs/architecture-delta-44.75.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
@@ -35,7 +35,7 @@
       "apps/grammar/js/app.js",
       "apps/grammar/js/storage-decay.js"
     ],
-    "Arcade Space | thẻ game, thứ tự, giao diện, intro thẻ": [
+    "SPACE-APP | thẻ game, thứ tự, giao diện, intro thẻ": [
       "apps/arcade/index.html",
       "apps/arcade/js/arcade-2.js",
       "apps/arcade/css/arcade-1.css",
@@ -143,22 +143,37 @@
       "apps/arcade/index.html",
       "apps/arcade/js/arcade-2.js",
       "apps/arcade/css/arcade-1.css"
+    ],
+    "SPACE-APP | Nhận diện và bộ nhớ đệm": [
+      "suite/wave/space-app.webp",
+      "apps/arcade/index.html",
+      "apps/arcade/css/arcade-1.css",
+      "suite/css/app-wave.css",
+      "manifest.webmanifest",
+      "tools/build-suite.py",
+      "tools/service-worker.template.js"
     ]
   },
   "contracts": [
     "Bản tích hợp là nguồn chính. Bản standalone và các bản thử là lịch sử trừ khi người dùng chỉ định.",
     "LexicalSpaceDB v3 do LexicalSpace quản lý; game chỉ đọc từ vựng. Tiếng Anh, Pháp và Trung học trong thư viện riêng và đồng bộ với Firebase theo hồ sơ; thư viện khách lưu trên máy. Dùng luồng hồ sơ và điều hướng của suite.",
     "Giữ manifest, dữ liệu, quyền sở hữu và giao thức hiện có trong các thay đổi ngoài phạm vi. Commit, push hoặc triển khai khi có yêu cầu.",
-    "Trang cũ thông báo chuyển địa chỉ và mở Arcade Hub của SpaceApps sau sáu giây. Có thể tạm dừng hoặc mở trực tiếp LexicalSpace."
+    "Trang cũ thông báo chuyển địa chỉ và mở SPACE-APP sau sáu giây. Có thể tạm dừng hoặc mở trực tiếp LexicalSpace."
   ],
   "checkpoint": {
-    "version": "44.74.0",
+    "version": "44.75.0",
     "release_date": "2026-12-19",
-    "cache": "1133435cde83d8",
-    "validation": "19/19 kiểm thử liên quan đến điều hướng, cài đặt và tải ứng dụng. Kiểm tra bằng Chromium trên cả chín thẻ, đổi chủ đề, cảnh báo, vị trí thanh chọn và màn hình điện thoại.",
+    "cache": "a72dd661790e3d",
+    "validation": "31/31 kiểm thử liên quan đạt. Chromium mở được chín thẻ và logo SPACE-APP khi có mạng và khi ngoại tuyến. Kiểm tra chuyển hướng từ trang cũ đến trang chọn ứng dụng và sổ từ.",
     "deployment": "GitHub Pages · Lexical_Space · main"
   },
   "recent_changes": [
+    {
+      "version": "44.75.0",
+      "scope": "SPACE-APP",
+      "note": "Tên hiển thị SPACE-APP và logo 8-bit dùng chung trên màn hình chờ, trang chọn ứng dụng và phần giới thiệu Space Dominators. Các liên kết và dữ liệu học được giữ nguyên.",
+      "source": "docs/architecture-delta-44.75.0.md"
+    },
     {
       "version": "44.74.0",
       "scope": "LexicalSpace · Arcade Hub",
@@ -182,12 +197,6 @@
       "scope": "Arcade Hub · Test và Teacher dashboard",
       "note": "Soạn và giao một tệp bài nghe IELTS. Test đọc JSON hoặc HTML học viên, phát từng đoạn, gạch chân, lưu theo hồ sơ, chấm sau khi nộp và tải bài làm.",
       "source": "docs/architecture-delta-44.71.0.md"
-    },
-    {
-      "version": "44.70.0",
-      "scope": "Arcade Hub · Test",
-      "note": "Thi thử theo một hay nhiều chương. Các mức vượt số câu không trùng bị khóa. Giữ lựa chọn chương khi tải lại và tạo đề mới.",
-      "source": "docs/architecture-delta-44.70.0.md"
     }
   ]
 }

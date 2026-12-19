@@ -9,7 +9,7 @@ const cssPath = path.resolve('apps/quick-drawn/css/duel.css');
 const duelJsPath = path.resolve('apps/quick-drawn/js/duel.js');
 const chessJsPath = path.resolve('apps/quick-drawn/js/chess.js');
 
-test('Word Battles: 2x2 Main top Vocabulary/Chess bottom Settings/red ArcadeSpace', () => {
+test('Word Battles: 2x2 Main top Vocabulary/Chess bottom Settings/red SPACE-APP', () => {
   const html = fs.readFileSync(htmlPath, 'utf8');
   const dom = new JSDOM(html);
   const doc = dom.window.document;
@@ -29,13 +29,13 @@ test('Word Battles: 2x2 Main top Vocabulary/Chess bottom Settings/red ArcadeSpac
   assert.ok(chessBtn.hasAttribute('data-open-chess'));
   assert.match(chessBtn.textContent, /Cờ Vua|Chess/i);
 
-  // Bottom row: Settings / red ArcadeSpace
+  // Bottom row: Settings / red SPACE-APP
   const settingsBtn = children[2];
   const arcadeBtn = children[3];
   assert.ok(settingsBtn.hasAttribute('data-open-settings'));
   assert.match(settingsBtn.textContent, /Cài Đặt|Settings/i);
-  assert.equal(arcadeBtn.getAttribute('data-action-face'), 'danger', 'ArcadeSpace button is red (danger)');
-  assert.match(arcadeBtn.textContent, /ArcadeSpace/i);
+  assert.equal(arcadeBtn.getAttribute('data-action-face'), 'danger', 'SPACE-APP button is red (danger)');
+  assert.match(arcadeBtn.textContent, /SPACE-APP/i);
   assert.ok(arcadeBtn.hasAttribute('data-menu-hub'));
   assert.ok(arcadeBtn.hasAttribute('data-suite-return'));
 });

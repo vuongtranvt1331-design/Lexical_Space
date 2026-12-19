@@ -17,7 +17,7 @@
   el('hub').href = hub.href;
   el('notebook').href = book.href;
   const destination = notebook ? book : hub;
-  const label = notebook ? 'LexicalSpace' : 'Arcade Hub';
+  const label = notebook ? 'LexicalSpace' : 'SPACE-APP';
   let remaining = 6000;
   let paused = false;
   let last = performance.now();

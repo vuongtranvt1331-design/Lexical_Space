@@ -38,32 +38,8 @@ window.returnToSkyMainMenu = returnToSkyMainMenu;
 window.handleExitNavigation = returnToSkyMainMenu;
 
 function navigateToArcadeHub(e) {
-    if (window.SpaceSuite) { e?.preventDefault(); location.assign(SpaceSuite.safeReturn(new URLSearchParams(location.search).get('returnUrl'))); return; }
-    if (e && typeof e.preventDefault === 'function') e.preventDefault();
-    try {
-        const urlParams = new URLSearchParams(window.location.search);
-        const returnUrl = urlParams.get('returnUrl');
-        if (returnUrl) {
-            window.location.href = returnUrl;
-            return;
-        }
-
-        const user = urlParams.get('user') || localStorage.getItem('vocab_user') || localStorage.getItem('air_strike_player_nickname') || '';
-        const userQuery = user ? `?user=${encodeURIComponent(user)}` : '';
-
-        if (window.location.hostname.endsWith('github.io')) {
-            window.location.href = `https://vuongtranvt1331-design.github.io/Arcadehub/${userQuery}`;
-            return;
-        }
-
-        const origin = window.location.origin;
-        if (origin && origin !== 'null' && !origin.startsWith('file')) {
-            window.location.href = `${origin}/Arcadehub/index.html${userQuery}`;
-            return;
-        }
-
-        window.location.href = `Arcadehub/index.html${userQuery}`;
-    } catch (err) {
-        window.location.href = 'https://vuongtranvt1331-design.github.io/Arcadehub/';
-    }
+    // The link already points to the local app picker when shared navigation is offline.
+    if (!window.SpaceSuite) return;
+    e?.preventDefault();
+    location.assign(SpaceSuite.safeReturn(new URLSearchParams(location.search).get('returnUrl')));
 }

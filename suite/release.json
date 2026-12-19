@@ -1,6 +1,6 @@
 {
   "name": "SpaceSuite",
-  "lexicalVersion": "44.74.0",
+  "lexicalVersion": "44.75.0",
   "date": "2026-12-19",
   "root": "LexicalSpace-project",
   "modules": [
@@ -15,5 +15,5 @@
     "companion",
     "quick-ears"
   ],
-  "cacheVersion": "1133435cde83d8"
+  "cacheVersion": "a72dd661790e3d"
 }

@@ -82,7 +82,7 @@ async function init(force=false){
 }
 async function setName(value){
  const linked=linkedName();
- if(linked){setStatus('Pilot linked to LexicalSpace / Arcade Hub: '+linked+'. Change students there.');return false;}
+ if(linked){setStatus('Pilot linked to LexicalSpace / SPACE-APP: '+linked+'. Change students there.');return false;}
  const next=String(value).trim();if(!next||next.length>80)throw Error('Use a pilot name of 1–80 characters.');
  if(isFlying())throw Error('Finish or leave this flight before changing pilots.');
  localStorage.setItem('air_strike_player_nickname',next);await init();return true;

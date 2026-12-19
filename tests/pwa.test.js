@@ -13,7 +13,8 @@ test('PWA identity, launch URL and icons resolve inside the GitHub Pages subpath
     assert.equal(new URL(manifest[field], hosted).href, 'https://vuongtranvt1331-design.github.io/Lexical_Space/');
     assert.equal(new URL(manifest[field], 'http://localhost:8780/manifest.webmanifest').pathname, '/');
   }
-  assert.equal(manifest.name, 'Arcade Hub');
+  assert.equal(manifest.name, 'SPACE-APP');
+  assert.equal(manifest.short_name, 'SPACE-APP');
   assert.equal(manifest.display, 'standalone');
   assert.equal(manifest.prefer_related_applications, false);
   assert.equal(manifest.theme_color, '#F5F1E8');
@@ -68,7 +69,6 @@ test('worker precaches PWA resources and activation only retires its own previou
 test('game loader reuses Hub logos without a second network request and leaves other media fresh', async () => {
   const script = await read('service-worker.js');
   const logos = JSON.parse(script.match(/const SHARED_LOGOS=(\[.*?\]);/s)[1]);
-  assert.ok(logos.includes('./apps/arcade/assets/arcade_space_logo.webp'));
   assert.ok(logos.includes('./apps/arcade/assets/logo/space_dominator_super_update.webp'));
   assert.ok(logos.includes('./apps/arcade/assets/logo/dictation_practice.webp'));
   const base = 'https://example.test/Lexical_Space/';
@@ -87,6 +87,10 @@ test('game loader reuses Hub logos without a second network request and leaves o
     handlers.fetch({request: new Request(new URL(path, base)), respondWith: p => {pending = p;}});
     return pending;
   };
+  const brandPath = './suite/wave/space-app.webp';
+  entries.set(new URL(brandPath, base).href, new Response('installed-brand'));
+  assert.equal(await (await request(brandPath)).text(), 'installed-brand');
+  assert.equal(network, 0);
   const logo = new URL(logos[0], base).href;
   entries.set(logo, new Response('already-seen-in-hub'));
   assert.equal(await (await request(logos[0])).text(), 'already-seen-in-hub');
@@ -99,6 +103,7 @@ test('game loader reuses Hub logos without a second network request and leaves o
   await request('./assets/audio/example.mp3');
   assert.equal(network, 2, 'other media keeps its established refresh policy');
   const core = JSON.parse(script.match(/const CORE=(\[.*?\]);/s)[1]);
+  assert.ok(core.includes(brandPath));
   for (const path of logos) assert.ok(!core.includes(path), 'large logos must not expand installation downloads');
 });
 

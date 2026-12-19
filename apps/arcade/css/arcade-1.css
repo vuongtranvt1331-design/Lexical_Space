@@ -1,4 +1,4 @@
-/* Local ArcadeSpace console hub; shared navigation/data and game styles stay separate. */
+/* Local SPACE-APP console; shared navigation/data and game styles stay separate. */
 :root{--font-ui:'Plus Jakarta Sans',system-ui,sans-serif}
 html[data-arcade-theme="twicelight"], .palette-strip[data-palette="twicelight"] {
   color-scheme:dark; --hub-bg:#171A30; --hub-surface:#292D4B; --hub-card:#292D4B; --hub-accent:#C6B8FF; --hub-play:#62E2CF; --hub-ink:#F5F3FF;
@@ -118,7 +118,7 @@ html[data-arcade-theme="pocket"], html[data-arcade-theme="ivory"] { --hub-on-pla
 }
 .hub-header, .vocabulary-bar, .hub-footer { flex:none; }
 .hub-header { min-height:0; }
-.hub-brand img { width:min(100%,clamp(180px,30vh,320px)); }
+.hub-brand img { width:min(100%,clamp(150px,25vh,266px)); }
 .game-library { flex:1 1 0; min-height:265px; display:grid; grid-template-columns:minmax(0,1fr); align-content:center; container-type:size; }
 .library-count {
   display:flex; align-items:center; justify-content:center; gap:14px;
@@ -190,7 +190,7 @@ html[data-arcade-theme="pocket"], html[data-arcade-theme="ivory"] { --hub-on-pla
 @media(max-width:740px) and (orientation:portrait), (max-aspect-ratio:3/4) and (max-width:980px) {
   .hub-shell { padding-inline:0; padding-block:max(4vh,env(safe-area-inset-top)) max(4vh,env(safe-area-inset-bottom)); }
   .hub-header { grid-template-columns:minmax(0,1fr) minmax(144px,2fr) minmax(0,1fr); gap:4px; padding:0 14px; }
-  .hub-brand img { width:min(100%,302px); }
+  .hub-brand img { width:min(100%,252px,40vw); }
   .profile-lockup { flex-direction:column;align-items:flex-start;gap:4px; }
   .profile-avatar { width:36px; height:36px; flex-basis:36px; font-size:17px; border-width:2px; }
   .profile-name { font-size:11px; max-width:100%; }
@@ -231,7 +231,7 @@ html[data-arcade-theme="pocket"], html[data-arcade-theme="ivory"] { --hub-on-pla
 }
 @media(orientation:landscape) and (max-height:600px) {
   .hub-shell { padding:6px max(12px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-right)); gap:4px; }
-  .hub-brand img { width:min(100%,32vh); }
+  .hub-brand img { width:min(100%,27vh); }
   .profile-avatar { width:34px; height:34px; flex-basis:34px; font-size:16px; }
   .word-ready { padding:4px 8px; }
   .word-ready strong { font-size:16px; }

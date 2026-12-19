@@ -510,7 +510,7 @@ function createTopicOverviewCard(topicData, entries, now = Date.now()) {
     topicsGrid.append(item);
   });
 
-  // Mobile footer Arcade Hub link below all topics
+  // Mobile footer SPACE-APP link below all topics
   const mobileFooterExit = document.createElement('div');
   mobileFooterExit.className = 'mobile-topic-footer-exit';
   const hubLink = document.createElement('a');
@@ -519,8 +519,8 @@ function createTopicOverviewCard(topicData, entries, now = Date.now()) {
   hubLink.setAttribute('target', '_self');
   hubLink.setAttribute('rel', 'noopener noreferrer');
   hubLink.className = 'lexical-space-link mobile-hub-link';
-  hubLink.title = 'Quay lại Arcade Hub';
-  hubLink.innerHTML = '<span class="portal-arrow" aria-hidden="true"></span><span class="sub-brand-text">Arcade Hub</span>';
+  hubLink.title = 'Quay lại SPACE-APP';
+  hubLink.innerHTML = '<span class="portal-arrow" aria-hidden="true"></span><span class="sub-brand-text">SPACE-APP</span>';
   mobileFooterExit.append(hubLink);
 
   card.append(top, titleRow, topicsGrid, mobileFooterExit);

@@ -1,8 +1,8 @@
 {
   "id": "./",
-  "name": "Arcade Hub",
-  "short_name": "Arcade Hub",
-  "description": "Arcade Hub · LexicalSpace, Companion, Test, Grammar Space and games.",
+  "name": "SPACE-APP",
+  "short_name": "SPACE-APP",
+  "description": "SPACE-APP · LexicalSpace, Companion, Test, Grammar Space and games.",
   "lang": "en",
   "start_url": "./",
   "scope": "./",

@@ -13,7 +13,7 @@ VERSION = json.loads((ROOT / 'package.json').read_text(encoding='utf-8'))['versi
 SHARED_LOGOS = ['./apps/arcade/assets/logo/' + name + '_logo.webp' for name in
                 ('sky_dominators', 'word_battles', 'wild_west_poker')] + ['./apps/arcade/assets/logo/dictation_practice.webp',
                  './apps/arcade/assets/logo/space_dominator_super_update.webp', './apps/arcade/assets/logo/152-studio.png',
-                 './apps/arcade/assets/arcade_space_logo.webp', './apps/arcade/assets/logo/grammar_space.webp',
+                 './apps/arcade/assets/logo/grammar_space.webp',
                  './apps/arcade/assets/logo/vocabulary_test.webp']
 
 

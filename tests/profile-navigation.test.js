@@ -87,7 +87,7 @@ test('login, profile switch and sign-out restore only the selected profile’s q
     assert.equal(document.activeElement, $('btn-settings-guide'));
     const guideText = guide.textContent.replace(/\s+/g, ' ');
     assert.ok(guideText.includes('Học sinh bắt buộc phải học đều đặn từng ngày. Thầy sẽ kiểm tra bài trực tiếp vào đầu mỗi buổi học trên lớp (In-Class Check)!'));
-    for (const label of ['Quick Fill', 'Chia sẻ bộ từ', 'In-Class Check', 'Arcade Hub', 'GrammarSpace']) {
+    for (const label of ['Quick Fill', 'Chia sẻ bộ từ', 'In-Class Check', 'SPACE-APP', 'GrammarSpace']) {
       assert.ok(guideText.includes(label), `Missing guide tool: ${label}`);
     }
     const canGradeBeforeShortcut = flash.canGradeRecall(2);
@@ -138,7 +138,7 @@ test('login, profile switch and sign-out restore only the selected profile’s q
     const arcade = $('btn-drawer-arcadespace');
     assert.equal($('btn-drawer-grammarspace'), null);
     assert.equal(arcade.href, 'http://localhost:8769/apps/arcade/');
-    assert.equal(arcade.textContent.trim(), 'Arcade Hub');
+    assert.equal(arcade.textContent.trim(), 'SPACE-APP');
     const footer = $('drawer').lastElementChild;
     assert.equal(footer.tagName, 'FOOTER');
     assert.match(footer.textContent, /LexicalSpace v\d+\.\d+\.\d+/);
