@@ -19,7 +19,7 @@
     "recent_space_game": "docs/architecture-delta-44.43.0.md",
     "checks": "package.json",
     "build": "tools/build-suite.py",
-    "recent_suite_update": "docs/architecture-delta-44.73.0.md"
+    "recent_suite_update": "docs/architecture-delta-44.74.0.md"
   },
   "routes": {
     "LexicalSpace | học từ, thư viện, hồ sơ": [
@@ -135,6 +135,14 @@
       "css/utilities.css",
       "suite/js/arrival.js",
       "suite/css/arrival.css"
+    ],
+    "Logo LexicalSpace và bộ chọn từ": [
+      "assets/icons/icon-192.png",
+      "apps/arcade/assets/logo/lexicalspace.svg",
+      "suite/wave/lexicalspace.webp",
+      "apps/arcade/index.html",
+      "apps/arcade/js/arcade-2.js",
+      "apps/arcade/css/arcade-1.css"
     ]
   },
   "contracts": [
@@ -144,13 +152,19 @@
     "Trang cũ thông báo chuyển địa chỉ và mở Arcade Hub của SpaceApps sau sáu giây. Có thể tạm dừng hoặc mở trực tiếp LexicalSpace."
   ],
   "checkpoint": {
-    "version": "44.73.0",
+    "version": "44.74.0",
     "release_date": "2026-12-19",
-    "cache": "ad6506200ae5a2",
-    "validation": "Kiểm tra trang chuyển tiếp, năm biểu tượng, tạm dừng, tiếp tục, vào thẳng sổ từ và quay lại Arcade. Kiểm thử liên kết nhập từ cũ deck-links đã hết thời gian trên bản nền.",
+    "cache": "1133435cde83d8",
+    "validation": "19/19 kiểm thử liên quan đến điều hướng, cài đặt và tải ứng dụng. Kiểm tra bằng Chromium trên cả chín thẻ, đổi chủ đề, cảnh báo, vị trí thanh chọn và màn hình điện thoại.",
     "deployment": "GitHub Pages · Lexical_Space · main"
   },
   "recent_changes": [
+    {
+      "version": "44.74.0",
+      "scope": "LexicalSpace · Arcade Hub",
+      "note": "Bộ chọn từ vựng có mặt trên cả chín thẻ trong Arcade Hub. Logo LexicalSpace trong sổ từ giữ dấu >/_ gốc, thẻ ứng dụng và màn hình chờ dùng bản 8-bit cùng hình.",
+      "source": "docs/architecture-delta-44.74.0.md"
+    },
     {
       "version": "44.73.0",
       "scope": "SpaceApps",
@@ -174,12 +188,6 @@
       "scope": "Arcade Hub · Test",
       "note": "Thi thử theo một hay nhiều chương. Các mức vượt số câu không trùng bị khóa. Giữ lựa chọn chương khi tải lại và tạo đề mới.",
       "source": "docs/architecture-delta-44.70.0.md"
-    },
-    {
-      "version": "44.69.0",
-      "scope": "Arcade Hub · Test",
-      "note": "Chọn mốc thời gian hoặc tự nhập 1–180 phút. Thời gian đã chọn được giữ khi đổi số câu, làm lại và tải lại bài thi Internet.",
-      "source": "docs/architecture-delta-44.69.0.md"
     }
   ]
 }

@@ -53,6 +53,8 @@
 
       }
 
+      // The other apps have their own material, independent of the game deck.
+      const usesDeck = link => ['word-battles', 'sky', 'space', 'poker'].includes(link?.dataset.loaderGame);
       const audio = new RetroAudioEngine();
       const unavailableSound = document.querySelector('[data-unavailable-sound]');
       const switchSound = document.querySelector('[data-switch-sound]');
@@ -106,10 +108,11 @@
 
 
       // Console presentation only; no vocabulary, profile or game-state writes.
-      function createHubControls() {
+      function createHubControls(vocabModeSelect, topicSelect, modeWarningMsg) {
         const carousel = document.querySelector('[data-game-carousel]');
         const tiles = [...document.querySelectorAll('[data-game-tile]')];
-        carousel.parentElement.querySelector('[data-library-count]').textContent = tiles.length + ' ứng dụng';
+        const counter = carousel.parentElement.querySelector('[data-library-count]');
+        const deckBar = document.querySelector('.vocabulary-bar');
         const previous = document.querySelector('[data-game-previous]');
         const next = document.querySelector('[data-game-next]');
         const play = document.querySelector('[data-hub-play]');
@@ -121,7 +124,7 @@
         const soundIcon = document.getElementById('soundIcon');
         const soundState = document.querySelector('[data-sound-state]');
         const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
-        const switchInterval = 500;
+        const switchInterval = 300;
         let nextSwitchAt = 0;
         let selected = Math.max(0, tiles.findIndex(tile => tile.classList.contains('is-selected'))), ready = false, swipe, suppressClickUntil = 0;
         const wrap = index => ((index % tiles.length) + tiles.length) % tiles.length;
@@ -141,10 +144,10 @@
           }
           soundIcon.classList.toggle('icon-sound-on', enabled);
           soundIcon.classList.toggle('icon-sound-off', !enabled);
-          soundState.textContent = enabled ? 'On' : 'Off';
+          soundState.textContent = enabled ? 'Bật' : 'Tắt';
           soundButton.setAttribute('aria-pressed', String(enabled));
-          soundButton.setAttribute('aria-label', enabled ? 'Turn sound effects off' : 'Turn sound effects on');
-          soundButton.title = enabled ? 'Sound effects: on' : 'Sound effects: off';
+          soundButton.setAttribute('aria-label', enabled ? 'Tắt hiệu ứng âm thanh' : 'Bật hiệu ứng âm thanh');
+          soundButton.title = soundButton.getAttribute('aria-label');
         }
         function setSound(enabled) {
           audio.muted = !enabled;
@@ -189,6 +192,15 @@
           }
           carousel.style.setProperty('--ring-offset', ((center - value) * pitch) + 'px');
         }
+        function updateDeckControls() {
+          const enabled = ready && usesDeck(tiles[selected].querySelector('[data-game-launch]'));
+          deckBar.setAttribute('aria-disabled', String(!enabled));
+          vocabModeSelect.disabled = !enabled;
+          topicSelect.disabled = !enabled || vocabModeSelect.value !== 'topic';
+          if (topicSelect.disabled) modeWarningMsg.hidden = true;
+          if (enabled || !ready) deckBar.removeAttribute('title');
+          else deckBar.title = 'Ứng dụng này không dùng bộ từ vựng.';
+        }
         function renderSelection() {
           const tile = tiles[selected];
           tiles.forEach((item, index) => {
@@ -200,19 +212,19 @@
               else link.removeAttribute('aria-current');
             }
           });
-          const playable = !!tile.querySelector('[data-game-launch]');
-          const study = ['LexicalSpace','Companion','Test','Grammar Space'].includes(tile.dataset.gameName);
-          document.querySelector('.vocabulary-bar').classList.toggle('hub-study', study);
-          document.querySelector('.hub-study-links').hidden = !study;
+          const currentLink = tile.querySelector('[data-game-launch]');
+          const playable = !!currentLink;
+          updateDeckControls();
+          counter.textContent = 'Ứng dụng ' + (selected + 1) + ' / ' + tiles.length;
           const preview = tile.hasAttribute('data-space-chase');
           play.disabled = !ready && !preview;
           const icon = play.querySelector('.pixel-icon');
           icon.classList.toggle('icon-lock', !playable);
           icon.classList.toggle('icon-play', playable);
           play.toggleAttribute('data-coming-soon', !playable);
-          play.setAttribute('aria-label', preview ? 'Space Dominators is locked. Preview the chase.' : playable ? 'Play ' + tile.dataset.gameName : tile.dataset.gameName + ' — coming soon');
-          playLabel.textContent = preview ? 'Preview' : study ? 'Open' : playable ? 'Play' : 'Coming soon';
-          summary.textContent = tile.dataset.gameName + ' selected. ' + tile.dataset.gameDescription;
+          playLabel.textContent = preview ? 'Xem thử' : playable ? (usesDeck(currentLink) ? 'Chơi' : 'Mở') : 'Sắp có';
+          play.setAttribute('aria-label', playLabel.textContent + ' ' + tile.dataset.gameName);
+          summary.textContent = 'Đang chọn ' + tile.dataset.gameName + '. ' + tile.dataset.gameDescription;
         }
         function triggerTileLift(tile) {
           const cover = tile?.querySelector('.game-cover');
@@ -236,7 +248,7 @@
             onSettled?.();
             if (focus) (tiles[selected].querySelector('[data-game-launch]') || tiles[selected]).focus({preventScroll:true});
           }
-          if ((!arrow && reduceMotion.matches) || Math.abs(distance) < .001) { finish(); return; }
+          if (reduceMotion.matches || Math.abs(distance) < .001) { finish(); return; }
           const began = performance.now();
           const duration = arrow ? switchInterval : Math.min(switchInterval, 240 + Math.abs(distance) * 260);
           function advance(now) {
@@ -253,7 +265,7 @@
           if (now < nextSwitchAt || swipe?.dragging || wrap(index) === selected) return;
           let delta = index - selected;
           if (Math.abs(delta) > tiles.length / 2) delta -= Math.sign(delta) * tiles.length;
-          nextSwitchAt = now + switchInterval;
+          nextSwitchAt = now + (reduceMotion.matches ? 0 : switchInterval);
           swipe = null;
           settle(destination + Math.sign(delta), focus, arrow, onSettled);
           if (delta && sound) playSwitchSound();
@@ -291,25 +303,21 @@
           if (event.clientX < box.left || event.clientX > box.right || event.clientY < box.top || event.clientY > box.bottom) dialog.close();
         });
         play.addEventListener('click', launchSelected);
-        tiles.forEach((tile) => {
-          tile.addEventListener('click', event => {
-            const curIndex = tiles.indexOf(tile);
-            if (curIndex !== selected) {
-              event.preventDefault();
-              event.stopPropagation();
-              const unavailable = !tile.querySelector('[data-game-launch]');
-              if (tile.hasAttribute('data-space-chase')) {
-                select(curIndex);
-                window.SpaceChase.play();
-              } else select(curIndex, {sound:!unavailable, onSettled:unavailable ? launchSelected : undefined});
-            } else if (!tile.querySelector('[data-game-launch]')) launchSelected();
-          }, true);
+        tiles.forEach((tile, index) => {
           const link = tile.querySelector('[data-game-launch]');
+          tile.addEventListener('click', event => {
+            // Use the original launch anchor for every visible cover and caption.
+            if (event.target.closest('[data-game-launch]')) return;
+            if (tile.hasAttribute('data-space-chase')) {
+              window.SpaceChase.play();
+            } else if (link) {
+              link.click();
+            } else if (selected === index) launchSelected();
+            else select(index, {onSettled:launchSelected});
+          });
           link?.addEventListener('click', event => {
-            const curIndex = tiles.indexOf(tile);
-            select(curIndex);
-            if (curIndex === selected) triggerTileLift(tile);
             if (!ready) event.preventDefault();
+            else triggerTileLift(tile);
           });
         });
         previous?.addEventListener('click', () => {
@@ -388,22 +396,30 @@
           }
         });
         renderSelection();
-        return {setReady() { ready = true; renderSelection(); }};
+        return {
+          updateDeckControls,
+          setReady() { ready = true; renderSelection(); },
+          showDeckFor(button) {
+            const index = tiles.indexOf(button.closest('[data-game-tile]'));
+            // A missing-topic warning must target the clicked game, even during a swipe.
+            if (index < 0 || index === selected) return;
+            let delta = index - selected;
+            if (Math.abs(delta) > tiles.length / 2) delta -= Math.sign(delta) * tiles.length;
+            settle(destination + delta);
+          }
+        };
       }
 
       window.addEventListener('DOMContentLoaded', async () => {
-        const hub = createHubControls();
         const profile = SpaceSuite.profile();
         const activeUser = profile || 'Khách';
         const domName = document.getElementById('playerName');
         const domAvatar = document.getElementById('playerAvatar');
         const domWordCount = document.getElementById('playerWordCount');
         const vocabModeSelect = document.getElementById('arcadeVocabModeSelect');
-        const vocabModeBadge = document.getElementById('vocabModeBadge');
-        const topicWrapper = document.getElementById('arcadeTopicWrapper');
         const topicSelect = document.getElementById('arcadeTopicSelect');
-        const topicWordBadge = document.getElementById('topicWordCountBadge');
         const modeWarningMsg = document.getElementById('modeWarningMsg');
+        const hub = createHubControls(vocabModeSelect, topicSelect, modeWarningMsg);
         domName.textContent = activeUser;
         domAvatar.textContent = (activeUser.charAt(0) || 'G').toUpperCase();
 
@@ -417,10 +433,10 @@
         }
         vocabModeSelect.value = selectedMode;
         let selectedTopic = (urlParams.get('topic') || sessionStorage.getItem('arcade_selected_topic') || '').trim();
-        topicSelect.replaceChildren(new Option('Choose a topic', ''));
+        topicSelect.replaceChildren(new Option('Chọn chủ đề', ''));
         wordData.sortedTopics.forEach(topic => {
           const count = wordData.topicMap.get(topic) || 0;
-          topicSelect.appendChild(new Option(`${topic} (${count} words)`, topic));
+          topicSelect.appendChild(new Option(`${topic} (${count} từ)`, topic));
         });
         // Restore the canonical option text after the existing case-insensitive lookup.
         selectedTopic = wordData.sortedTopics.find(topic => topic.toLowerCase() === selectedTopic.toLowerCase()) || '';
@@ -435,17 +451,10 @@
           for (const [id, app] of Object.entries(destinations)) {
             document.getElementById(id).href = SpaceSuite.href(app, {mode, topic:mode === 'topic' ? topic : ''});
           }
-          document.querySelectorAll('.hub-study-links a').forEach((link,i) => {
-            link.href = SpaceSuite.href(['lexical','companion','vocabulary-test'][i]);
-          });
-          modeWarningMsg.style.display = 'none';
-          vocabModeBadge.textContent = mode === 'topic' ? 'TOPIC' : 'FULL VOCABULARY';
-          topicWrapper.style.opacity = mode === 'full' ? '0.65' : '1';
-          topicSelect.disabled = mode !== 'topic';
-          topicSelect.options[0].textContent = mode === 'full' ? 'All topics' : 'Choose a topic';
+          modeWarningMsg.hidden = true;
+          hub.updateDeckControls();
+          topicSelect.options[0].textContent = mode === 'full' ? 'Tất cả chủ đề' : 'Chọn chủ đề';
           topicSelect.value = mode === 'topic' ? topic : '';
-          topicWordBadge.textContent = mode === 'full' ? `${wordData.totalCount || '24+'} WORDS`
-            : topic ? `${wordData.topicMap.get(topic) || 0} WORDS` : 'CHOOSE TOPIC';
         }
         updateGameLinks(selectedMode, selectedTopic);
         vocabModeSelect.addEventListener('change', () => {
@@ -516,7 +525,7 @@
             loader.setAttribute('role', 'status');
             const logo = button.querySelector('img').cloneNode();
             logo.removeAttribute('aria-hidden');
-            logo.alt = 'Loading ' + button.closest('[data-game-tile]').dataset.gameName;
+            logo.alt = 'Đang mở ' + button.closest('[data-game-tile]').dataset.gameName;
             loader.append(logo);
             document.body.append(loader);
           }
@@ -566,15 +575,15 @@
         }
         document.querySelectorAll('.mobile-btn-play').forEach(button => {
           button.addEventListener('click', event => {
-            if (!['grammar', 'vocab-test', 'companion', 'lexicalspace'].includes(button.dataset.loaderGame) && selectedMode === 'topic' && !selectedTopic) {
+            if (usesDeck(button) && selectedMode === 'topic' && !selectedTopic) {
               event.preventDefault();
               audio.playBlip();
-              modeWarningMsg.style.display = 'block';
-              modeWarningMsg.textContent = 'Please select a vocabulary topic before playing.';
+              hub.showDeckFor(button);
+              modeWarningMsg.hidden = false;
               topicSelect.focus();
               return;
             }
-            if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+            if (!usesDeck(button) || event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault();
             launchGame(button);
           });

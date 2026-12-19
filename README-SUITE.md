@@ -1,4 +1,6 @@
-# LexicalSpace 44.73.0
+# LexicalSpace 44.74.0
+
+[Logo LexicalSpace và bộ chọn từ trong Arcade Hub](docs/architecture-delta-44.74.0.md)
 
 Trang cũ thông báo chuyển địa chỉ và mở Arcade Hub của SpaceApps sau sáu giây. Có thể tạm dừng hoặc mở trực tiếp LexicalSpace. Xem [ghi chú chuyển địa chỉ](docs/architecture-delta-44.73.0.md).
 
